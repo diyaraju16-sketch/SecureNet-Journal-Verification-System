@@ -1,0 +1,235 @@
+url,site_source,detection_tag,category,notes
+https://ieeexplore.ieee.org,original,legitimate,Technology,Official IEEE Xplore portal
+https://dl.acm.org,original,legitimate,Technology,Official ACM Digital Library
+https://arxiv.org,original,legitimate,Technology,Open-access research archive
+https://www.sciencedirect.com,original,legitimate,Technology,Elsevier research platform
+https://ieeexplore.ieee.org,original,legitimate,Engineering,IEEE Xplore Digital Library
+https://dl.acm.org,original,legitimate,Computer Science,ACM Digital Library
+https://www.sciencedirect.com,original,legitimate,Engineering,Elsevier journals
+https://link.springer.com,original,legitimate,Engineering,SpringerLink journals
+https://www.nature.com,original,legitimate,Science,Nature journals
+https://www.cell.com,original,legitimate,Science,Cell journals
+https://iopscience.iop.org,original,legitimate,Physics,IOP Science
+https://royalsocietypublishing.org,original,legitimate,Science,Royal Society
+https://www.spiedigitallibrary.org,original,legitimate,Engineering,SPIE Digital Library
+https://pubsonline.informs.org,original,legitimate,Management,INFORMS
+https://www.elsevier.com,original,legitimate,Science,Elsevier publishing
+https://www.springernature.com,original,legitimate,Science,Springer Nature
+https://www.wiley.com,original,legitimate,Science,Wiley journals
+https://www.taylorfrancis.com,original,legitimate,Science,Taylor & Francis
+https://www.cambridge.org/core,original,legitimate,Science,Cambridge journals
+https://academic.oup.com,original,legitimate,Science,Oxford Academic
+https://www.sagepub.com,original,legitimate,Social Science,SAGE journals
+https://www.degruyter.com,original,legitimate,Science,De Gruyter journals
+https://www.worldscientific.com,original,legitimate,Science,World Scientific
+https://www.emerald.com,original,legitimate,Management,Emerald journals
+https://www.ieee.org/publications,original,legitimate,Engineering,IEEE publications
+https://www.computer.org/csdl/journals,original,legitimate,Computer Science,IEEE Computer Society
+https://www.asme.org/publications,original,legitimate,Engineering,ASME journals
+https://ascelibrary.org,original,legitimate,Civil Engineering,ASCE Library
+https://www.sae.org/publications,original,legitimate,Engineering,SAE Journals
+https://www.ashrae.org/technical-resources,original,legitimate,Engineering,ASHRAE resources
+https://www.mdpi.com,original,legitimate,Science,MDPI journals
+https://www.frontiersin.org,original,legitimate,Science,Frontiers journals
+https://www.hindawi.com,original,legitimate,Science,Hindawi journals
+https://www.biomedcentral.com,original,legitimate,Medical,BMC journals
+https://doaj.org,original,legitimate,Open Access,DOAJ directory
+https://www.copernicus.org,original,legitimate,Earth Science,Copernicus journals
+https://arxiv.org,original,legitimate,Computer Science,arXiv preprints
+https://www.semanticscholar.org,original,legitimate,Computer Science,Semantic Scholar
+https://dblp.org,original,legitimate,Computer Science,DBLP Computer Science Bibliography
+https://jmlr.org,original,legitimate,Machine Learning,JMLR Journal
+https://openreview.net,original,legitimate,Machine Learning,OpenReview
+https://paperswithcode.com,original,legitimate,AI,Research + code repository
+https://www.igi-global.com,original,legitimate,Engineering,IGI Global
+https://www.inderscience.com,original,legitimate,Engineering,Inderscience
+https://www.techscience.com,original,legitimate,Engineering,Tech Science
+https://www.icevirtuallibrary.com,original,legitimate,Civil Engineering,ICE Library
+https://www.spiedigitallibrary.org,original,legitimate,Engineering,SPIE Digital Library
+https://www.osapublishing.org,original,legitimate,Optics,OSA Publishing
+https://www.aip.org,original,legitimate,Physics,AIP journals
+https://pubs.rsc.org,original,legitimate,Chemistry,RSC journals
+https://www.omicsonline.org,fake,fake,Medical,Suspected predatory
+https://www.hilarispublisher.com,fake,fake,Medical,Suspected predatory
+https://www.macrothink.org,fake,fake,Education,Suspected predatory
+https://www.iosrjournals.org,fake,fake,Education,Suspected predatory
+https://www.iaeme.com,fake,fake,Engineering,Suspected predatory
+https://www.ijcrt.org,fake,fake,Engineering,Suspected predatory
+https://www.ijirt.org,fake,fake,Engineering,Suspected predatory
+https://www.ijpub.org,fake,fake,Engineering,Suspected predatory
+https://www.irjmets.com,fake,fake,Engineering,Suspected predatory
+https://www.ijrpr.com,fake,fake,Engineering,Suspected predatory
+https://www.journalijar.com,fake,fake,Engineering,Suspected predatory
+https://www.ijoer.com,fake,fake,Engineering,Suspected predatory
+https://www.wjaets.com,fake,fake,Engineering,Suspected predatory
+https://www.ijset.in,fake,fake,Engineering,Suspected predatory
+https://www.ijsret.com,fake,fake,Engineering,Suspected predatory
+https://www.ijrtmr.com,fake,fake,Engineering,Suspected predatory
+https://www.ijefm.co.in,fake,fake,Management,Suspected predatory
+https://www.ijrcms.com,fake,fake,Management,Suspected predatory
+https://www.managementpaper.net,fake,fake,Management,Suspected predatory
+https://www.managejournal.com,fake,fake,Management,Suspected predatory
+https://www.allcommercejournal.com,fake,fake,Management,Suspected predatory
+https://www.journalofbusiness.org,fake,fake,Management,Suspected predatory
+https://www.themanagementjournal.com,fake,fake,Management,Suspected predatory
+https://www.mbajournals.in,fake,fake,Management,Suspected predatory
+https://www.questjournals.org,fake,fake,Management,Suspected predatory
+https://www.abcdindex.com,fake,fake,General,Suspected predatory
+https://www.journalsinsights.com,fake,fake,General,Suspected predatory
+https://www.iscopepublication.com,fake,fake,General,Suspected predatory
+https://www.researchpromotion.com,fake,fake,General,Suspected predatory
+https://www.directivepublications.org,fake,fake,General,Suspected predatory
+https://www.opastpublishers.com,fake,fake,General,Suspected predatory
+https://www.annexpublishers.com,fake,fake,General,Suspected predatory
+https://www.asidejournals.com,fake,fake,General,Suspected predatory
+https://www.springjournals.net,fake,fake,Science,Suspected predatory
+https://www.syncsci.com,fake,fake,Science,Suspected predatory
+https://www.bluemarkpublishers.com,fake,fake,Science,Suspected predatory
+https://www.themedwriters.com,fake,fake,Medical,Questionable
+https://www.consumerresearcher.com,fake,fake,General,Questionable
+https://www.noapc.com,fake,fake,General,Questionable
+https://www.ooir.org,fake,fake,Medical,Questionable
+https://link.springer.com,original,legitimate,Technology,Springer journal platform
+https://www.w3.org,original,legitimate,Technology,Official W3C standards site
+http://ieeexplore-secure-check.xyz,fake,fake,Technology,Brand impersonation with suspicious domain
+http://acm-journal-submit-fast.ru,fake,suspicious,Technology,Unofficial submission claim
+http://arxiv-verify-paper.top,fake,suspicious,Technology,Looks like archive spoofing
+http://springer-openreview-free.win,fake,malicious,Technology,Likely phishing/credential harvest
+http://sciencedirect-indexing-alerts.click,fake,malicious,Technology,Fake indexing alerts portal
+http://w3c-standard-certificate-now.biz,fake,fake,Technology,Non-official certification scam
+https://ieeexplore.ieee.org,original,legitimate,Engineering,IEEE Xplore Digital Library
+https://dl.acm.org,original,legitimate,Computer Science,ACM Digital Library
+https://www.sciencedirect.com,original,legitimate,Engineering,Elsevier journals
+https://link.springer.com,original,legitimate,Engineering,SpringerLink journals
+https://www.nature.com,original,legitimate,Science,Nature journals
+https://www.cell.com,original,legitimate,Science,Cell journals
+https://iopscience.iop.org,original,legitimate,Physics,IOP Science
+https://royalsocietypublishing.org,original,legitimate,Science,Royal Society
+https://www.spiedigitallibrary.org,original,legitimate,Engineering,SPIE Digital Library
+https://pubsonline.informs.org,original,legitimate,Management,INFORMS
+https://www.elsevier.com,original,legitimate,Science,Elsevier publishing
+https://www.springernature.com,original,legitimate,Science,Springer Nature
+https://www.wiley.com,original,legitimate,Science,Wiley journals
+https://www.taylorfrancis.com,original,legitimate,Science,Taylor & Francis
+https://www.cambridge.org/core,original,legitimate,Science,Cambridge journals
+https://academic.oup.com,original,legitimate,Science,Oxford Academic
+https://www.sagepub.com,original,legitimate,Social Science,SAGE journals
+https://www.degruyter.com,original,legitimate,Science,De Gruyter journals
+https://www.worldscientific.com,original,legitimate,Science,World Scientific
+https://www.emerald.com,original,legitimate,Management,Emerald journals
+https://www.ieee.org/publications,original,legitimate,Engineering,IEEE publications
+https://www.computer.org/csdl/journals,original,legitimate,Computer Science,IEEE Computer Society
+https://www.asme.org/publications,original,legitimate,Engineering,ASME journals
+https://ascelibrary.org,original,legitimate,Civil Engineering,ASCE Library
+https://www.sae.org/publications,original,legitimate,Engineering,SAE Journals
+https://www.ashrae.org/technical-resources,original,legitimate,Engineering,ASHRAE resources
+https://www.mdpi.com,original,legitimate,Science,MDPI journals
+https://www.frontiersin.org,original,legitimate,Science,Frontiers journals
+https://www.hindawi.com,original,legitimate,Science,Hindawi journals
+https://www.biomedcentral.com,original,legitimate,Medical,BMC journals
+https://doaj.org,original,legitimate,Open Access,DOAJ directory
+https://www.copernicus.org,original,legitimate,Earth Science,Copernicus journals
+https://arxiv.org,original,legitimate,Computer Science,arXiv preprints
+https://www.semanticscholar.org,original,legitimate,Computer Science,Semantic Scholar
+https://dblp.org,original,legitimate,Computer Science,DBLP Computer Science Bibliography
+https://jmlr.org,original,legitimate,Machine Learning,JMLR Journal
+https://openreview.net,original,legitimate,Machine Learning,OpenReview
+https://paperswithcode.com,original,legitimate,AI,Research + code repository
+https://www.igi-global.com,original,legitimate,Engineering,IGI Global
+https://www.inderscience.com,original,legitimate,Engineering,Inderscience
+https://www.techscience.com,original,legitimate,Engineering,Tech Science
+https://www.icevirtuallibrary.com,original,legitimate,Civil Engineering,ICE Library
+https://www.spiedigitallibrary.org,original,legitimate,Engineering,SPIE Digital Library
+https://www.osapublishing.org,original,legitimate,Optics,OSA Publishing
+https://www.aip.org,original,legitimate,Physics,AIP journals
+https://pubs.rsc.org,original,legitimate,Chemistry,RSC journals
+https://www.omicsonline.org,fake,fake,Medical,Suspected predatory
+https://www.hilarispublisher.com,fake,fake,Medical,Suspected predatory
+https://www.macrothink.org,fake,fake,Education,Suspected predatory
+https://www.iosrjournals.org,fake,fake,Education,Suspected predatory
+https://www.iaeme.com,fake,fake,Engineering,Suspected predatory
+https://www.ijcrt.org,fake,fake,Engineering,Suspected predatory
+https://www.ijirt.org,fake,fake,Engineering,Suspected predatory
+https://www.ijpub.org,fake,fake,Engineering,Suspected predatory
+https://www.irjmets.com,fake,fake,Engineering,Suspected predatory
+https://www.ijrpr.com,fake,fake,Engineering,Suspected predatory
+https://www.journalijar.com,fake,fake,Engineering,Suspected predatory
+https://www.ijoer.com,fake,fake,Engineering,Suspected predatory
+https://www.wjaets.com,fake,fake,Engineering,Suspected predatory
+https://www.ijset.in,fake,fake,Engineering,Suspected predatory
+https://www.ijsret.com,fake,fake,Engineering,Suspected predatory
+https://www.ijrtmr.com,fake,fake,Engineering,Suspected predatory
+https://www.ijefm.co.in,fake,fake,Management,Suspected predatory
+https://www.ijrcms.com,fake,fake,Management,Suspected predatory
+https://www.managementpaper.net,fake,fake,Management,Suspected predatory
+https://www.managejournal.com,fake,fake,Management,Suspected predatory
+https://www.allcommercejournal.com,fake,fake,Management,Suspected predatory
+https://www.journalofbusiness.org,fake,fake,Management,Suspected predatory
+https://www.themanagementjournal.com,fake,fake,Management,Suspected predatory
+https://www.mbajournals.in,fake,fake,Management,Suspected predatory
+https://www.questjournals.org,fake,fake,Management,Suspected predatory
+https://www.abcdindex.com,fake,fake,General,Suspected predatory
+https://www.journalsinsights.com,fake,fake,General,Suspected predatory
+https://www.iscopepublication.com,fake,fake,General,Suspected predatory
+https://www.researchpromotion.com,fake,fake,General,Suspected predatory
+https://www.directivepublications.org,fake,fake,General,Suspected predatory
+https://www.opastpublishers.com,fake,fake,General,Suspected predatory
+https://www.annexpublishers.com,fake,fake,General,Suspected predatory
+https://www.asidejournals.com,fake,fake,General,Suspected predatory
+https://www.springjournals.net,fake,fake,Science,Suspected predatory
+https://www.syncsci.com,fake,fake,Science,Suspected predatory
+https://www.bluemarkpublishers.com,fake,fake,Science,Suspected predatory
+https://www.themedwriters.com,fake,fake,Medical,Questionable
+https://www.consumerresearcher.com,fake,fake,General,Questionable
+https://www.noapc.com,fake,fake,General,Questionable
+https://www.ooir.org,fake,fake,Medical,Questionable
+https://www.sciencedirect.com/journal/computer-networks,original,legitimate,Engineering,Computer Networks journal
+https://www.sciencedirect.com/journal/journal-of-network-and-computer-applications,original,legitimate,Engineering,Journal of Network and Computer Applications
+https://link.springer.com/journal/11227,original,legitimate,Engineering,Springer journal
+https://link.springer.com/journal/11276,original,legitimate,Engineering,Springer journal
+https://www.nature.com/ncomms,original,legitimate,Science,Nature Communications
+https://www.nature.com/articles/s41586-023-05712-7,original,legitimate,Science,Nature article
+https://www.cell.com/cell-systems,original,legitimate,Biology,Cell Systems
+https://www.frontiersin.org/journals/computer-science,original,legitimate,Computer Science,Frontiers in Computer Science
+https://www.mdpi.com/journal/informatics,original,legitimate,Computer Science,MDPI Informatics
+https://www.mdpi.com/journal/applsci,original,legitimate,Engineering,MDPI Applied Sciences
+https://www.ieee.org/publications/ieee-transactions-on-computers.html,original,legitimate,Engineering,IEEE Transactions on Computers
+https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=6231020,original,legitimate,Engineering,IEEE Explore Recent Issue
+https://www.computer.org/csdl/magazine/co,original,legitimate,Computer Science,Computer Society Magazine
+https://www.asme.org/publications/journals,original,legitimate,Engineering,ASME Journals
+https://ascelibrary.org/journal/jse,original,legitimate,Engineering,ASCE Journal of Structural Engineering
+https://www.sae.org/publications/journals,original,legitimate,Engineering,SAE Journals
+https://iopscience.iop.org/journal/0957-4484,original,legitimate,Engineering,IOP Nanotechnology Journal
+https://royalsocietypublishing.org/journal/rsta,original,legitimate,Science,Royal Society Philosophical Transactions A
+https://www.osapublishing.org/josab/home.cfm,original,legitimate,Physics,JOSA B
+https://aip.scitation.org/journal/apl,original,legitimate,Physics,Applied Physics Letters
+https://pubs.rsc.org/en/journals/journalissues/cp,original,legitimate,Chemistry,Royal Society of Chemistry – Chemical Physics
+https://www.springer.com/journal/10489,original,legitimate,Computer Science,Springer Journal
+https://www.tandfonline.com/toc/tjsa20/current,original,legitimate,Engineering,Taylor & Francis Journal
+https://academic.oup.com/comjnl,original,legitimate,Computer Science,Oxford Academic Computer Journal
+https://www.igi-global.com/journal/american-journal-of-computers-and-information-technology/1029,original,legitimate,Computer Science,IGI Global Journal
+https://www.openaccessjournals.com,fake,suspicious,Engineering,Open Access Journals
+https://www.rapidpublishjournals.org,fake,suspicious,Engineering,Rapid Publish Journals
+https://www.ijser.org,fake,suspicious,Engineering,International Journal of Scientific & Engineering Research
+https://www.ijsciences.com,fake,suspicious,Engineering,International Journal of Sciences
+https://www.ijaiem.org,fake,suspicious,Engineering,International Journal of Advanced Innovation & Engineering Management
+https://www.ijiert.org,fake,suspicious,Engineering,International Journal of Innovative Engineering & Research Technology
+https://www.ijcseonline.org,fake,suspicious,Computer Science,International Journal of Computer Science
+https://www.ijesc.org,fake,suspicious,Engineering,International Journal of Engineering Science & Computing
+https://www.ijcset.net,fake,suspicious,Engineering,International Journal of Computer Science & Engineering Technology
+https://www.ijcsmc.com,fake,suspicious,Engineering,International Journal of Computer Science & Mobile Computing
+https://www.ijcseonline.net,fake,suspicious,Computer Science,International Journal of Computer Science Online
+https://www.ijircce.com,fake,suspicious,Engineering,International Journal of Innovative Research in Computer & Communication Engineering
+https://www.ijitee.org,fake,suspicious,Engineering,International Journal of Innovative Technology & Exploring Engineering
+https://www.ijrset.com,fake,suspicious,Engineering,International Journal of Research in Science, Engineering & Technology
+https://www.ijsrd.com,fake,suspicious,Engineering,International Journal for Scientific Research & Development
+https://www.ijesit.com,fake,suspicious,Engineering,International Journal of Engineering Science & Innovative Technology
+https://www.ijircst.org,fake,suspicious,Computer Science,International Journal of Innovative Research in Computer Science & Technology
+https://www.ijarcsms.com,fake,suspicious,Computer Science,International Journal of Advanced Research in Computer Science & Management Studies
+https://www.ijert.org,fake,suspicious,Engineering,International Journal of Engineering Research & Technology
+https://www.ijritcc.org,fake,suspicious,Engineering,International Journal of Research in Innovative Technology & Computer Communication
+https://www.ijcsmc.org,fake,suspicious,Engineering,International Journal of Computer Science & Mobile Computing
+https://www.ijcct.org,fake,suspicious,Engineering,International Journal of Computer & Communication Technology
+https://www.ijitcs.com,fake,suspicious,Computer Science,International Journal of Innovative Technology in Computer Science
+https://www.ijcns.com,fake,suspicious,Computer Science,International Journal of Computer Network & Security
+https://www.ijcset.net,fake,suspicious,Engineering,International Journal of Computer Science & Engineering Technology

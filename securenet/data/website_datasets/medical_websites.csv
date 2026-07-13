@@ -1,0 +1,304 @@
+url,site_source,detection_tag,category,notes
+https://www.who.int,original,legitimate,Medical,World Health Organization
+https://www.nih.gov,original,legitimate,Medical,National Institutes of Health
+https://pubmed.ncbi.nlm.nih.gov,original,legitimate,Medical,Official PubMed database
+https://www.nejm.org,original,legitimate,Medical,New England Journal of Medicine
+https://www.thelancet.com,original,legitimate,Medical,The Lancet official site
+https://www.cdc.gov,original,legitimate,Medical,Centers for Disease Control and Prevention
+http://who-fast-indexing-service.xyz,fake,suspicious,Medical,Fake indexing service name abuse
+http://nih-paper-approval-now.top,fake,fake,Medical,Impersonates NIH brand
+http://pubmed-journal-rank-checker.ru,fake,suspicious,Medical,Misleading ranking claim
+http://nejm-submission-guarantee.click,fake,malicious,Medical,Fraudulent acceptance promise
+http://thelancet-review-portal.win,fake,malicious,Medical,Spoofed review portal
+http://cdc-clinical-certificate.biz,fake,fake,Medical,Fake certification site
+https://www.nejm.org,original,legitimate,Medical,New England Journal of Medicine
+https://jamanetwork.com,original,legitimate,Medical,JAMA journals
+https://www.thelancet.com,original,legitimate,Medical,Lancet journals
+https://www.bmj.com,original,legitimate,Medical,British Medical Journal
+https://www.ncbi.nlm.nih.gov,original,legitimate,Medical,PubMed database
+https://pubmed.ncbi.nlm.nih.gov,original,legitimate,Medical,PubMed search
+https://www.who.int,original,legitimate,Medical,World Health Organization
+https://www.cdc.gov,original,legitimate,Medical,CDC health data
+https://www.medscape.com,original,legitimate,Medical,Medical reference
+https://www.clinicaltrials.gov,original,legitimate,Medical,Clinical trials database
+https://www.mdpi.com,original,legitimate,Medical,Open access journals
+https://www.frontiersin.org,original,legitimate,Medical,Frontiers journals
+https://www.springer.com/gp/medicine,original,legitimate,Medical,Springer medicine
+https://www.sciencedirect.com,original,legitimate,Medical,Elsevier journals
+https://www.hindawi.com,original,legitimate,Medical,Hindawi journals
+https://www.biomedcentral.com,original,legitimate,Medical,BMC journals
+https://www.karger.com,original,legitimate,Medical,Karger publishers
+https://www.elsevier.com,original,legitimate,Medical,Elsevier medical journals
+https://www.wiley.com,original,legitimate,Medical,Wiley medical journals
+https://academic.oup.com,original,legitimate,Medical,Oxford medical journals
+https://globalmedicalresearchjournal.com,fake,suspicious,Medical,Predatory journal
+https://internationalmedicalstudies.org,fake,suspicious,Medical,Unknown publisher
+https://worldwidemedicalresearchhub.net,fake,suspicious,Medical,Predatory publisher
+https://openaccessmedicaljournal.com,fake,suspicious,Medical,Fake open access
+https://elitejournalofmedicalscience.org,fake,suspicious,Medical,Predatory journal
+https://universalmedicalresearchpublications.com,fake,suspicious,Medical,Unknown publisher
+https://scientificmedicalinsights.net,fake,suspicious,Medical,Fake journal
+https://rapidpublishmedicaljournals.org,fake,suspicious,Medical,Fast publish scam
+https://globalhealthandmedicaljournal.com,fake,suspicious,Medical,Predatory journal
+https://innovativemedicalresearchhub.org,fake,suspicious,Medical,Unknown publisher
+https://primejournalofmedicalscience.com,fake,suspicious,Medical,Predatory journal
+https://worldjournalofmedicaldiscoveries.net,fake,suspicious,Medical,Unknown journal
+https://internationalmedicalresearch.org,fake,suspicious,Medical,Predatory journal
+https://openaccesshealthreports.com,fake,suspicious,Medical,Fake open access
+https://advancedmedicaljournal.net,fake,suspicious,Medical,Predatory journal
+https://medicalresearchfrontiers.org,fake,suspicious,Medical,Unknown publisher
+https://globaljournalofhealthinnovation.com,fake,suspicious,Medical,Fake journal
+https://modernmedicalresearchhub.net,fake,suspicious,Medical,Predatory publisher
+https://premiermedicaljournals.org,fake,suspicious,Medical,Unknown publisher
+https://scientifichealthreview.com,fake,suspicious,Medical,Fake review journal
+https://fasttrackmedicalpublications.net,fake,suspicious,Medical,Fast publish scam
+https://unitedjournalofmedicine.org,fake,suspicious,Medical,Predatory journal
+https://healthresearchopenaccess.com,fake,suspicious,Medical,Fake open access
+https://medicalstudiesworldwide.net,fake,suspicious,Medical,Unknown publisher
+https://globalhealthreportsjournal.org,fake,suspicious,Medical,Fake journal
+https://journalofmedicalbreakthroughs.com,fake,suspicious,Medical,Predatory journal
+https://nextgenmedicaljournal.net,fake,suspicious,Medical,Unknown publisher
+https://internationaljournalofhealthreviews.org,fake,suspicious,Medical,Fake review journal
+https://scientificadvancesinmedicine.com,fake,suspicious,Medical,Predatory journal
+https://healthinnovationjournal.net,fake,suspicious,Medical,Unknown journal
+https://openmedicalresearchjournal.org,fake,suspicious,Medical,Predatory journal
+https://globaljournalofhealthpractice.com,fake,suspicious,Medical,Fake journal
+https://medicalresearchhub.net,fake,suspicious,Medical,Unknown publisher
+https://healthresearchinsights.org,fake,suspicious,Medical,Predatory journal
+https://advancedhealthstudiesjournal.com,fake,suspicious,Medical,Fake journal
+https://worldjournalofmedicalinnovation.net,fake,suspicious,Medical,Unknown publisher
+https://medicalresearchfrontline.org,fake,suspicious,Medical,Predatory journal
+https://healthexplorerjournal.com,fake,suspicious,Medical,Fake journal
+https://globalhealthreportsjournal.net,fake,suspicious,Medical,Unknown publisher
+https://journalofmodernmedicine.org,fake,suspicious,Medical,Predatory journal
+https://rapidmedicalresearchhub.com,fake,suspicious,Medical,Fast publish scam
+https://internationalhealthjournal.net,fake,suspicious,Medical,Unknown publisher
+https://scientificmedicalworld.org,fake,suspicious,Medical,Fake journal
+https://healthinnovationresearch.com,fake,suspicious,Medical,Predatory journal
+https://globalmedicalinsightsjournal.net,fake,suspicious,Medical,Unknown publisher
+https://healthstudiesadvance.org,fake,suspicious,Medical,Predatory journal
+https://journalofmedicineandresearch.com,fake,suspicious,Medical,Fake journal
+https://medicalresearchupdates.net,fake,suspicious,Medical,Unknown publisher
+https://worldwidemedicaljournals.org,fake,suspicious,Medical,Predatory journal
+https://healthdiscoveriesjournal.com,fake,suspicious,Medical,Fake journal
+https://medicalresearchglobalreports.net,fake,suspicious,Medical,Unknown publisher
+https://healthinnovationshub.org,fake,suspicious,Medical,Predatory journal
+https://medicaljournalhubworld.com,fake,suspicious,Medical,Fake journal
+https://advancedmedicaljournalhub.net,fake,suspicious,Medical,Unknown publisher
+https://globalmedicalreviewhub.org,fake,suspicious,Medical,Predatory journal
+https://healthresearchfrontline.com,fake,suspicious,Medical,Fake journal
+https://internationalmedicaljournalhub.net,fake,suspicious,Medical,Unknown publisher
+https://journalofhealthadvancement.org,fake,suspicious,Medical,Predatory journal
+https://medicalinnovationhub.com,fake,suspicious,Medical,Fake journal
+https://globaljournalofmedicalscience.net,fake,suspicious,Medical,Unknown publisher
+https://www.healthwriterhub.com/top-medical-journals/,original,legitimate,Medical,Top medical journals overview
+https://journals.bmj.com/,original,legitimate,Medical,BMJ journals portal
+https://themedwriters.com/top-medical-journals/,original,legitimate,Medical,Medical journals ranking
+https://research.com/journal/the-lancet,original,legitimate,Medical,Research.com profile of The Lancet
+https://research.com/journal/new-england-journal-of-medicine,original,legitimate,Medical,Research.com profile of NEJM
+https://research.com/journal/nature-medicine,original,legitimate,Medical,Nature Medicine profile
+https://research.com/journal/the-lancet-oncology,original,legitimate,Medical,The Lancet Oncology profile
+https://research.com/journal/european-heart-journal,original,legitimate,Medical,European Heart Journal profile
+https://research.com/journal/cancer-cell,original,legitimate,Medical,Cancer Cell journal profile
+https://research.com/journal/the-lancet-respiratory-medicine,original,legitimate,Medical,The Lancet Respiratory Medicine profile
+https://research.com/journal/gastroenterology,original,legitimate,Medical,Gastroenterology journal profile
+https://research.com/journal/gut,original,legitimate,Medical,Gut journal profile
+https://research.com/journal/immunity,original,legitimate,Medical,Immunity journal profile
+https://research.com/journal/brain,original,legitimate,Medical,Brain journal profile
+https://scholar.google.com/citations?view_op=top_venues&hl=en&vq=med,original,legitimate,Medical,Google Scholar top medical journals
+https://research.com/journal/mmwr-morbidity-and-mortality-weekly-report,original,legitimate,Medical,MMWR profile
+https://research.com/journal/annals-of-internal-medicine,original,legitimate,Medical,Annals of Internal Medicine profile
+https://research.com/journal/cell-metabolism,original,legitimate,Medical,Cell Metabolism journal profile
+https://research.com/journal/hepatology,original,legitimate,Medical,Hepatology journal profile
+https://research.com/journal/molecular-psychiatry,original,legitimate,Medical,Molecular Psychiatry profile
+https://research.com/journal/international-journal-of-molecular-sciences,original,legitimate,Medical,IJMS profile
+https://ijtmrph.org/,original,legitimate,Medical,International Journal of Tropical Medicine and Public Health
+https://www.science.org/toc/stm/current,original,legitimate,Medical,Science STM journals
+https://cts.sciencemag.org/scc/#/login,original,legitimate,Medical,Clinical and Translational Science login
+https://asidejournals.com/,original,legitimate,Medical,ASIDE Journals
+https://link.springer.com/,original,legitimate,Medical,Springer journals portal
+https://ooir.org/,original,legitimate,Medical,Open Online International Research
+https://scholar.google.com/,original,legitimate,Medical,Google Scholar
+https://www.researchpromotion.com/,original,legitimate,Medical,Research promotion platform
+https://www.resurchify.com/,original,legitimate,Medical,Resurchify journal database
+https://www.annexpublishers.com/,original,legitimate,Medical,Annex Publishers
+https://ccp.jhu.edu/,original,legitimate,Medical,Johns Hopkins Center for Communication Programs
+https://www.amnhealthcare.com/,original,legitimate,Medical,AMN Healthcare resources
+https://www.practicebuilders.com/,original,legitimate,Medical,Medical practice management
+https://www.nejm.org/,original,legitimate,Medical,NEJM official site
+https://acoem.org/,original,legitimate,Medical,American College of Occupational and Environmental Medicine
+https://directivepublications.org/,original,legitimate,Medical,Directive Publications
+https://tools.niehs.nih.gov/,original,legitimate,Medical,NIEHS tools
+https://libguides.anu.edu.au/,original,legitimate,Medical,ANU library guides
+https://www.osmosis.org/,original,legitimate,Medical,Osmosis medical education
+https://www.omicsonline.org/,original,legitimate,Medical,OMICS Open Access journals
+https://www.scimagojr.com/,original,legitimate,Medical,SJR journal ranking
+https://ijms.info/,original,legitimate,Medical,International Journal of Medical Sciences
+https://nmji.in/,original,legitimate,Medical,NMJI Indian medical journal
+https://www.freemedicaljournals.com/,original,legitimate,Medical,Free medical journals access
+https://medlib.belmont.edu/,original,legitimate,Medical,Belmont University Medical Libraryhttps://www.healthwriterhub.com/top-medical-journals/,original,legitimate,Medical,Top medical journals overview
+https://journals.bmj.com/,original,legitimate,Medical,BMJ journals portal
+https://themedwriters.com/top-medical-journals/,original,legitimate,Medical,Medical journals ranking
+https://research.com/journal/the-lancet,original,legitimate,Medical,Research.com profile of The Lancet
+https://research.com/journal/new-england-journal-of-medicine,original,legitimate,Medical,Research.com profile of NEJM
+https://research.com/journal/nature-medicine,original,legitimate,Medical,Nature Medicine profile
+https://research.com/journal/the-lancet-oncology,original,legitimate,Medical,The Lancet Oncology profile
+https://research.com/journal/european-heart-journal,original,legitimate,Medical,European Heart Journal profile
+https://research.com/journal/cancer-cell,original,legitimate,Medical,Cancer Cell journal profile
+https://research.com/journal/the-lancet-respiratory-medicine,original,legitimate,Medical,The Lancet Respiratory Medicine profile
+https://research.com/journal/gastroenterology,original,legitimate,Medical,Gastroenterology journal profile
+https://research.com/journal/gut,original,legitimate,Medical,Gut journal profile
+https://research.com/journal/immunity,original,legitimate,Medical,Immunity journal profile
+https://research.com/journal/brain,original,legitimate,Medical,Brain journal profile
+https://scholar.google.com/citations?view_op=top_venues&hl=en&vq=med,original,legitimate,Medical,Google Scholar top medical journals
+https://research.com/journal/mmwr-morbidity-and-mortality-weekly-report,original,legitimate,Medical,MMWR profile
+https://research.com/journal/annals-of-internal-medicine,original,legitimate,Medical,Annals of Internal Medicine profile
+https://research.com/journal/cell-metabolism,original,legitimate,Medical,Cell Metabolism journal profile
+https://research.com/journal/hepatology,original,legitimate,Medical,Hepatology journal profile
+https://research.com/journal/molecular-psychiatry,original,legitimate,Medical,Molecular Psychiatry profile
+https://research.com/journal/international-journal-of-molecular-sciences,original,legitimate,Medical,IJMS profile
+https://ijtmrph.org/,original,legitimate,Medical,International Journal of Tropical Medicine and Public Health
+https://www.science.org/toc/stm/current,original,legitimate,Medical,Science STM journals
+https://cts.sciencemag.org/scc/#/login,original,legitimate,Medical,Clinical and Translational Science login
+https://asidejournals.com/,original,legitimate,Medical,ASIDE Journals
+https://link.springer.com/,original,legitimate,Medical,Springer journals portal
+https://ooir.org/,original,legitimate,Medical,Open Online International Research
+https://scholar.google.com/,original,legitimate,Medical,Google Scholar
+https://www.researchpromotion.com/,original,legitimate,Medical,Research promotion platform
+https://www.resurchify.com/,original,legitimate,Medical,Resurchify journal database
+https://www.annexpublishers.com/,original,legitimate,Medical,Annex Publishers
+https://ccp.jhu.edu/,original,legitimate,Medical,Johns Hopkins Center for Communication Programs
+https://www.amnhealthcare.com/,original,legitimate,Medical,AMN Healthcare resources
+https://www.practicebuilders.com/,original,legitimate,Medical,Medical practice management
+https://www.nejm.org/,original,legitimate,Medical,NEJM official site
+https://acoem.org/,original,legitimate,Medical,American College of Occupational and Environmental Medicine
+https://directivepublications.org/,original,legitimate,Medical,Directive Publications
+https://tools.niehs.nih.gov/,original,legitimate,Medical,NIEHS tools
+https://libguides.anu.edu.au/,original,legitimate,Medical,ANU library guides
+https://www.osmosis.org/,original,legitimate,Medical,Osmosis medical education
+https://www.omicsonline.org/,original,legitimate,Medical,OMICS Open Access journals
+https://www.scimagojr.com/,original,legitimate,Medical,SJR journal ranking
+https://ijms.info/,original,legitimate,Medical,International Journal of Medical Sciences
+https://nmji.in/,original,legitimate,Medical,NMJI Indian medical journal
+https://www.freemedicaljournals.com/,original,legitimate,Medical,Free medical journals access
+https://medlib.belmont.edu/,original,legitimate,Medical,Belmont University Medical Library
+https://globalmedicalresearchjournal.com,fake,suspicious,Medical,Predatory medical journal
+https://internationaljournalofadvancedmedicine.org,fake,suspicious,Medical,Fake advanced medicine journal
+https://worldwideclinicalstudies.net,fake,suspicious,Medical,Predatory clinical studies
+https://openaccessmedicalhub.com,fake,suspicious,Medical,Fake open access
+https://elitejournalofhealthscience.org,fake,suspicious,Medical,Predatory health journal
+https://universalmedresearchpublications.com,fake,suspicious,Medical,Fake medical publisher
+https://scientificmedicalinsights.net,fake,suspicious,Medical,Predatory journal
+https://rapidpublishmedicaljournals.org,fake,suspicious,Medical,Fast publish scam
+https://globalhealthandmedicinejournal.com,fake,suspicious,Medical,Fake journal
+https://innovativemedicalresearchhub.org,fake,suspicious,Medical,Predatory journal
+https://primejournalofclinicalmedicine.com,fake,suspicious,Medical,Unknown publisher
+https://worldjournalofmedicaldiscoveries.net,fake,suspicious,Medical,Fake medical journal
+https://internationalhealthscienceresearch.org,fake,suspicious,Medical,Predatory journal
+https://openaccessclinicalreports.com,fake,suspicious,Medical,Fake clinical reports
+https://advancedbiomedicaljournal.net,fake,suspicious,Medical,Unknown publisher
+https://medicalsciencefrontiers.org,fake,suspicious,Medical,Predatory journal
+https://globaljournalofhealthinnovation.com,fake,suspicious,Medical,Fake medical innovation journal
+https://modernclinicalresearchhub.net,fake,suspicious,Medical,Unknown publisher
+https://premiermedicaljournals.org,fake,suspicious,Medical,Predatory journal
+https://scientifichealthreview.com,fake,suspicious,Medical,Fake health review
+https://fasttrackmedicalpublications.net,fake,suspicious,Medical,Fast publish scam
+https://unitedjournalofmedicine.org,fake,suspicious,Medical,Predatory journal
+https://healthresearchopenaccess.com,fake,suspicious,Medical,Fake OA journal
+https://clinicalstudiesworldwide.net,fake,suspicious,Medical,Unknown publisher
+https://globalbiomedicalreports.org,fake,suspicious,Medical,Predatory biomedical journal
+https://journalofmedicalbreakthroughs.com,fake,suspicious,Medical,Fake medical breakthroughs
+https://nextgenhealthsciencejournal.net,fake,suspicious,Medical,Predatory journal
+https://internationaljournalofmedreviews.org,fake,suspicious,Medical,Unknown publisher
+https://scientificadvancesinmedicine.com,fake,suspicious,Medical,Predatory journal
+https://healthcareinnovationjournal.net,fake,suspicious,Medical,Fake medical journal
+https://openmedicalresearchjournal.org,fake,suspicious,Medical,Unknown OA journal
+https://globaljournalofclinicalpractice.com,fake,suspicious,Medical,Fake medical practice journal
+https://biomedicalsciencehub.net,fake,suspicious,Medical,Predatory journal
+https://medicalresearchinsights.org,fake,suspicious,Medical,Unknown publisher
+https://advancedhealthstudiesjournal.com,fake,suspicious,Medical,Predatory journal
+https://worldjournalofclinicalinnovation.net,fake,suspicious,Medical,Fake clinical innovation journal
+https://medicalresearchfrontiers.org,fake,suspicious,Medical,Predatory journal
+https://healthscienceexplorer.com,fake,suspicious,Medical,Unknown publisher
+https://globalclinicalreportsjournal.net,fake,suspicious,Medical,Fake journal
+https://journalofmodernmedicine.org,fake,suspicious,Medical,Predatory journal
+https://rapidmedicalresearchhub.com,fake,suspicious,Medical,Fast publish scam
+https://internationalbiomedicaljournal.net,fake,suspicious,Medical,Predatory journal
+https://scientificmedicalworld.org,fake,suspicious,Medical,Fake journal
+https://healthinnovationresearch.com,fake,suspicious,Medical,Unknown publisher
+https://globalmedicalinsightsjournal.net,fake,suspicious,Medical,Predatory journal
+https://clinicalmedicineadvance.org,fake,suspicious,Medical,Fake medical journal
+https://journalofhealthscienceandresearch.com,fake,suspicious,Medical,Unknown publisher
+https://medicalresearchupdates.net,fake,suspicious,Medical,Predatory journal
+https://worldwidehealthjournals.org,fake,suspicious,Medical,Fake medical journal
+https://biomedicaldiscoveriesjournal.com,fake,suspicious,Medical,Predatory journal
+https://healthscienceglobalreports.net,fake,suspicious,Medical,Unknown publisher
+https://clinicalresearchinnovations.org,fake,suspicious,Medical,Fake research journal
+https://medicaljournalhubworld.com,fake,suspicious,Medical,Predatory journal
+https://advancedclinicalsciencejournal.net,fake,suspicious,Medical,Unknown publisher
+https://globalmedicalreviewhub.org,fake,suspicious,Medical,Predatory journal
+https://healthresearchfrontline.com,fake,suspicious,Medical,Fake medical research
+https://internationalmedicalsciencehub.net,fake,suspicious,Medical,Unknown publisher
+https://journalofhealthcareadvancement.org,fake,suspicious,Medical,Predatory journal
+https://medicalscienceinnovationshub.com,fake,suspicious,Medical,Fake medical journal
+https://globaljournalofbiomedicalscience.net,fake,suspicious,Medical,Unknown publisher
+https://globalmedicalresearchjournal.com,fake,suspicious,Medical,Predatory medical journal
+https://internationaljournalofadvancedmedicine.org,fake,suspicious,Medical,Fake advanced medicine journal
+https://worldwideclinicalstudies.net,fake,suspicious,Medical,Predatory clinical studies
+https://openaccessmedicalhub.com,fake,suspicious,Medical,Fake open access
+https://elitejournalofhealthscience.org,fake,suspicious,Medical,Predatory health journal
+https://universalmedresearchpublications.com,fake,suspicious,Medical,Fake medical publisher
+https://scientificmedicalinsights.net,fake,suspicious,Medical,Predatory journal
+https://rapidpublishmedicaljournals.org,fake,suspicious,Medical,Fast publish scam
+https://globalhealthandmedicinejournal.com,fake,suspicious,Medical,Fake journal
+https://innovativemedicalresearchhub.org,fake,suspicious,Medical,Predatory journal
+https://primejournalofclinicalmedicine.com,fake,suspicious,Medical,Unknown publisher
+https://worldjournalofmedicaldiscoveries.net,fake,suspicious,Medical,Fake medical journal
+https://internationalhealthscienceresearch.org,fake,suspicious,Medical,Predatory journal
+https://openaccessclinicalreports.com,fake,suspicious,Medical,Fake clinical reports
+https://advancedbiomedicaljournal.net,fake,suspicious,Medical,Unknown publisher
+https://medicalsciencefrontiers.org,fake,suspicious,Medical,Predatory journal
+https://globaljournalofhealthinnovation.com,fake,suspicious,Medical,Fake medical innovation journal
+https://modernclinicalresearchhub.net,fake,suspicious,Medical,Unknown publisher
+https://premiermedicaljournals.org,fake,suspicious,Medical,Predatory journal
+https://scientifichealthreview.com,fake,suspicious,Medical,Fake health review
+https://fasttrackmedicalpublications.net,fake,suspicious,Medical,Fast publish scam
+https://unitedjournalofmedicine.org,fake,suspicious,Medical,Predatory journal
+https://healthresearchopenaccess.com,fake,suspicious,Medical,Fake OA journal
+https://clinicalstudiesworldwide.net,fake,suspicious,Medical,Unknown publisher
+https://globalbiomedicalreports.org,fake,suspicious,Medical,Predatory biomedical journal
+https://journalofmedicalbreakthroughs.com,fake,suspicious,Medical,Fake medical breakthroughs
+https://nextgenhealthsciencejournal.net,fake,suspicious,Medical,Predatory journal
+https://internationaljournalofmedreviews.org,fake,suspicious,Medical,Unknown publisher
+https://scientificadvancesinmedicine.com,fake,suspicious,Medical,Predatory journal
+https://healthcareinnovationjournal.net,fake,suspicious,Medical,Fake medical journal
+https://openmedicalresearchjournal.org,fake,suspicious,Medical,Unknown OA journal
+https://globaljournalofclinicalpractice.com,fake,suspicious,Medical,Fake medical practice journal
+https://biomedicalsciencehub.net,fake,suspicious,Medical,Predatory journal
+https://medicalresearchinsights.org,fake,suspicious,Medical,Unknown publisher
+https://advancedhealthstudiesjournal.com,fake,suspicious,Medical,Predatory journal
+https://worldjournalofclinicalinnovation.net,fake,suspicious,Medical,Fake clinical innovation journal
+https://medicalresearchfrontiers.org,fake,suspicious,Medical,Predatory journal
+https://healthscienceexplorer.com,fake,suspicious,Medical,Unknown publisher
+https://globalclinicalreportsjournal.net,fake,suspicious,Medical,Fake journal
+https://journalofmodernmedicine.org,fake,suspicious,Medical,Predatory journal
+https://rapidmedicalresearchhub.com,fake,suspicious,Medical,Fast publish scam
+https://internationalbiomedicaljournal.net,fake,suspicious,Medical,Predatory journal
+https://scientificmedicalworld.org,fake,suspicious,Medical,Fake journal
+https://healthinnovationresearch.com,fake,suspicious,Medical,Unknown publisher
+https://globalmedicalinsightsjournal.net,fake,suspicious,Medical,Predatory journal
+https://clinicalmedicineadvance.org,fake,suspicious,Medical,Fake medical journal
+https://journalofhealthscienceandresearch.com,fake,suspicious,Medical,Unknown publisher
+https://medicalresearchupdates.net,fake,suspicious,Medical,Predatory journal
+https://worldwidehealthjournals.org,fake,suspicious,Medical,Fake medical journal
+https://biomedicaldiscoveriesjournal.com,fake,suspicious,Medical,Predatory journal
+https://healthscienceglobalreports.net,fake,suspicious,Medical,Unknown publisher
+https://clinicalresearchinnovations.org,fake,suspicious,Medical,Fake research journal
+https://medicaljournalhubworld.com,fake,suspicious,Medical,Predatory journal
+https://advancedclinicalsciencejournal.net,fake,suspicious,Medical,Unknown publisher
+https://globalmedicalreviewhub.org,fake,suspicious,Medical,Predatory journal
+https://healthresearchfrontline.com,fake,suspicious,Medical,Fake medical research
+https://internationalmedicalsciencehub.net,fake,suspicious,Medical,Unknown publisher
+https://journalofhealthcareadvancement.org,fake,suspicious,Medical,Predatory journal
+https://medicalscienceinnovationshub.com,fake,suspicious,Medical,Fake medical journal
+https://globaljournalofbiomedicalscience.net,fake,suspicious,Medical,Unknown publisher

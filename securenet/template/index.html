@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureNet · modern journal verification</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f4faff;
+            color: #000000;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: white;
+            border-bottom: 3px solid #cce6ff;
+            padding: 0.8rem 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 80, 150, 0.05);
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-left i {
+            font-size: 2rem;
+            color: #0077cc;
+        }
+
+        .nav-left span {
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: #003366;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: black;
+            font-weight: 500;
+            transition: 0.2s;
+            padding: 0.4rem 0;
+        }
+
+        .nav-menu a:hover {
+            color: #0077cc;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #0077cc;
+            color: #0077cc;
+            padding: 0.5rem 1.5rem;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.15s;
+            text-decoration: none;
+        }
+
+        .btn-outline:hover {
+            background: #e6f2ff;
+        }
+
+        .btn-filled {
+            background: #cce6ff;
+            border: 2px solid #0077cc;
+            color: #0077cc;
+            padding: 0.5rem 1.5rem;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.15s;
+            text-decoration: none;
+        }
+
+        .btn-filled:hover {
+            background: #b8daff;
+        }
+
+        section {
+            min-height: 100vh;
+            padding: 6rem 5% 4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        #home {
+            background: linear-gradient(145deg, #d9ecff, #f0f8ff);
+            padding-top: 80px;
+        }
+
+        .home-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .home-content {
+            flex: 1 1 400px;
+        }
+
+        .home-content h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: black;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .home-content p {
+            font-size: 1.3rem;
+            color: black;
+            opacity: 0.8;
+            margin-bottom: 2.5rem;
+            max-width: 650px;
+        }
+
+        .home-buttons {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: #0077cc;
+            border: 2px solid #0077cc;
+            color: white;
+            padding: 0.9rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.15s;
+            text-decoration: none;
+        }
+
+        .btn-primary:hover {
+            background: #005fa3;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid #0077cc;
+            color: #0077cc;
+            padding: 0.9rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.15s;
+            text-decoration: none;
+        }
+
+        .btn-secondary:hover {
+            background: #e6f2ff;
+        }
+
+        .home-illustration {
+            flex: 1 1 300px;
+            display: flex;
+            justify-content: center;
+            font-size: 12rem;
+            color: #003f7f;
+            filter: drop-shadow(0 20px 30px #9fc9ff);
+        }
+
+        #about {
+            background: white;
+        }
+
+        #about h2,
+        #features h2,
+        #contact h2 {
+            font-size: 2.8rem;
+            color: black;
+            margin-bottom: 2rem;
+        }
+
+        .about-text {
+            max-width: 1100px;
+            font-size: 1.2rem;
+            color: black;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+        }
+
+        .about-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .about-list li {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+        }
+
+        .about-list i {
+            color: #0077cc;
+            font-size: 1.3rem;
+        }
+
+        #features {
+            background: #f4faff;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 2rem;
+            padding: 2rem 1.5rem;
+            box-shadow: 0 15px 30px -12px rgba(0, 80, 150, 0.15);
+            border: 1px solid #d9ebff;
+            transition: 0.3s ease;
+            cursor: pointer;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 40px -15px #2f6b9f80;
+        }
+
+        .feature-card i {
+            font-size: 2.8rem;
+            color: #66b5ff;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            color: black;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card p {
+            color: black;
+            opacity: 0.8;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-detail {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            color: black;
+            border-top: 1px solid #d9ebff;
+            margin-top: 1rem;
+            padding-top: 0;
+        }
+
+        .feature-card.active .feature-detail {
+            max-height: 200px;
+            padding-top: 1rem;
+        }
+
+        #contact {
+            background: white;
+        }
+
+        .contact-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3rem;
+        }
+
+        .contact-form {
+            flex: 2 1 400px;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem 1.2rem;
+            border: 2px solid #d9ebff;
+            border-radius: 1.5rem;
+            font-size: 1rem;
+            background: white;
+            color: black;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #0077cc;
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(0, 119, 204, 0.1);
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+        }
+
+        .contact-info {
+            flex: 1 1 250px;
+            background: #f4faff;
+            padding: 2rem;
+            border-radius: 2rem;
+            border: 1px solid #d9ebff;
+        }
+
+        .contact-info p {
+            margin: 1rem 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contact-info i {
+            color: #0077cc;
+            width: 25px;
+        }
+
+        footer {
+            background: white;
+            border-top: 3px solid #cce6ff;
+            padding: 2rem 5%;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links a,
+        .footer-policy a {
+            text-decoration: none;
+            color: black;
+            margin: 0 1rem 0 0;
+            font-weight: 500;
+        }
+
+        .footer-links a:hover,
+        .footer-policy a:hover {
+            color: #0077cc;
+        }
+
+        .social i {
+            font-size: 1.5rem;
+            color: #0077cc;
+            margin: 0 0.5rem;
+            transition: 0.2s;
+        }
+
+        .social i:hover {
+            color: #003f7f;
+        }
+
+        .copyright {
+            text-align: center;
+            color: black;
+            opacity: 0.7;
+            margin-top: 1rem;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 900px) {
+            nav {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .home-container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .home-buttons {
+                justify-content: center;
+            }
+
+            .home-content h1 {
+                font-size: 2.8rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="nav-left">
+            <i class="fas fa-shield-halved"></i>
+            <span>SecureNet – Journal Verification System</span>
+        </div>
+        <ul class="nav-menu">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#features">Features</a></li>
+        </ul>
+        <div class="nav-buttons">
+            {% if user.is_authenticated %}
+            <a href="{% url 'user:dashboard' %}" class="btn-outline">Dashboard</a>
+            <a href="{% url 'user:logout' %}" class="btn-filled">Logout</a>
+            {% else %}
+            <a href="{% url 'user:login' %}" class="btn-outline">Login</a>
+            <a href="{% url 'user:register' %}" class="btn-filled">Register</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <section id="home">
+        <div class="home-container">
+            <div class="home-content">
+                <h1>Protecting Research Integrity with Intelligent Journal Verification</h1>
+                <p>AI-powered system that detects fake, predatory, and suspicious journals using domain analysis,
+                    blacklist validation, and machine learning.</p>
+                <div class="home-buttons">
+                    {% if user.is_authenticated %}
+                    <a href="{% url 'user:dashboard' %}" class="btn-primary">Go to Dashboard</a>
+                    <a href="#features" class="btn-secondary">Learn More</a>
+                    {% else %}
+                    <a href="{% url 'user:register' %}" class="btn-primary">Get Started</a>
+                    <a href="#about" class="btn-secondary">Learn More</a>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="home-illustration">
+                <i class="fas fa-shield"></i>
+                <i class="fas fa-file-circle-check" style="font-size: 5rem; transform: translateX(-30px);"></i>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="fade-in">
+        <h2>About SecureNet</h2>
+        <div class="about-text">
+            <p>The rise of predatory journals in academic publishing has created a critical need for intelligent
+                verification systems. Thousands of deceptive journals publish low-quality or fake research, undermining
+                scholarly integrity and wasting resources.</p>
+            <p><strong>SecureNet</strong> helps researchers, students, institutions, and professionals by performing
+                deep journal analysis:</p>
+            <ul class="about-list">
+                <li><i class="fas fa-check-circle"></i> ISSN verification (print & online)</li>
+                <li><i class="fas fa-check-circle"></i> Domain age analysis</li>
+                <li><i class="fas fa-check-circle"></i> SSL security check</li>
+                <li><i class="fas fa-check-circle"></i> Blacklist detection (predatory databases)</li>
+                <li><i class="fas fa-check-circle"></i> Indexing validation: Scopus, PubMed, WoS, DOAJ</li>
+                <li><i class="fas fa-check-circle"></i> Risk score calculation (0–100)</li>
+                <li><i class="fas fa-check-circle"></i> Machine learning classification</li>
+            </ul>
+            <p>SecureNet ensures transparency, credibility, and research authenticity by providing an AI-driven journal
+                verification mechanism that protects scholars from fraudulent and misleading publications. Our platform
+                combines advanced algorithms with trusted academic data sources to deliver reliable, real-time
+                assessments.</p>
+        </div>
+    </section>
+
+    <section id="features" class="fade-in">
+        <h2>Core Features</h2>
+        <div class="features-grid" id="featureGrid">
+            <div class="feature-card" onclick="toggleCard(this)">
+                <i class="fas fa-check-double"></i>
+                <h3>Journal Authenticity Detection</h3>
+                <p>Deep verification of journal credentials, publisher history, and metadata.</p>
+                <div class="feature-detail">
+                    ✓ Editorial board check · ✓ ISSN match · ✓ Publisher reputation
+                </div>
+            </div>
+            <div class="feature-card" onclick="toggleCard(this)">
+                <i class="fas fa-skull-crossbones"></i>
+                <h3>Predatory Journal Blacklist</h3>
+                <p>Real-time scan against Beall's list, Cabells, and community blacklists.</p>
+                <div class="feature-detail">
+                    ✓ 20K+ blacklisted journals · ✓ weekly updates · ✓ alert system
+                </div>
+            </div>
+            <div class="feature-card" onclick="toggleCard(this)">
+                <i class="fas fa-barcode"></i>
+                <h3>ISSN & Publisher Validation</h3>
+                <p>Verifies print/online ISSN against official records and publisher database.</p>
+                <div class="feature-detail">
+                    ✓ ISSN portal check · ✓ matching rate · ✓ publisher transparency
+                </div>
+            </div>
+            <div class="feature-card" onclick="toggleCard(this)">
+                <i class="fas fa-database"></i>
+                <h3>Indexing Verification</h3>
+                <p>Checks presence in Scopus, PubMed, Web of Science, DOAJ, and more.</p>
+                <div class="feature-detail">
+                    ✓ real-time API queries · ✓ indexing history · ✓ coverage analysis
+                </div>
+            </div>
+            <div class="feature-card" onclick="toggleCard(this)">
+                <i class="fas fa-chart-pie"></i>
+                <h3>Risk Score Generation</h3>
+                <p>0–100 scale with detailed breakdown: green/yellow/red indicator.</p>
+                <div class="feature-detail">
+                    ✓ domain age · ✓ blacklist · ✓ indexing · ✓ ML weight
+                </div>
+            </div>
+            <div class="feature-card" onclick="toggleCard(this)">
+                <i class="fas fa-brain"></i>
+                <h3>Machine Learning Classification</h3>
+                <p>AI model trained on verified journals to detect suspicious patterns.</p>
+                <div class="feature-detail">
+                    ✓ 98.7% accuracy · ✓ continuous learning · ✓ explainable AI
+                </div>
+            </div>
+            <div class="feature-card" onclick="toggleCard(this)">
+                <i class="fas fa-history"></i>
+                <h3>History Tracking</h3>
+                <p>Audit trail for each journal, version changes, and past verifications.</p>
+                <div class="feature-detail">
+                    ✓ user history · ✓ journal timeline · ✓ PDF export
+                </div>
+            </div>
+            <div class="feature-card" onclick="toggleCard(this)">
+                <i class="fas fa-lock"></i>
+                <h3>Secure Login & Role Access</h3>
+                <p>Multi-role access: admin, researcher, institution with encrypted storage.</p>
+                <div class="feature-detail">
+                    ✓ 2FA · ✓ role-based dashboards · ✓ audit logs
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" style="background: #eef7ff; padding: 100px 5% 80px; border-top: 2px solid #cce6ff;">
+        <h2>Contact Us</h2>
+        <div class="contact-container">
+            <form class="contact-form" method="post" action="{% url 'user:home' %}">
+                {% csrf_token %}
+                {% if messages %}
+                    <div style="margin-bottom: 20px; padding: 15px; border-radius: 12px; background: #e6f6f2; border: 1px solid #10b981; color: #166534; font-size: 14px; font-weight: 500;">
+                        {% for message in messages %}
+                            {{ message }}
+                        {% endfor %}
+                    </div>
+                {% endif %}
+                <div class="form-group">
+                    <input type="text" name="name" placeholder="Your Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" name="email" placeholder="Email Address" required>
+                </div>
+                <div class="form-group">
+                    <textarea name="message" placeholder="Your Message" required></textarea>
+                </div>
+                <div>
+                    <button type="submit" class="btn-primary">Send Message</button>
+                </div>
+            </form>
+            <div class="contact-info">
+                <p><i class="fas fa-envelope"></i> support@securenet.com</p>
+                <p><i class="fas fa-phone"></i> +91-XXXXXXXXXX</p>
+                <p><i class="fas fa-map-marker-alt"></i> India</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#features">Features</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <div class="footer-policy">
+                <a href="{% url 'user:privacy_policy' %}">Privacy Policy</a>
+                <a href="{% url 'user:terms_conditions' %}">Terms & Conditions</a>
+            </div>
+            <div class="social">
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-github"></i></a>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2026 SecureNet – Journal Verification System. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                const target = document.querySelector(targetId);
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        window.toggleCard = function (card) {
+            card.classList.toggle('active');
+        };
+
+        const faders = document.querySelectorAll('.fade-in');
+        const appearOptions = { threshold: 0.2, rootMargin: '0px 0px -50px 0px' };
+        const appearOnScroll = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, appearOptions);
+
+        faders.forEach(fader => appearOnScroll.observe(fader));
+    </script>
+</body>
+
+</html>

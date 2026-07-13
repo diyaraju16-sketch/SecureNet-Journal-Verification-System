@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Journal Model Templates · SecureNet</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f0f4ff;
+            color: #0a1628;
+        }
+
+        .wrap {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 30px 20px 60px;
+        }
+
+        .top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .back-link {
+            color: #1a56db;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 34px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            max-width: 760px;
+            margin-bottom: 30px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .card {
+            background: #ffffff;
+            border: 1px solid rgba(26,86,219,0.15);
+            border-radius: 14px;
+            padding: 18px;
+            box-shadow: 0 10px 26px rgba(10,22,40,0.08);
+        }
+
+        .card h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+            color: #0f2b63;
+        }
+
+        .card p {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.55;
+            margin-bottom: 10px;
+        }
+
+        .chip {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #1a56db;
+            background: rgba(26,86,219,0.08);
+            border-radius: 999px;
+            padding: 4px 10px;
+        }
+
+        .model-box {
+            background: #ffffff;
+            border: 1px solid rgba(26,86,219,0.15);
+            border-radius: 14px;
+            padding: 22px;
+            box-shadow: 0 10px 26px rgba(10,22,40,0.08);
+        }
+
+        .model-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            margin-bottom: 12px;
+            color: #0f2b63;
+        }
+
+        .section {
+            margin: 14px 0;
+            padding: 12px 14px;
+            border-radius: 10px;
+            background: #f8fbff;
+            border: 1px solid rgba(26,86,219,0.12);
+        }
+
+        .section h4 {
+            margin-bottom: 6px;
+            font-size: 15px;
+            color: #1e3a8a;
+        }
+
+        .section p, .section li {
+            font-size: 14px;
+            color: #334155;
+            line-height: 1.6;
+        }
+
+        ul { padding-left: 18px; }
+
+        .actions {
+            margin-top: 18px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            border-radius: 999px;
+            padding: 10px 16px;
+            font-size: 14px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            color: #fff;
+            background: linear-gradient(115deg, #0f2b63, #2563eb);
+        }
+
+        .btn-light {
+            color: #1a56db;
+            background: #eef4ff;
+            border: 1px solid rgba(26,86,219,0.22);
+        }
+
+        .upload-box {
+            margin-top: 18px;
+            border: 1px solid rgba(26,86,219,0.18);
+            border-radius: 12px;
+            background: #f8fbff;
+            padding: 14px;
+        }
+
+        .upload-box h4 {
+            font-size: 15px;
+            color: #1e3a8a;
+            margin-bottom: 8px;
+        }
+
+        .upload-help {
+            font-size: 13px;
+            color: #64748b;
+            margin-bottom: 10px;
+        }
+
+        .file-input {
+            width: 100%;
+            background: #fff;
+            border: 1px solid rgba(26,86,219,0.22);
+            border-radius: 10px;
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+
+        .msg {
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 13px;
+            margin-bottom: 10px;
+            border: 1px solid transparent;
+        }
+
+        .msg.success {
+            background: #ecfdf3;
+            color: #166534;
+            border-color: #bbf7d0;
+        }
+
+        .msg.warning {
+            background: #fffbeb;
+            color: #92400e;
+            border-color: #fde68a;
+        }
+
+        .msg.error {
+            background: #fef2f2;
+            color: #991b1b;
+            border-color: #fecaca;
+        }
+
+        .result-box {
+            margin-top: 14px;
+            border: 1px solid rgba(26,86,219,0.16);
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 12px;
+        }
+
+        .result-title {
+            font-weight: 700;
+            color: #0f2b63;
+            margin-bottom: 8px;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            border-top: 1px solid rgba(148,163,184,0.2);
+            padding: 9px 0;
+            font-size: 14px;
+        }
+
+        .result-item:first-of-type {
+            border-top: none;
+        }
+
+        .badge-ok,
+        .badge-modify {
+            font-size: 12px;
+            font-weight: 700;
+            border-radius: 999px;
+            padding: 4px 10px;
+            white-space: nowrap;
+        }
+
+        .badge-ok {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .badge-modify {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <div class="top-row">
+            <a class="back-link" href="{% url 'user:dashboard' %}">← Back to Dashboard</a>
+        </div>
+
+        <h1>Research Paper Journal Model Templates</h1>
+        <p class="subtitle">Use these referral templates before submission. This page helps authors structure papers in accepted journal formats and reduce rejection due to formatting issues.</p>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="msg {{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <div class="grid">
+            <div class="card">
+                <h3>IEEE Journal Model</h3>
+                <p>Best for engineering and technology papers with numbered citations and formal sectioning.</p>
+                <span class="chip">Format: IEEE</span>
+            </div>
+            <div class="card">
+                <h3>APA Journal Model</h3>
+                <p>Common in social sciences and management with author-year references and precise style rules.</p>
+                <span class="chip">Format: APA 7</span>
+            </div>
+            <div class="card">
+                <h3>Springer Journal Model</h3>
+                <p>Structured manuscript style with abstract, keywords, methods, findings, and declarations.</p>
+                <span class="chip">Format: Springer</span>
+            </div>
+            <div class="card">
+                <h3>Elsevier Journal Model</h3>
+                <p>Includes highlights, graphical abstract (optional), and standard sections for scientific reports.</p>
+                <span class="chip">Format: Elsevier</span>
+            </div>
+        </div>
+
+        <div class="model-box">
+            <div class="model-title">Generic Journal Paper Model (Referral Template)</div>
+
+            <div class="section">
+                <h4>1. Title Page</h4>
+                <p>Paper Title, Author Names, Affiliations, Corresponding Author Email, ORCID IDs.</p>
+            </div>
+
+            <div class="section">
+                <h4>2. Abstract & Keywords</h4>
+                <p>150–250 words summarizing background, method, results, and conclusion; add 4–8 keywords.</p>
+            </div>
+
+            <div class="section">
+                <h4>3. Main Sections</h4>
+                <ul>
+                    <li>Introduction</li>
+                    <li>Literature Review</li>
+                    <li>Methodology</li>
+                    <li>Results</li>
+                    <li>Discussion</li>
+                    <li>Conclusion and Future Scope</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h4>4. Declarations</h4>
+                <p>Conflict of Interest, Funding, Ethical Approval, Data Availability, Author Contributions.</p>
+            </div>
+
+            <div class="section">
+                <h4>5. References</h4>
+                <p>Follow target journal style exactly (IEEE/APA/Harvard/Vancouver). Ensure DOI links where available.</p>
+            </div>
+
+            <div class="upload-box">
+                <h4>Upload Research Paper PDF</h4>
+                <p class="upload-help">Click Start Journal Verification after uploading your PDF. The system checks these sections: Introduction, Literature Review, Methodology, Results, Discussion, Conclusion and Future Scope.</p>
+                <form method="post" action="{% url 'user:verify_journal_pdf' %}" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <input class="file-input" type="file" name="paper_pdf" accept="application/pdf" required>
+                    <div class="actions">
+                        <button class="btn btn-primary" type="submit">Start Journal Verification</button>
+                        <a class="btn btn-light" href="{% url 'user:dashboard' %}">Return to Dashboard</a>
+                    </div>
+                </form>
+            </div>
+
+            {% if verification_done and section_results %}
+                <div class="result-box">
+                    <div class="result-title">Main Section Check Result</div>
+                    {% for item in section_results %}
+                        <div class="result-item">
+                            <span>{{ item.name }}</span>
+                            {% if item.status == 'ok' %}
+                                <span class="badge-ok">{{ item.message }}</span>
+                            {% else %}
+                                <span class="badge-modify">{{ item.message }}</span>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

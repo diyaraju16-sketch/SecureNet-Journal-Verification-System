@@ -1,0 +1,350 @@
+url,site_source,detection_tag,category,notes
+https://www.jstor.org,original,legitimate,Art&Humanities,JSTOR digital library
+https://www.cambridge.org/core,original,legitimate,Art&Humanities,Cambridge Core journals
+https://academic.oup.com,original,legitimate,Art&Humanities,Oxford Academic platform
+url,site_source,detection_tag,category,notes
+https://www.lkouniv.ac.in,original,legitimate,Academic,University of Lucknow official site
+https://academic.oup.com,original,legitimate,Academic,Oxford Academic journals
+https://consumerresearcher.com,original,legitimate,Academic,Consumer research articles
+https://www.jstor.org,original,legitimate,Academic,JSTOR digital library
+https://shop.elsevier.com,original,legitimate,Academic,Elsevier publication store
+https://www.scimagojr.com,original,legitimate,Academic,Scimago journal rankings
+https://www.researchpromotion.com,original,legitimate,Academic,Research promotion platform
+https://www.ijfmr.com,original,legitimate,Academic,International journal platform
+https://noapc.com,original,legitimate,Academic,Open access journal directory
+https://www.mdpi.com,original,legitimate,Academic,MDPI open access journals
+https://bluemarkpublishers.com,original,legitimate,Academic,Publisher platform
+https://www.humanitiesjournals.net,original,legitimate,Academic,Humanities journal hosting
+https://ijahms.com,original,legitimate,Academic,Academic journal site
+https://www.humanitiesjournal.net,original,legitimate,Academic,Humanities journal portal
+https://iafor.org,original,legitimate,Academic,Academic forum and journals
+https://exaly.com,original,legitimate,Academic,Journal analytics
+https://springjournals.net,original,legitimate,Academic,Academic journals hosting
+https://ijassh.aaassher.org,original,legitimate,Academic,Social science journal
+https://www.syncsci.com,original,legitimate,Academic,Scientific publishing
+https://www.tandfonline.com,original,legitimate,Academic,Taylor & Francis journals
+https://journalsearches.com,original,legitimate,Academic,Journal search directory
+https://guides.library.ucla.edu,original,legitimate,Academic,UCLA library guide
+https://www.ssrn.com,original,legitimate,Academic,Social science research network
+https://philpapers.org,original,legitimate,Academic,Philosophy papers
+https://arxiv.org,original,legitimate,Academic,Preprint research repository
+https://zenodo.org,original,legitimate,Academic,Research data repository
+https://core.ac.uk,original,legitimate,Academic,Research aggregation
+https://www.scopus.com,original,legitimate,Academic,Elsevier indexing database
+https://www.webofscience.com,original,legitimate,Academic,Clarivate indexing database
+https://www.issn.org,original,legitimate,Academic,ISSN registration
+https://journalfinder.elsevier.com,original,legitimate,Academic,Elsevier journal finder
+https://muse.jhu.edu,original,legitimate,Academic,Project MUSE
+https://www.journals.uchicago.edu,original,legitimate,Academic,University of Chicago journals
+https://mitpressjournals.org,original,legitimate,Academic,MIT Press journals
+https://www.cambridge.org/core,original,legitimate,Academic,Cambridge Core
+https://plos.org,original,legitimate,Academic,PLOS open access
+https://www.frontiersin.org,original,legitimate,Academic,Frontiers journals
+https://www.biomedcentral.com,original,legitimate,Academic,BMC journals
+https://www.hindawi.com,original,legitimate,Academic,Hindawi journals
+https://doaj.org,original,legitimate,Academic,Directory of open access journals
+https://www.openedition.org,original,legitimate,Academic,Humanities journals
+https://www.scielo.org,original,legitimate,Academic,Scientific electronic library
+https://www.redalyc.org,original,legitimate,Academic,Latin American journals
+https://www.springernature.com,original,legitimate,Academic,Springer Nature
+https://www.wiley.com,original,legitimate,Academic,Wiley journals
+https://us.sagepub.com,original,legitimate,Academic,SAGE publishing
+https://www.degruyter.com,original,legitimate,Academic,De Gruyter journals
+https://www.taylorfrancis.com,original,legitimate,Academic,Taylor & Francis
+https://www.routledge.com,original,legitimate,Academic,Routledge journals
+https://www.sciencedirect.com,original,legitimate,Academic,Elsevier ScienceDirect
+https://www.cell.com,original,legitimate,Academic,Cell Press journals
+
+https://globalartsandsciencejournal.com,fake,suspicious,Academic,Unknown journal platform
+https://internationaljournalofhumanitiesresearch.org,fake,suspicious,Academic,Predatory style journal
+https://worldwideartsresearchhub.net,fake,suspicious,Academic,Unverified research hub
+https://openaccesshumanitiesjournal.com,fake,suspicious,Academic,Suspicious open access
+https://elitejournalofsocialscience.org,fake,suspicious,Academic,Predatory journal
+https://universalartsresearchpublications.com,fake,suspicious,Academic,Unverified publisher
+https://scientifichumanitiesinsights.net,fake,suspicious,Academic,Fake indexing claims
+https://rapidpublishartsjournals.org,fake,suspicious,Academic,Fast publish scam
+https://globalartsandculturejournal.com,fake,suspicious,Academic,Predatory journal
+https://innovativehumanitiesresearchhub.org,fake,suspicious,Academic,Suspicious hub
+https://primejournalofsocialstudies.com,fake,suspicious,Academic,Predatory journal
+https://worldjournalofartsdiscoveries.net,fake,suspicious,Academic,Unknown publisher
+https://internationalartsresearch.org,fake,suspicious,Academic,Suspicious journal
+https://openaccessculturalreports.com,fake,suspicious,Academic,Fake open access
+https://advancedhumanitiesjournal.net,fake,suspicious,Academic,Predatory journal
+https://artsandsciencefrontiers.org,fake,suspicious,Academic,Unknown journal
+https://globaljournalofsocialinnovation.com,fake,suspicious,Academic,Fake journal
+https://modernartsresearchhub.net,fake,suspicious,Academic,Suspicious platform
+https://premierhumanitiesjournals.org,fake,suspicious,Academic,Predatory publisher
+https://scientificculturereview.com,fake,suspicious,Academic,Fake review journal
+https://fasttrackartspublications.net,fake,suspicious,Academic,Fast publish scam
+https://unitedjournalofhumanities.org,fake,suspicious,Academic,Unknown journal
+https://socialresearchopenaccess.com,fake,suspicious,Academic,Suspicious open access
+https://culturalstudiesworldwide.net,fake,suspicious,Academic,Predatory journal
+https://globalartsreportsjournal.org,fake,suspicious,Academic,Fake research reports
+https://journalofculturalbreakthroughs.com,fake,suspicious,Academic,Suspicious journal
+https://nextgenhumanitiesjournal.net,fake,suspicious,Academic,Unknown publisher
+https://internationaljournalofartsreviews.org,fake,suspicious,Academic,Predatory review journal
+https://scientificadvancesinarts.com,fake,suspicious,Academic,Fake research claims
+https://cultureinnovationjournal.net,fake,suspicious,Academic,Suspicious journal
+https://openartsresearchjournal.org,fake,suspicious,Academic,Unknown publisher
+https://globaljournalofculturalpractice.com,fake,suspicious,Academic,Predatory journal
+https://humanitiesresearchhub.net,fake,suspicious,Academic,Suspicious hub
+https://artsresearchinsights.org,fake,suspicious,Academic,Unknown journal
+https://advancedculturalstudiesjournal.com,fake,suspicious,Academic,Predatory journal
+https://worldjournalofsocialinnovation.net,fake,suspicious,Academic,Fake journal
+https://humanitiesresearchfrontiers.org,fake,suspicious,Academic,Suspicious journal
+https://cultureexplorerjournal.com,fake,suspicious,Academic,Unknown journal
+https://globalculturalreportsjournal.net,fake,suspicious,Academic,Fake reports journal
+https://journalofmodernarts.org,fake,suspicious,Academic,Predatory journal
+https://rapidartsresearchhub.com,fake,suspicious,Academic,Fast publish scam
+https://internationalculturaljournal.net,fake,suspicious,Academic,Unknown publisher
+https://scientificartsworld.org,fake,suspicious,Academic,Fake academic journal
+https://cultureinnovationresearch.com,fake,suspicious,Academic,Suspicious journal
+https://globalartsinsightsjournal.net,fake,suspicious,Academic,Predatory journal
+https://culturalstudiesadvance.org,fake,suspicious,Academic,Unknown journal
+https://journalofhumanitiesandresearch.com,fake,suspicious,Academic,Fake journal
+https://artsresearchupdates.net,fake,suspicious,Academic,Suspicious publisher
+https://worldwideartsjournals.org,fake,suspicious,Academic,Predatory journal
+https://culturaldiscoveriesjournal.com,fake,suspicious,Academic,Unknown journal
+https://artsresearchglobalreports.net,fake,suspicious,Academic,Fake research site
+https://socialscienceinnovations.org,fake,suspicious,Academic,Suspicious journal
+https://artsjournalhubworld.com,fake,suspicious,Academic,Unknown publisher
+https://advancedartsjournal.net,fake,suspicious,Academic,Predatory journal
+https://globalartsreviewhub.org,fake,suspicious,Academic,Suspicious review hub
+https://culturalresearchfrontline.com,fake,suspicious,Academic,Unknown journal
+https://internationalartsjournalhub.net,fake,suspicious,Academic,Fake journal hub
+https://journalofcultureadvancement.org,fake,suspicious,Academic,Suspicious journal
+https://artsinnovationhub.com,fake,suspicious,Academic,Unknown publisher
+https://globaljournalofhumanities.net,fake,suspicious,Academic,Predatory journal
+https://muse.jhu.edu,original,legitimate,Art&Humanities,Project MUSE
+https://www.tandfonline.com,original,legitimate,Art&Humanities,Arts and humanities journals host
+https://www.mla.org,original,legitimate,Art&Humanities,Modern Language Association
+http://jstor-membership-verify.xyz,fake,suspicious,Art&Humanities,Fake account verification portal
+http://cambridge-core-fast-publish.ru,fake,fake,Art&Humanities,Impersonates publisher service
+http://oup-open-access-certificate.top,fake,suspicious,Art&Humanities,Misleading OA certificate site
+http://projectmuse-review-login.click,fake,malicious,Art&Humanities,Spoofed reviewer login
+http://mla-journal-ranking.win,fake,fake,Art&Humanities,Fraudulent ranking and indexing page
+http://humanities-doi-generator.biz,fake,malicious,Art&Humanities,Suspicious DOI generation scam
+https://www.lkouniv.ac.in,original,legitimate,Academic,University of Lucknow official site
+https://academic.oup.com,original,legitimate,Academic,Oxford Academic journals
+https://consumerresearcher.com,original,legitimate,Academic,Consumer research articles
+https://www.jstor.org,original,legitimate,Academic,JSTOR digital library
+https://shop.elsevier.com,original,legitimate,Academic,Elsevier publication store
+https://www.scimagojr.com,original,legitimate,Academic,Scimago journal rankings
+https://www.researchpromotion.com,original,legitimate,Academic,Research promotion platform
+https://www.ijfmr.com,original,legitimate,Academic,International journal platform
+https://noapc.com,original,legitimate,Academic,Open access journal directory
+https://www.mdpi.com,original,legitimate,Academic,MDPI open access journals
+https://bluemarkpublishers.com,original,legitimate,Academic,Publisher platform
+https://www.humanitiesjournals.net,original,legitimate,Academic,Humanities journal hosting
+https://ijahms.com,original,legitimate,Academic,Academic journal site
+https://www.humanitiesjournal.net,original,legitimate,Academic,Humanities journal portal
+https://iafor.org,original,legitimate,Academic,Academic forum and journals
+https://exaly.com,original,legitimate,Academic,Journal analytics
+https://springjournals.net,original,legitimate,Academic,Academic journals hosting
+https://ijassh.aaassher.org,original,legitimate,Academic,Social science journal
+https://www.syncsci.com,original,legitimate,Academic,Scientific publishing
+https://www.tandfonline.com,original,legitimate,Academic,Taylor & Francis journals
+https://journalsearches.com,original,legitimate,Academic,Journal search directory
+https://guides.library.ucla.edu,original,legitimate,Academic,UCLA library guide
+https://www.ssrn.com,original,legitimate,Academic,Social science research network
+https://philpapers.org,original,legitimate,Academic,Philosophy papers
+https://arxiv.org,original,legitimate,Academic,Preprint research repository
+https://zenodo.org,original,legitimate,Academic,Research data repository
+https://core.ac.uk,original,legitimate,Academic,Research aggregation
+https://www.scopus.com,original,legitimate,Academic,Elsevier indexing database
+https://www.webofscience.com,original,legitimate,Academic,Clarivate indexing database
+https://www.issn.org,original,legitimate,Academic,ISSN registration
+https://journalfinder.elsevier.com,original,legitimate,Academic,Elsevier journal finder
+https://muse.jhu.edu,original,legitimate,Academic,Project MUSE
+https://www.journals.uchicago.edu,original,legitimate,Academic,University of Chicago journals
+https://mitpressjournals.org,original,legitimate,Academic,MIT Press journals
+https://www.cambridge.org/core,original,legitimate,Academic,Cambridge Core
+https://plos.org,original,legitimate,Academic,PLOS open access
+https://www.frontiersin.org,original,legitimate,Academic,Frontiers journals
+https://www.biomedcentral.com,original,legitimate,Academic,BMC journals
+https://www.hindawi.com,original,legitimate,Academic,Hindawi journals
+https://doaj.org,original,legitimate,Academic,Directory of open access journals
+https://www.openedition.org,original,legitimate,Academic,Humanities journals
+https://www.scielo.org,original,legitimate,Academic,Scientific electronic library
+https://www.redalyc.org,original,legitimate,Academic,Latin American journals
+https://www.springernature.com,original,legitimate,Academic,Springer Nature
+https://www.wiley.com,original,legitimate,Academic,Wiley journals
+https://us.sagepub.com,original,legitimate,Academic,SAGE publishing
+https://www.degruyter.com,original,legitimate,Academic,De Gruyter journals
+https://www.taylorfrancis.com,original,legitimate,Academic,Taylor & Francis
+https://www.routledge.com,original,legitimate,Academic,Routledge journals
+https://www.sciencedirect.com,original,legitimate,Academic,Elsevier ScienceDirect
+https://www.cell.com,original,legitimate,Academic,Cell Press journals
+https://globalartsandsciencejournal.com,fake,suspicious,Academic,Unknown journal platform
+https://internationaljournalofhumanitiesresearch.org,fake,suspicious,Academic,Predatory style journal
+https://worldwideartsresearchhub.net,fake,suspicious,Academic,Unverified research hub
+https://openaccesshumanitiesjournal.com,fake,suspicious,Academic,Suspicious open access
+https://elitejournalofsocialscience.org,fake,suspicious,Academic,Predatory journal
+https://universalartsresearchpublications.com,fake,suspicious,Academic,Unverified publisher
+https://scientifichumanitiesinsights.net,fake,suspicious,Academic,Fake indexing claims
+https://rapidpublishartsjournals.org,fake,suspicious,Academic,Fast publish scam
+https://globalartsandculturejournal.com,fake,suspicious,Academic,Predatory journal
+https://innovativehumanitiesresearchhub.org,fake,suspicious,Academic,Suspicious hub
+https://primejournalofsocialstudies.com,fake,suspicious,Academic,Predatory journal
+https://worldjournalofartsdiscoveries.net,fake,suspicious,Academic,Unknown publisher
+https://internationalartsresearch.org,fake,suspicious,Academic,Suspicious journal
+https://openaccessculturalreports.com,fake,suspicious,Academic,Fake open access
+https://advancedhumanitiesjournal.net,fake,suspicious,Academic,Predatory journal
+https://artsandsciencefrontiers.org,fake,suspicious,Academic,Unknown journal
+https://globaljournalofsocialinnovation.com,fake,suspicious,Academic,Fake journal
+https://modernartsresearchhub.net,fake,suspicious,Academic,Suspicious platform
+https://premierhumanitiesjournals.org,fake,suspicious,Academic,Predatory publisher
+https://scientificculturereview.com,fake,suspicious,Academic,Fake review journal
+https://fasttrackartspublications.net,fake,suspicious,Academic,Fast publish scam
+https://unitedjournalofhumanities.org,fake,suspicious,Academic,Unknown journal
+https://socialresearchopenaccess.com,fake,suspicious,Academic,Suspicious open access
+https://culturalstudiesworldwide.net,fake,suspicious,Academic,Predatory journal
+https://globalartsreportsjournal.org,fake,suspicious,Academic,Fake research reports
+https://journalofculturalbreakthroughs.com,fake,suspicious,Academic,Suspicious journal
+https://nextgenhumanitiesjournal.net,fake,suspicious,Academic,Unknown publisher
+https://internationaljournalofartsreviews.org,fake,suspicious,Academic,Predatory review journal
+https://scientificadvancesinarts.com,fake,suspicious,Academic,Fake research claims
+https://cultureinnovationjournal.net,fake,suspicious,Academic,Suspicious journal
+https://openartsresearchjournal.org,fake,suspicious,Academic,Unknown publisher
+https://globaljournalofculturalpractice.com,fake,suspicious,Academic,Predatory journal
+https://humanitiesresearchhub.net,fake,suspicious,Academic,Suspicious hub
+https://artsresearchinsights.org,fake,suspicious,Academic,Unknown journal
+https://advancedculturalstudiesjournal.com,fake,suspicious,Academic,Predatory journal
+https://worldjournalofsocialinnovation.net,fake,suspicious,Academic,Fake journal
+https://humanitiesresearchfrontiers.org,fake,suspicious,Academic,Suspicious journal
+https://cultureexplorerjournal.com,fake,suspicious,Academic,Unknown journal
+https://globalculturalreportsjournal.net,fake,suspicious,Academic,Fake reports journal
+https://journalofmodernarts.org,fake,suspicious,Academic,Predatory journal
+https://rapidartsresearchhub.com,fake,suspicious,Academic,Fast publish scam
+https://internationalculturaljournal.net,fake,suspicious,Academic,Unknown publisher
+https://scientificartsworld.org,fake,suspicious,Academic,Fake academic journal
+https://cultureinnovationresearch.com,fake,suspicious,Academic,Suspicious journal
+https://globalartsinsightsjournal.net,fake,suspicious,Academic,Predatory journal
+https://culturalstudiesadvance.org,fake,suspicious,Academic,Unknown journal
+https://journalofhumanitiesandresearch.com,fake,suspicious,Academic,Fake journal
+https://artsresearchupdates.net,fake,suspicious,Academic,Suspicious publisher
+https://worldwideartsjournals.org,fake,suspicious,Academic,Predatory journal
+https://culturaldiscoveriesjournal.com,fake,suspicious,Academic,Unknown journal
+https://artsresearchglobalreports.net,fake,suspicious,Academic,Fake research site
+https://socialscienceinnovations.org,fake,suspicious,Academic,Suspicious journal
+https://artsjournalhubworld.com,fake,suspicious,Academic,Unknown publisher
+https://advancedartsjournal.net,fake,suspicious,Academic,Predatory journal
+https://globalartsreviewhub.org,fake,suspicious,Academic,Suspicious review hub
+https://culturalresearchfrontline.com,fake,suspicious,Academic,Unknown journal
+https://internationalartsjournalhub.net,fake,suspicious,Academic,Fake journal hub
+https://journalofcultureadvancement.org,fake,suspicious,Academic,Suspicious journal
+https://artsinnovationhub.com,fake,suspicious,Academic,Unknown publisher
+https://globaljournalofhumanities.net,fake,suspicious,Academic,Predatory journal
+url,site_source,detection_tag,category,notes
+https://www.lkouniv.ac.in,original,legitimate,Academic,University of Lucknow official site
+https://academic.oup.com,original,legitimate,Academic,Oxford Academic journals
+https://consumerresearcher.com,original,legitimate,Academic,Consumer research articles
+https://www.jstor.org,original,legitimate,Academic,JSTOR digital library
+https://shop.elsevier.com,original,legitimate,Academic,Elsevier publication store
+https://www.scimagojr.com,original,legitimate,Academic,Scimago journal rankings
+https://www.researchpromotion.com,original,legitimate,Academic,Research promotion platform
+https://www.ijfmr.com,original,legitimate,Academic,International journal platform
+https://noapc.com,original,legitimate,Academic,Open access journal directory
+https://www.mdpi.com,original,legitimate,Academic,MDPI open access journals
+https://bluemarkpublishers.com,original,legitimate,Academic,Publisher platform
+https://www.humanitiesjournals.net,original,legitimate,Academic,Humanities journal hosting
+https://ijahms.com,original,legitimate,Academic,Academic journal site
+https://www.humanitiesjournal.net,original,legitimate,Academic,Humanities journal portal
+https://iafor.org,original,legitimate,Academic,Academic forum and journals
+https://exaly.com,original,legitimate,Academic,Journal analytics
+https://springjournals.net,original,legitimate,Academic,Academic journals hosting
+https://ijassh.aaassher.org,original,legitimate,Academic,Social science journal
+https://www.syncsci.com,original,legitimate,Academic,Scientific publishing
+https://www.tandfonline.com,original,legitimate,Academic,Taylor & Francis journals
+https://journalsearches.com,original,legitimate,Academic,Journal search directory
+https://guides.library.ucla.edu,original,legitimate,Academic,UCLA library guide
+https://www.ssrn.com,original,legitimate,Academic,Social science research network
+https://philpapers.org,original,legitimate,Academic,Philosophy papers
+https://arxiv.org,original,legitimate,Academic,Preprint research repository
+https://zenodo.org,original,legitimate,Academic,Research data repository
+https://core.ac.uk,original,legitimate,Academic,Research aggregation
+https://www.scopus.com,original,legitimate,Academic,Elsevier indexing database
+https://www.webofscience.com,original,legitimate,Academic,Clarivate indexing database
+https://www.issn.org,original,legitimate,Academic,ISSN registration
+https://journalfinder.elsevier.com,original,legitimate,Academic,Elsevier journal finder
+https://muse.jhu.edu,original,legitimate,Academic,Project MUSE
+https://www.journals.uchicago.edu,original,legitimate,Academic,University of Chicago journals
+https://mitpressjournals.org,original,legitimate,Academic,MIT Press journals
+https://www.cambridge.org/core,original,legitimate,Academic,Cambridge Core
+https://plos.org,original,legitimate,Academic,PLOS open access
+https://www.frontiersin.org,original,legitimate,Academic,Frontiers journals
+https://www.biomedcentral.com,original,legitimate,Academic,BMC journals
+https://www.hindawi.com,original,legitimate,Academic,Hindawi journals
+https://doaj.org,original,legitimate,Academic,Directory of open access journals
+https://www.openedition.org,original,legitimate,Academic,Humanities journals
+https://www.scielo.org,original,legitimate,Academic,Scientific electronic library
+https://www.redalyc.org,original,legitimate,Academic,Latin American journals
+https://www.springernature.com,original,legitimate,Academic,Springer Nature
+https://www.wiley.com,original,legitimate,Academic,Wiley journals
+https://us.sagepub.com,original,legitimate,Academic,SAGE publishing
+https://www.degruyter.com,original,legitimate,Academic,De Gruyter journals
+https://www.taylorfrancis.com,original,legitimate,Academic,Taylor & Francis
+https://www.routledge.com,original,legitimate,Academic,Routledge journals
+https://www.sciencedirect.com,original,legitimate,Academic,Elsevier ScienceDirect
+https://www.cell.com,original,legitimate,Academic,Cell Press journals
+
+https://globalartsandsciencejournal.com,fake,suspicious,Academic,Unknown journal platform
+https://internationaljournalofhumanitiesresearch.org,fake,suspicious,Academic,Predatory style journal
+https://worldwideartsresearchhub.net,fake,suspicious,Academic,Unverified research hub
+https://openaccesshumanitiesjournal.com,fake,suspicious,Academic,Suspicious open access
+https://elitejournalofsocialscience.org,fake,suspicious,Academic,Predatory journal
+https://universalartsresearchpublications.com,fake,suspicious,Academic,Unverified publisher
+https://scientifichumanitiesinsights.net,fake,suspicious,Academic,Fake indexing claims
+https://rapidpublishartsjournals.org,fake,suspicious,Academic,Fast publish scam
+https://globalartsandculturejournal.com,fake,suspicious,Academic,Predatory journal
+https://innovativehumanitiesresearchhub.org,fake,suspicious,Academic,Suspicious hub
+https://primejournalofsocialstudies.com,fake,suspicious,Academic,Predatory journal
+https://worldjournalofartsdiscoveries.net,fake,suspicious,Academic,Unknown publisher
+https://internationalartsresearch.org,fake,suspicious,Academic,Suspicious journal
+https://openaccessculturalreports.com,fake,suspicious,Academic,Fake open access
+https://advancedhumanitiesjournal.net,fake,suspicious,Academic,Predatory journal
+https://artsandsciencefrontiers.org,fake,suspicious,Academic,Unknown journal
+https://globaljournalofsocialinnovation.com,fake,suspicious,Academic,Fake journal
+https://modernartsresearchhub.net,fake,suspicious,Academic,Suspicious platform
+https://premierhumanitiesjournals.org,fake,suspicious,Academic,Predatory publisher
+https://scientificculturereview.com,fake,suspicious,Academic,Fake review journal
+https://fasttrackartspublications.net,fake,suspicious,Academic,Fast publish scam
+https://unitedjournalofhumanities.org,fake,suspicious,Academic,Unknown journal
+https://socialresearchopenaccess.com,fake,suspicious,Academic,Suspicious open access
+https://culturalstudiesworldwide.net,fake,suspicious,Academic,Predatory journal
+https://globalartsreportsjournal.org,fake,suspicious,Academic,Fake research reports
+https://journalofculturalbreakthroughs.com,fake,suspicious,Academic,Suspicious journal
+https://nextgenhumanitiesjournal.net,fake,suspicious,Academic,Unknown publisher
+https://internationaljournalofartsreviews.org,fake,suspicious,Academic,Predatory review journal
+https://scientificadvancesinarts.com,fake,suspicious,Academic,Fake research claims
+https://cultureinnovationjournal.net,fake,suspicious,Academic,Suspicious journal
+https://openartsresearchjournal.org,fake,suspicious,Academic,Unknown publisher
+https://globaljournalofculturalpractice.com,fake,suspicious,Academic,Predatory journal
+https://humanitiesresearchhub.net,fake,suspicious,Academic,Suspicious hub
+https://artsresearchinsights.org,fake,suspicious,Academic,Unknown journal
+https://advancedculturalstudiesjournal.com,fake,suspicious,Academic,Predatory journal
+https://worldjournalofsocialinnovation.net,fake,suspicious,Academic,Fake journal
+https://humanitiesresearchfrontiers.org,fake,suspicious,Academic,Suspicious journal
+https://cultureexplorerjournal.com,fake,suspicious,Academic,Unknown journal
+https://globalculturalreportsjournal.net,fake,suspicious,Academic,Fake reports journal
+https://journalofmodernarts.org,fake,suspicious,Academic,Predatory journal
+https://rapidartsresearchhub.com,fake,suspicious,Academic,Fast publish scam
+https://internationalculturaljournal.net,fake,suspicious,Academic,Unknown publisher
+https://scientificartsworld.org,fake,suspicious,Academic,Fake academic journal
+https://cultureinnovationresearch.com,fake,suspicious,Academic,Suspicious journal
+https://globalartsinsightsjournal.net,fake,suspicious,Academic,Predatory journal
+https://culturalstudiesadvance.org,fake,suspicious,Academic,Unknown journal
+https://journalofhumanitiesandresearch.com,fake,suspicious,Academic,Fake journal
+https://artsresearchupdates.net,fake,suspicious,Academic,Suspicious publisher
+https://worldwideartsjournals.org,fake,suspicious,Academic,Predatory journal
+https://culturaldiscoveriesjournal.com,fake,suspicious,Academic,Unknown journal
+https://artsresearchglobalreports.net,fake,suspicious,Academic,Fake research site
+https://socialscienceinnovations.org,fake,suspicious,Academic,Suspicious journal
+https://artsjournalhubworld.com,fake,suspicious,Academic,Unknown publisher
+https://advancedartsjournal.net,fake,suspicious,Academic,Predatory journal
+https://globalartsreviewhub.org,fake,suspicious,Academic,Suspicious review hub
+https://culturalresearchfrontline.com,fake,suspicious,Academic,Unknown journal
+https://internationalartsjournalhub.net,fake,suspicious,Academic,Fake journal hub
+https://journalofcultureadvancement.org,fake,suspicious,Academic,Suspicious journal
+https://artsinnovationhub.com,fake,suspicious,Academic,Unknown publisher
+https://globaljournalofhumanities.net,fake,suspicious,Academic,Predatory journal

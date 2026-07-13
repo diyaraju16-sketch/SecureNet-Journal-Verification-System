@@ -1,0 +1,241 @@
+url,site_source,detection_tag,category,notes
+https://ascelibrary.org,original,legitimate,Engineering,ASCE Library platform
+https://asmedigitalcollection.asme.org,original,legitimate,Engineering,ASME Digital Collection
+https://ieeexplore.ieee.org,original,legitimate,Engineering,IEEE engineering journals
+url,site_source,detection_tag,category,notes
+https://jetir.org,fake,suspicious,Academic,Known predatory journal
+https://tijer.org,fake,suspicious,Academic,Predatory fast publication journal
+https://noapc.com,original,legitimate,Academic,Open access journal directory
+https://www.ijeast.com,fake,suspicious,Academic,Fast publication journal
+https://oarjpublication.com,fake,suspicious,Academic,Predatory publisher
+https://www.cureusjournals.com,fake,suspicious,Academic,Imitates Cureus journal branding
+https://www.omicsonline.org,fake,suspicious,Academic,OMICS predatory publishing group
+https://journalsearches.com,fake,suspicious,Academic,Journal search aggregator suspicious
+https://www.ijert.org,fake,suspicious,Academic,Predatory engineering journal
+https://ijsret.com,fake,suspicious,Academic,Fast publication suspicious journal
+https://www.ijset.in,fake,suspicious,Academic,Predatory engineering journal
+https://www.aijfr.com,fake,suspicious,Academic,Unknown indexing claims
+https://shop.elsevier.com,original,legitimate,Academic,Elsevier official store
+https://www.irjmets.com,fake,suspicious,Academic,Fast publish research journal
+https://wjaets.com,fake,suspicious,Academic,Predatory academic journal
+https://ijoer.com,fake,suspicious,Academic,Unknown research journal
+https://www.emeraldgrouppublishing.com,original,legitimate,Academic,Emerald Publishing
+https://journaljerr.com,fake,suspicious,Academic,Unknown research journal
+https://www.tandfonline.com,original,legitimate,Academic,Taylor & Francis
+https://opencivilengineeringjournal.com,fake,suspicious,Academic,Predatory engineering journal
+https://abcdindex.com,fake,suspicious,Academic,Fake indexing platform
+https://ijrpr.com,fake,suspicious,Academic,Fast publication journal
+https://www.ajol.info,original,legitimate,Academic,African journals online
+https://www.opastpublishers.com,fake,suspicious,Academic,Predatory publisher
+https://www.journalijar.com,fake,suspicious,Academic,Predatory journal
+https://journalsinsights.com,fake,suspicious,Academic,Unknown indexing site
+https://www.ijrtmr.com,fake,suspicious,Academic,Predatory research journal
+https://libguides.uno.edu,original,legitimate,Academic,University library guide
+https://iscopepublication.com,fake,suspicious,Academic,Predatory publisher
+https://www.ijcrt.org,fake,suspicious,Academic,Fast publish research journal
+https://iaeme.com,fake,suspicious,Academic,Predatory engineering publisher
+https://ijetjournal.org,fake,suspicious,Academic,Fast publish journal
+https://www.ijirmf.com,fake,suspicious,Academic,Predatory journal
+https://ijirt.org,fake,suspicious,Academic,Predatory research journal
+https://phdtalks.org,original,legitimate,Academic,Research discussion platform
+https://higssoftware.com,fake,suspicious,Academic,Fake indexing software platform
+https://ijpub.org,fake,suspicious,Academic,Predatory research journal
+https://isjem.com,fake,suspicious,Academic,Fast publish engineering journal
+https://www.sgsits.ac.in,original,legitimate,Academic,Engineering institute
+http://www.rjset.com,fake,suspicious,Academic,Unknown journal
+https://www.sxccal.edu,original,legitimate,Academic,Educational institution
+https://www.ugc-journal-list.website,fake,suspicious,Academic,Fake UGC journal list
+https://www.iosrjen.org,fake,suspicious,Academic,Predatory engineering journal
+https://www.jetir.org,fake,suspicious,Academic,Predatory research journal
+https://www.scopus.com,original,legitimate,Engineering,Indexing and abstracts database
+https://www.sciencedirect.com,original,legitimate,Engineering,Engineering journal hosting
+https://www.astm.org,original,legitimate,Engineering,ASTM standards and publications
+http://asce-paper-approval-fast.xyz,fake,suspicious,Engineering,Unverified fast-approval service
+http://asme-indexing-badge.ru,fake,fake,Engineering,Fake indexing badge issuer
+http://ieee-impact-factor-update.top,fake,suspicious,Engineering,Spoofed impact-factor update
+http://scopus-journal-unlock.click,fake,malicious,Engineering,Fake Scopus unlock/login portal
+http://astm-standard-certificate.win,fake,fake,Engineering,Fraudulent standards certificate
+http://engineering-reviewer-payment.biz,fake,malicious,Engineering,Suspicious payment phishing page
+https://jetir.org,fake,suspicious,Academic,Known predatory journal
+https://tijer.org,fake,suspicious,Academic,Predatory fast publication journal
+https://noapc.com,original,legitimate,Academic,Open access journal directory
+https://www.ijeast.com,fake,suspicious,Academic,Fast publication journal
+https://oarjpublication.com,fake,suspicious,Academic,Predatory publisher
+https://www.cureusjournals.com,fake,suspicious,Academic,Imitates Cureus journal branding
+https://www.omicsonline.org,fake,suspicious,Academic,OMICS predatory publishing group
+https://journalsearches.com,fake,suspicious,Academic,Journal search aggregator suspicious
+https://www.ijert.org,fake,suspicious,Academic,Predatory engineering journal
+https://ijsret.com,fake,suspicious,Academic,Fast publication suspicious journal
+https://www.ijset.in,fake,suspicious,Academic,Predatory engineering journal
+https://www.aijfr.com,fake,suspicious,Academic,Unknown indexing claims
+https://shop.elsevier.com,original,legitimate,Academic,Elsevier official store
+https://www.irjmets.com,fake,suspicious,Academic,Fast publish research journal
+https://wjaets.com,fake,suspicious,Academic,Predatory academic journal
+https://ijoer.com,fake,suspicious,Academic,Unknown research journal
+https://www.emeraldgrouppublishing.com,original,legitimate,Academic,Emerald Publishing
+https://journaljerr.com,fake,suspicious,Academic,Unknown research journal
+https://www.tandfonline.com,original,legitimate,Academic,Taylor & Francis
+https://opencivilengineeringjournal.com,fake,suspicious,Academic,Predatory engineering journal
+https://abcdindex.com,fake,suspicious,Academic,Fake indexing platform
+https://ijrpr.com,fake,suspicious,Academic,Fast publication journal
+https://www.ajol.info,original,legitimate,Academic,African journals online
+https://www.opastpublishers.com,fake,suspicious,Academic,Predatory publisher
+https://www.journalijar.com,fake,suspicious,Academic,Predatory journal
+https://journalsinsights.com,fake,suspicious,Academic,Unknown indexing site
+https://www.ijrtmr.com,fake,suspicious,Academic,Predatory research journal
+https://libguides.uno.edu,original,legitimate,Academic,University library guide
+https://iscopepublication.com,fake,suspicious,Academic,Predatory publisher
+https://www.ijcrt.org,fake,suspicious,Academic,Fast publish research journal
+https://iaeme.com,fake,suspicious,Academic,Predatory engineering publisher
+https://ijetjournal.org,fake,suspicious,Academic,Fast publish journal
+https://www.ijirmf.com,fake,suspicious,Academic,Predatory journal
+https://ijirt.org,fake,suspicious,Academic,Predatory research journal
+https://phdtalks.org,original,legitimate,Academic,Research discussion platform
+https://higssoftware.com,fake,suspicious,Academic,Fake indexing software platform
+https://ijpub.org,fake,suspicious,Academic,Predatory research journal
+https://isjem.com,fake,suspicious,Academic,Fast publish engineering journal
+https://www.sgsits.ac.in,original,legitimate,Academic,Engineering institute
+http://www.rjset.com,fake,suspicious,Academic,Unknown journal
+https://www.sxccal.edu,original,legitimate,Academic,Educational institution
+https://www.ugc-journal-list.website,fake,suspicious,Academic,Fake UGC journal list
+https://www.iosrjen.org,fake,suspicious,Academic,Predatory engineering journal
+https://www.jetir.org,fake,suspicious,Academic,Predatory research journal
+url,site_source,detection_tag,category,notes
+https://jetir.org,fake,suspicious,Academic,Known predatory journal
+https://tijer.org,fake,suspicious,Academic,Predatory fast publication journal
+https://noapc.com,original,legitimate,Academic,Open access journal directory
+https://www.ijeast.com,fake,suspicious,Academic,Fast publication journal
+https://oarjpublication.com,fake,suspicious,Academic,Predatory publisher
+https://www.cureusjournals.com,fake,suspicious,Academic,Imitates Cureus journal branding
+https://www.omicsonline.org,fake,suspicious,Academic,OMICS predatory publishing group
+https://journalsearches.com,fake,suspicious,Academic,Journal search aggregator suspicious
+https://www.ijert.org,fake,suspicious,Academic,Predatory engineering journal
+https://ijsret.com,fake,suspicious,Academic,Fast publication suspicious journal
+https://www.ijset.in,fake,suspicious,Academic,Predatory engineering journal
+https://www.aijfr.com,fake,suspicious,Academic,Unknown indexing claims
+https://shop.elsevier.com,original,legitimate,Academic,Elsevier official store
+https://www.irjmets.com,fake,suspicious,Academic,Fast publish research journal
+https://wjaets.com,fake,suspicious,Academic,Predatory academic journal
+https://ijoer.com,fake,suspicious,Academic,Unknown research journal
+https://www.emeraldgrouppublishing.com,original,legitimate,Academic,Emerald Publishing
+https://journaljerr.com,fake,suspicious,Academic,Unknown research journal
+https://www.tandfonline.com,original,legitimate,Academic,Taylor & Francis
+https://opencivilengineeringjournal.com,fake,suspicious,Academic,Predatory engineering journal
+https://abcdindex.com,fake,suspicious,Academic,Fake indexing platform
+https://ijrpr.com,fake,suspicious,Academic,Fast publication journal
+https://www.ajol.info,original,legitimate,Academic,African journals online
+https://www.opastpublishers.com,fake,suspicious,Academic,Predatory publisher
+https://www.journalijar.com,fake,suspicious,Academic,Predatory journal
+https://journalsinsights.com,fake,suspicious,Academic,Unknown indexing site
+https://www.ijrtmr.com,fake,suspicious,Academic,Predatory research journal
+https://libguides.uno.edu,original,legitimate,Academic,University library guide
+https://iscopepublication.com,fake,suspicious,Academic,Predatory publisher
+https://www.ijcrt.org,fake,suspicious,Academic,Fast publish research journal
+https://iaeme.com,fake,suspicious,Academic,Predatory engineering publisher
+https://ijetjournal.org,fake,suspicious,Academic,Fast publish journal
+https://www.ijirmf.com,fake,suspicious,Academic,Predatory journal
+https://ijirt.org,fake,suspicious,Academic,Predatory research journal
+https://phdtalks.org,original,legitimate,Academic,Research discussion platform
+https://higssoftware.com,fake,suspicious,Academic,Fake indexing software platform
+https://ijpub.org,fake,suspicious,Academic,Predatory research journal
+https://isjem.com,fake,suspicious,Academic,Fast publish engineering journal
+https://www.sgsits.ac.in,original,legitimate,Academic,Engineering institute
+http://www.rjset.com,fake,suspicious,Academic,Unknown journal
+https://www.sxccal.edu,original,legitimate,Academic,Educational institution
+https://www.ugc-journal-list.website,fake,suspicious,Academic,Fake UGC journal list
+https://www.iosrjen.org,fake,suspicious,Academic,Predatory engineering journal
+https://www.jetir.org,fake,suspicious,Academic,Predatory research journal
+https://globalresearchjournals.org,fake,suspicious,Academic,Unknown journal platform
+https://internationalresearchhub.com,fake,suspicious,Academic,Predatory publisher
+https://openaccessresearchjournal.org,fake,suspicious,Academic,Fast publication journal
+https://worldwideacademicjournals.com,fake,suspicious,Academic,Unverified publisher
+https://scholarsresearchhub.org,fake,suspicious,Academic,Suspicious journal
+https://researchtrendjournal.com,fake,suspicious,Academic,Low credibility journal
+https://journalofmodernresearch.org,fake,suspicious,Academic,Unknown journal
+https://advancedresearchpublications.com,fake,suspicious,Academic,Predatory publisher
+https://scienceinnovationjournal.com,fake,suspicious,Academic,Fake indexing claims
+https://rapidpublicationjournal.org,fake,suspicious,Academic,Fast publication scam
+https://internationalacademicreports.com,fake,suspicious,Academic,Unknown publisher
+https://scholarspublications.org,fake,suspicious,Academic,Suspicious journal
+https://globalacademicresearch.com,fake,suspicious,Academic,Predatory journal
+https://openaccessscholars.org,fake,suspicious,Academic,Unknown publisher
+https://researchinsightsjournal.com,fake,suspicious,Academic,Low credibility
+https://worldresearchpublications.org,fake,suspicious,Academic,Predatory publisher
+https://sciencejournalhub.com,fake,suspicious,Academic,Suspicious journal
+https://internationalresearchjournal.org,fake,suspicious,Academic,Unknown publisher
+https://academicinnovationhub.com,fake,suspicious,Academic,Fake journal
+https://modernsciencejournals.com,fake,suspicious,Academic,Predatory journal
+https://journalofscientificresearchhub.com,fake,suspicious,Academic,Suspicious journal
+https://globalacademicinsights.org,fake,suspicious,Academic,Unknown publisher
+https://internationaljournalhub.com,fake,suspicious,Academic,Predatory journal
+https://researchbreakthroughjournal.com,fake,suspicious,Academic,Low credibility
+https://academicdiscoveryhub.com,fake,suspicious,Academic,Unknown publisher
+https://worldsciencejournalhub.com,fake,suspicious,Academic,Suspicious journal
+https://globalinnovationresearch.org,fake,suspicious,Academic,Fake journal
+https://internationalresearchdiscoveries.com,fake,suspicious,Academic,Predatory journal
+https://scholarlypublicationhub.com,fake,suspicious,Academic,Unknown publisher
+https://rapidacademicjournals.com,fake,suspicious,Academic,Fast publish scam
+https://globalresearchhubjournal.com,fake,suspicious,Academic,Predatory journal
+https://openaccesssciencehub.org,fake,suspicious,Academic,Unknown publisher
+https://academictrendresearch.com,fake,suspicious,Academic,Suspicious journal
+https://modernresearchjournalhub.com,fake,suspicious,Academic,Fake journal
+https://worldacademicresearchhub.com,fake,suspicious,Academic,Predatory publisher
+https://scientificpublicationhub.com,fake,suspicious,Academic,Low credibility
+https://internationalresearchinsights.org,fake,suspicious,Academic,Suspicious journal
+https://globaljournalhubresearch.com,fake,suspicious,Academic,Unknown publisher
+https://researchtrendhubjournal.com,fake,suspicious,Academic,Predatory journal
+https://openaccessresearchhub.com,fake,suspicious,Academic,Fast publish journal
+https://sciencepublicationinsights.com,fake,suspicious,Academic,Unknown publisher
+https://academicresearchtrendhub.com,fake,suspicious,Academic,Predatory journal
+https://globalinnovationjournalhub.com,fake,suspicious,Academic,Fake journal
+https://worldresearchdiscoverieshub.com,fake,suspicious,Academic,Low credibility
+https://scholarlyresearchpublication.com,fake,suspicious,Academic,Unknown publisher
+https://internationalacademictrendhub.com,fake,suspicious,Academic,Suspicious journal
+https://modernacademicresearchhub.com,fake,suspicious,Academic,Predatory journal
+https://globalacademicdiscoverieshub.com,fake,suspicious,Academic,Fake journal
+https://rapidresearchpublicationhub.com,fake,suspicious,Academic,Fast publish scam
+https://scienceinnovationresearchhub.com,fake,suspicious,Academic,Unknown publisher
+https://researchtrendpublicationhub.com,fake,suspicious,Academic,Predatory journal
+https://internationalacademicpublicationhub.com,fake,suspicious,Academic,Suspicious journal
+https://worldsciencepublicationhub.com,fake,suspicious,Academic,Fake journal
+https://globalresearchdiscoverieshub.com,fake,suspicious,Academic,Low credibility
+https://academicresearchpublicationhub.com,fake,suspicious,Academic,Unknown publisher
+https://sciencejournaldiscoverieshub.com,fake,suspicious,Academic,Predatory journal
+https://internationalsciencejournalhub.com,fake,suspicious,Academic,Suspicious journal
+https://modernsciencepublicationhub.com,fake,suspicious,Academic,Fake journal
+https://globalacademicpublicationhub.com,fake,suspicious,Academic,Predatory publisher
+https://worldacademicdiscoverieshub.com,fake,suspicious,Academic,Unknown publisher
+https://rapidsciencepublicationhub.com,fake,suspicious,Academic,Fast publish scam
+https://researchinnovationpublicationhub.com,fake,suspicious,Academic,Suspicious journal
+https://internationalresearchpublicationhub.com,fake,suspicious,Academic,Predatory journal
+https://academicpublicationdiscoverieshub.com,fake,suspicious,Academic,Fake journal
+https://sciencepublicationresearchhub.com,fake,suspicious,Academic,Low credibility
+https://globalresearchpublicationhub.com,fake,suspicious,Academic,Unknown publisher
+https://worldresearchpublicationhub.com,fake,suspicious,Academic,Predatory journal
+https://modernresearchpublicationhub.com,fake,suspicious,Academic,Suspicious journal
+https://academicinnovationpublicationhub.com,fake,suspicious,Academic,Fake journal
+https://scienceinnovationpublicationhub.com,fake,suspicious,Academic,Predatory journal
+https://internationalpublicationresearchhub.com,fake,suspicious,Academic,Unknown publisher
+https://globalpublicationresearchhub.com,fake,suspicious,Academic,Suspicious journal
+https://rapidpublicationresearchhub.com,fake,suspicious,Academic,Fast publish scam
+https://researchpublicationtrendhub.com,fake,suspicious,Academic,Predatory journal
+https://academicpublicationtrendhub.com,fake,suspicious,Academic,Fake journal
+https://sciencepublicationtrendhub.com,fake,suspicious,Academic,Low credibility
+https://internationalpublicationtrendhub.com,fake,suspicious,Academic,Unknown publisher
+https://globalpublicationtrendhub.com,fake,suspicious,Academic,Predatory journal
+https://worldpublicationtrendhub.com,fake,suspicious,Academic,Suspicious journal
+https://modernpublicationtrendhub.com,fake,suspicious,Academic,Fake journal
+https://researchpublicationinnovationhub.com,fake,suspicious,Academic,Predatory journal
+https://academicpublicationinnovationhub.com,fake,suspicious,Academic,Unknown publisher
+https://sciencepublicationinnovationhub.com,fake,suspicious,Academic,Suspicious journal
+https://internationalpublicationinnovationhub.com,fake,suspicious,Academic,Fake journal
+https://globalpublicationinnovationhub.com,fake,suspicious,Academic,Predatory journal
+https://worldpublicationinnovationhub.com,fake,suspicious,Academic,Low credibility
+https://modernpublicationinnovationhub.com,fake,suspicious,Academic,Unknown publisher
+https://researchpublicationdiscoverieshub.com,fake,suspicious,Academic,Predatory journal
+https://academicpublicationdiscoverieshub.com,fake,suspicious,Academic,Suspicious journal
+https://sciencepublicationdiscoverieshub.com,fake,suspicious,Academic,Fake journal
+https://internationalpublicationdiscoverieshub.com,fake,suspicious,Academic,Unknown publisher
+https://globalpublicationdiscoverieshub.com,fake,suspicious,Academic,Predatory journal
+https://worldpublicationdiscoverieshub.com,fake,suspicious,Academic,Low credibility
+https://modernpublicationdiscoverieshub.com,fake,suspicious,Academic,Suspicious journal

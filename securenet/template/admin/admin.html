@@ -1,0 +1,1796 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SecureNet – Journal Verification System</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Syne:wght@600;700;800&display=swap"
+    rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --blue-50: #eff6ff;
+      --blue-100: #dbeafe;
+      --blue-200: #bfdbfe;
+      --blue-400: #60a5fa;
+      --blue-500: #3b82f6;
+      --blue-600: #2563eb;
+      --blue-700: #1d4ed8;
+      --blue-800: #1e40af;
+      --navy: #0f172a;
+      --gray-50: #f8fafc;
+      --gray-100: #f1f5f9;
+      --gray-200: #e2e8f0;
+      --gray-400: #94a3b8;
+      --gray-600: #475569;
+      --gray-700: #334155;
+      --gray-800: #1e293b;
+      --white: #ffffff;
+      --green: #10b981;
+      --orange: #f59e0b;
+      --red: #ef4444;
+      --sidebar-w: 240px;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 4px 16px rgba(37, 99, 235, 0.08), 0 1px 4px rgba(0, 0, 0, 0.06);
+      --shadow-lg: 0 8px 30px rgba(37, 99, 235, 0.12), 0 2px 8px rgba(0, 0, 0, 0.06);
+      --radius: 14px;
+      --radius-sm: 8px;
+    }
+
+    .text-red {
+      color: var(--red) !important;
+    }
+
+    .text-orange {
+      color: var(--orange) !important;
+    }
+
+    .text-green {
+      color: var(--green) !important;
+    }
+
+    .bg-red {
+      background: var(--red) !important;
+    }
+
+    .bg-orange {
+      background: var(--orange) !important;
+    }
+
+    .bg-green {
+      background: var(--green) !important;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--gray-50);
+      color: var(--gray-800);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── TOP NAVBAR ── */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      height: var(--nav-h);
+      background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 60%, #3b82f6 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px 0 20px;
+      box-shadow: 0 2px 16px rgba(29, 78, 216, 0.25);
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .nav-logo {
+      width: 36px;
+      height: 36px;
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      border: 1.5px solid rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(4px);
+    }
+
+    .nav-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--white);
+      letter-spacing: -0.3px;
+      line-height: 1.2;
+    }
+
+    .nav-title span {
+      display: block;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 400;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.7);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.8);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 7px;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      background: rgba(255, 255, 255, 0.15);
+      color: var(--white);
+    }
+
+    .nav-links .nav-logout {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      margin-left: 4px;
+      color: var(--white);
+    }
+
+    .nav-links .nav-logout:hover {
+      background: rgba(239, 68, 68, 0.3);
+      border-color: rgba(239, 68, 68, 0.4);
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: var(--sidebar-w);
+      background: var(--white);
+      border-right: 1px solid var(--gray-200);
+      overflow-y: auto;
+      z-index: 50;
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sidebar::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .sidebar::-webkit-scrollbar-thumb {
+      background: var(--gray-200);
+      border-radius: 4px;
+    }
+
+    .sidebar-section {
+      margin-bottom: 6px;
+    }
+
+    .sidebar-label {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--gray-400);
+      padding: 8px 10px 4px;
+    }
+
+    .sidebar-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.18s;
+      color: var(--gray-600);
+      font-size: 13.5px;
+      font-weight: 500;
+      margin-bottom: 2px;
+      text-decoration: none;
+    }
+
+    .sidebar-item:hover {
+      background: var(--blue-50);
+      color: var(--blue-600);
+    }
+
+    .sidebar-item.active {
+      background: linear-gradient(135deg, var(--blue-50) 0%, #dbeafe 100%);
+      color: var(--blue-700);
+      font-weight: 600;
+    }
+
+    .sidebar-item.active .si-icon {
+      background: var(--blue-600);
+      color: var(--white);
+    }
+
+    .si-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      background: var(--gray-100);
+      flex-shrink: 0;
+      transition: all 0.18s;
+    }
+
+    .sidebar-item:hover .si-icon {
+      background: var(--blue-100);
+    }
+
+    .sidebar-badge {
+      margin-left: auto;
+      background: var(--red);
+      color: white;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 20px;
+      min-width: 18px;
+      text-align: center;
+    }
+
+    /* ── MAIN CONTENT ── */
+    .main {
+      margin-left: var(--sidebar-w);
+      margin-top: 0;
+      padding: 24px;
+      min-height: 100vh;
+    }
+
+    .page-section {
+      display: none;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    .page-header {
+      margin-bottom: 24px;
+    }
+
+    .page-header h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--gray-800);
+      letter-spacing: -0.5px;
+    }
+
+    .page-header p {
+      color: var(--gray-400);
+      font-size: 13.5px;
+      margin-top: 3px;
+    }
+
+    /* ── STAT CARDS ── */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--gray-100);
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue-500), var(--blue-400));
+    }
+
+    .stat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .stat-icon-wrap {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--blue-50), var(--blue-100));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .stat-card.danger .stat-icon-wrap {
+      background: linear-gradient(135deg, #fef2f2, #fee2e2);
+    }
+
+    .stat-card.warn .stat-icon-wrap {
+      background: linear-gradient(135deg, #fffbeb, #fef3c7);
+    }
+
+    .stat-card.success .stat-icon-wrap {
+      background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+    }
+
+    .stat-body {
+      flex: 1;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--gray-400);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-family: 'Syne', sans-serif;
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--gray-800);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .stat-delta {
+      font-size: 12px;
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    .stat-delta.down {
+      color: var(--red);
+    }
+
+    /* ── CARDS ── */
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--gray-100);
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .card-header {
+      padding: 18px 22px 14px;
+      border-bottom: 1px solid var(--gray-100);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-header h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--gray-800);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-body {
+      padding: 20px 22px;
+    }
+
+    /* ── TABLE ── */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    .data-table th {
+      background: var(--gray-50);
+      color: var(--gray-600);
+      font-weight: 600;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 10px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--gray-200);
+    }
+
+    .data-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--gray-100);
+      color: var(--gray-700);
+      vertical-align: middle;
+    }
+
+    .data-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .data-table tr:hover td {
+      background: var(--blue-50);
+    }
+
+    .url-cell {
+      font-family: monospace;
+      font-size: 12px;
+      color: var(--blue-700);
+      max-width: 200px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .status-badge.original {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .status-badge.suspicious {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .status-badge.fake {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .risk-bar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .risk-bar {
+      flex: 1;
+      height: 5px;
+      background: var(--gray-100);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .risk-fill {
+      height: 100%;
+      border-radius: 10px;
+    }
+
+    .risk-fill.low {
+      background: var(--green);
+    }
+
+    .risk-fill.mid {
+      background: var(--orange);
+    }
+
+    .risk-fill.high {
+      background: var(--red);
+    }
+
+    .risk-score-num {
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    /* ── BUTTONS ── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: all 0.18s;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--blue-600), var(--blue-500));
+      color: var(--white);
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(37, 99, 235, 0.4);
+    }
+
+    .btn-outline {
+      background: var(--white);
+      color: var(--blue-600);
+      border: 1.5px solid var(--blue-200);
+    }
+
+    .btn-outline:hover {
+      background: var(--blue-50);
+    }
+
+    .btn-danger {
+      background: #fee2e2;
+      color: var(--red);
+      border: none;
+    }
+
+    .btn-danger:hover {
+      background: #fecaca;
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 12px;
+    }
+
+    /* ── FORMS ── */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gray-600);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .form-control {
+      padding: 9px 12px;
+      border: 1.5px solid var(--gray-200);
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      font-family: 'DM Sans', sans-serif;
+      color: var(--gray-800);
+      background: var(--white);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--blue-400);
+      box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.15);
+    }
+
+    select.form-control {
+      cursor: pointer;
+    }
+
+    /* ── CHARTS ── */
+    .chart-container {
+      position: relative;
+      height: 180px;
+      margin-top: 8px;
+    }
+
+    .chart-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      height: 160px;
+      padding: 0 8px;
+    }
+
+    .chart-bar-group {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .chart-bar-wrap {
+      width: 100%;
+      display: flex;
+      gap: 3px;
+      align-items: flex-end;
+      height: 140px;
+    }
+
+    .chart-bar {
+      flex: 1;
+      border-radius: 4px 4px 0 0;
+      transition: opacity 0.2s;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .chart-bar:hover {
+      opacity: 0.8;
+    }
+
+    .chart-bar.blue {
+      background: linear-gradient(180deg, var(--blue-500), var(--blue-400));
+    }
+
+    .chart-bar.red {
+      background: linear-gradient(180deg, #ef4444, #f87171);
+    }
+
+    .chart-x {
+      font-size: 10px;
+      color: var(--gray-400);
+      font-weight: 500;
+    }
+
+    /* line chart */
+    .line-chart {
+      position: relative;
+      height: 160px;
+      overflow: hidden;
+    }
+
+    .line-chart svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* ── CATEGORIES ── */
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 12px;
+    }
+
+    .cat-card {
+      background: var(--gray-50);
+      border: 1.5px solid var(--gray-200);
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.18s;
+    }
+
+    .cat-card:hover {
+      border-color: var(--blue-300);
+      background: var(--blue-50);
+    }
+
+    .cat-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cat-emoji {
+      font-size: 20px;
+    }
+
+    .cat-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gray-700);
+    }
+
+    .cat-count {
+      font-size: 11px;
+      color: var(--gray-400);
+    }
+
+    .cat-actions {
+      display: flex;
+      gap: 4px;
+    }
+
+    .icon-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      transition: all 0.15s;
+    }
+
+    .icon-btn.edit {
+      background: var(--blue-50);
+      color: var(--blue-600);
+    }
+
+    .icon-btn.edit:hover {
+      background: var(--blue-100);
+    }
+
+    .icon-btn.del {
+      background: #fef2f2;
+      color: var(--red);
+    }
+
+    .icon-btn.del:hover {
+      background: #fee2e2;
+    }
+
+    /* ── SECURITY ── */
+    .security-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .security-card {
+      background: var(--gray-50);
+      border-radius: 10px;
+      padding: 16px 18px;
+      border: 1px solid var(--gray-200);
+    }
+
+    .security-card h3 {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--gray-700);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .log-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--gray-200);
+      font-size: 12.5px;
+      color: var(--gray-600);
+    }
+
+    .log-item:last-child {
+      border-bottom: none;
+    }
+
+    .log-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .toggle-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 0;
+      font-size: 13.5px;
+      color: var(--gray-700);
+      border-bottom: 1px solid var(--gray-100);
+    }
+
+    .toggle-wrap:last-child {
+      border-bottom: none;
+    }
+
+    .toggle {
+      width: 38px;
+      height: 20px;
+      background: var(--gray-300);
+      border-radius: 10px;
+      position: relative;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .toggle.on {
+      background: var(--blue-500);
+    }
+
+    .toggle::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 16px;
+      height: 16px;
+      background: white;
+      border-radius: 50%;
+      transition: left 0.2s;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    }
+
+    .toggle.on::after {
+      left: 20px;
+    }
+
+    /* ── TWO COL ── */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 1000px) {
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      background: var(--white);
+      border-top: 1px solid var(--gray-200);
+      text-align: center;
+      padding: 16px;
+      font-size: 12.5px;
+      color: var(--gray-400);
+      margin-top: 24px;
+    }
+
+    /* ── AVATAR ── */
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue-500), var(--blue-700));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .search-bar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .search-bar .form-control {
+      flex: 1;
+    }
+
+    .quick-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    /* Animated number */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .stat-card {
+      animation: fadeUp 0.4s ease both;
+    }
+
+    .stat-card:nth-child(1) {
+      animation-delay: 0.05s;
+    }
+
+    .stat-card:nth-child(2) {
+      animation-delay: 0.10s;
+    }
+
+    .stat-card:nth-child(3) {
+      animation-delay: 0.15s;
+    }
+
+    .stat-card:nth-child(4) {
+      animation-delay: 0.20s;
+    }
+
+    .profile-hero {
+      background: linear-gradient(135deg, var(--blue-600), var(--blue-800));
+      border-radius: var(--radius);
+      padding: 30px;
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 20px;
+    }
+
+    .profile-avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      border: 3px solid rgba(255, 255, 255, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 700;
+      font-family: 'Syne', sans-serif;
+    }
+
+    .profile-info h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .profile-info p {
+      opacity: 0.8;
+      font-size: 14px;
+    }
+
+    .profile-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 20px;
+      padding: 3px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-top: 6px;
+    }
+
+    /* tooltip on hover */
+    .chart-bar[data-tip]:hover::after {
+      content: attr(data-tip);
+      position: absolute;
+      top: -28px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--navy);
+      color: white;
+      padding: 3px 8px;
+      border-radius: 5px;
+      font-size: 11px;
+      white-space: nowrap;
+      z-index: 10;
+    }
+
+    .reply-btn {
+      background: var(--blue-50);
+      color: var(--blue-600);
+      border: 1px solid var(--blue-200);
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      transition: all 0.15s;
+    }
+
+    .reply-btn:hover {
+      background: var(--blue-100);
+    }
+
+    .section-divider {
+      height: 1px;
+      background: var(--gray-100);
+      margin: 20px 0;
+    }
+
+    /* ── NOTIFICATIONS (TOASTS) ── */
+    .messages-container {
+      position: fixed;
+      top: 24px;
+      right: 24px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      pointer-events: none;
+    }
+
+    .alert {
+      pointer-events: auto;
+      min-width: 300px;
+      padding: 16px 20px;
+      border-radius: 12px;
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      animation: slideIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+      position: relative;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateX(50px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .alert.alert-success {
+      border-left: 4px solid var(--green);
+    }
+
+    .alert.alert-warning {
+      border-left: 4px solid var(--orange);
+    }
+
+    .alert.alert-error {
+      border-left: 4px solid var(--red);
+    }
+
+    .alert.alert-info {
+      border-left: 4px solid var(--blue-500);
+    }
+
+    .alert-icon {
+      font-size: 18px;
+    }
+
+    .alert-content {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--gray-800);
+    }
+
+    .alert-close {
+      margin-left: auto;
+      cursor: pointer;
+      color: var(--gray-400);
+      font-size: 18px;
+      line-height: 1;
+    }
+  </style>
+
+<body>
+
+  <!-- ── NOTIFICATIONS ── -->
+  {% if messages %}
+  <div class="messages-container">
+    {% for message in messages %}
+    <div class="alert alert-{{ message.tags }}">
+      <div class="alert-icon">
+        {% if message.tags == 'success' %}✅
+        {% elif message.tags == 'warning' %}⚠️
+        {% elif message.tags == 'error' %}🚨
+        {% else %}ℹ️{% endif %}
+      </div>
+      <div class="alert-content">{{ message }}</div>
+      <div class="alert-close" onclick="this.parentElement.remove()">×</div>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+  <!-- ── SIDEBAR ── -->
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Main</div>
+      <a href="{% url 'admin_portal:dashboard' %}"
+        class="sidebar-item {% if active_section == 'dashboard' %}active{% endif %}">
+        <div class="si-icon">🏠</div> Dashboard
+      </a>
+      <a href="{% url 'admin_portal:users' %}" class="sidebar-item {% if active_section == 'users' %}active{% endif %}">
+        <div class="si-icon">👥</div> User Management
+      </a>
+      <a href="{% url 'admin_portal:monitoring' %}"
+        class="sidebar-item {% if active_section == 'monitoring' %}active{% endif %}">
+        <div class="si-icon">🔍</div> Journal Verification
+      </a>
+      <a href="{% url 'admin_portal:blacklist' %}"
+        class="sidebar-item {% if active_section == 'blacklist' %}active{% endif %}">
+        <div class="si-icon">🚫</div> Blacklist
+      </a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Analytics</div>
+      <a href="{% url 'admin_portal:reports' %}"
+        class="sidebar-item {% if active_section == 'reports' %}active{% endif %}">
+        <div class="si-icon">📊</div> Reports & Analytics
+      </a>
+      <a href="{% url 'admin_portal:messages' %}"
+        class="sidebar-item {% if active_section == 'messages' %}active{% endif %}">
+        <div class="si-icon">💬</div> Contact / Feedback
+      </a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">System</div>
+      <a href="{% url 'admin_portal:logout' %}" class="sidebar-item" style="color: var(--red);">
+        <div class="si-icon" style="background:#fef2f2;">🚪</div> Logout
+      </a>
+    </div>
+  </aside>
+
+  <!-- ── MAIN ── -->
+  <main class="main">
+
+    <!-- DASHBOARD -->
+    <section id="s-dashboard" class="page-section {% if active_section == 'dashboard' %}active{% endif %}">
+      <div class="page-header">
+        <h1>Dashboard Overview</h1>
+        <p>Welcome back, {{ request.user.username }} · {% now "l, F d, Y" %}</p>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-icon-wrap">📊</div>
+          <div class="stat-body">
+            <div class="stat-label">Total Registered Users</div>
+            <div class="stat-value">{{ total_users }}</div>
+            <div class="stat-delta">Platform overall</div>
+          </div>
+        </div>
+        <div class="stat-card success">
+          <div class="stat-icon-wrap">🔎</div>
+          <div class="stat-body">
+            <div class="stat-label">Journals Verified</div>
+            <div class="stat-value">{{ total_journals_verified }}</div>
+            <div class="stat-delta">Total submissions</div>
+          </div>
+        </div>
+        <div class="stat-card danger">
+          <div class="stat-icon-wrap">⚠️</div>
+          <div class="stat-body">
+            <div class="stat-label">Fake Journals Detected</div>
+            <div class="stat-value">{{ total_fake_journals }}</div>
+            <div class="stat-delta down">Blacklisted entries</div>
+          </div>
+        </div>
+        <div class="stat-card warn">
+          <div class="stat-icon-wrap">📈</div>
+          <div class="stat-body">
+            <div class="stat-label">Total Messages</div>
+            <div class="stat-value">{{ total_messages }}</div>
+            <div class="stat-delta">Contact inquiries</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-header">
+            <h2>📈 Journal Verification Trends</h2>
+            <select class="form-control" style="width:auto;font-size:12px;padding:4px 8px;">
+              <option>Last 6 Months</option>
+              <option>Last 12 Months</option>
+            </select>
+          </div>
+          <div class="card-body" style="text-align:center;padding:40px;color:var(--gray-400)">
+            <div style="font-size:40px;margin-bottom:10px">📊</div>
+            <div>Verification activity monitoring active.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>🌐 Recent Journal Submissions</h2>
+            <a href="{% url 'admin_portal:monitoring' %}" class="btn btn-primary btn-sm">View All</a>
+          </div>
+          <div class="card-body" style="padding:0">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Journal URL</th>
+                  <th>User</th>
+                  <th>Category</th>
+                  <th>Score</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for activity in recent_activities %}
+                <tr>
+                  <td class="url-cell" title="{{ activity.journal_url }}">{{ activity.journal_url }}</td>
+                  <td>{{ activity.user.username }}</td>
+                  <td><span class="status-badge" style="background:#f1f5f9;color:var(--gray-600);font-size:10px">{{
+                      activity.get_category_display }}</span></td>
+                  <td
+                    class="{% if activity.risk_score > 70 %}text-red{% elif activity.risk_score > 40 %}text-orange{% else %}text-green{% endif %}"
+                    style="font-weight:700">
+                    {{ activity.risk_score }}%
+                  </td>
+                </tr>
+                {% empty %}
+                <tr>
+                  <td colspan="3" style="text-align:center;padding:20px">No recent activities</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- USERS -->
+    <section id="s-users" class="page-section {% if active_section == 'users' %}active{% endif %}">
+      <div class="page-header">
+        <h1>User Management</h1>
+        <p>Manage and monitor registered platform users</p>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>👥 Registered Users</h2>
+        </div>
+        <div class="card-body" style="padding-top:14px">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>User</th>
+                <th>Email</th>
+                <th>Last Login</th>
+                <th>Status</th>
+                <th>Joined</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for u in users %}
+              <tr>
+                <td>
+                  <div style="display:flex;align-items:center;gap:10px">
+                    <div class="avatar">{{ u.username|slice:":2"|upper }}</div>
+                    <div>
+                      <div style="font-weight:600;font-size:13.5px">{{ u.get_full_name|default:u.username }}</div>
+                      <div style="font-size:11px;color:var(--gray-400)">ID #{{ u.id }}</div>
+                    </div>
+                  </div>
+                </td>
+                <td>{{ u.email }}</td>
+                <td>{{ u.last_login|date:"M d, Y"|default:"Never" }}</td>
+                <td>
+                  {% if u.is_active %}
+                  <span class="status-badge original">Active</span>
+                  {% else %}
+                  <span class="status-badge suspicious">Inactive</span>
+                  {% endif %}
+                </td>
+                <td>{{ u.date_joined|date:"M d, Y" }}</td>
+                <td>
+                  <div style="display:flex;gap:5px">
+                    {% if u.is_active %}
+                    <a href="{% url 'admin_portal:deactivate_user' u.id %}" class="icon-btn edit"
+                      title="Deactivate">🚫</a>
+                    {% else %}
+                    <a href="{% url 'admin_portal:approve_user' u.id %}" class="icon-btn success"
+                      style="background:#f0fdf4;color:#166534" title="Approve">✅</a>
+                    {% endif %}
+                    <a href="{% url 'admin_portal:delete_user' u.id %}" class="icon-btn del"
+                      onclick="return confirm('Are you sure you want to delete this user?')" title="Delete">🗑️</a>
+                  </div>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- MONITORING -->
+    <section id="s-monitoring" class="page-section {% if active_section == 'monitoring' %}active{% endif %}">
+      <div class="page-header">
+        <h1>Journal Verification Monitoring</h1>
+        <p>Track and verify submitted journal URLs in real-time</p>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>🔍 Journal Monitoring Table</h2>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <form method="GET" style="display:flex;gap:8px;align-items:center;">
+              <input type="hidden" name="active_section" value="monitoring">
+              <select name="category" class="form-control" style="width:auto;font-size:12px;padding:4px 8px;">
+                <option value="">All Categories</option>
+                {% for cat_code, cat_name in categories %}
+                <option value="{{ cat_code }}" {% if category_filter == cat_code %}selected{% endif %}>{{ cat_name }}
+                </option>
+                {% endfor %}
+              </select>
+              <select name="status" class="form-control" style="width:auto;font-size:12px;padding:4px 8px;">
+                <option value="">All Statuses</option>
+                {% for stat_code, stat_name in statuses %}
+                <option value="{{ stat_code }}" {% if status_filter == stat_code %}selected{% endif %}>{{ stat_name }}
+                </option>
+                {% endfor %}
+              </select>
+              <button type="submit" class="btn btn-primary btn-sm">Filter</button>
+              <a href="?active_section=monitoring" class="btn btn-outline btn-sm">Reset</a>
+            </form>
+            <a href="{% url 'admin_portal:export_predictions_csv' %}?category={{ category_filter }}&status={{ status_filter }}"
+              class="btn btn-outline btn-sm" style="border-color:var(--green);color:var(--green)">
+              📥 Export CSV
+            </a>
+          </div>
+        </div>
+        <div class="card-body" style="padding-top:14px">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Journal URL</th>
+                <th>User</th>
+                <th>Category</th>
+                <th>Status</th>
+                <th>Risk Score</th>
+                <th>Verified</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for prediction in predictions %}
+              <tr>
+                <td class="url-cell" title="{{ prediction.journal_url }}">{{ prediction.journal_url }}</td>
+                <td>
+                  <div style="display:flex;align-items:center;gap:8px">
+                    <div class="avatar" style="width:24px;height:24px;font-size:10px">{{
+                      prediction.user.username|slice:":2"|upper }}</div>
+                    <span style="font-weight:600">{{ prediction.user.username }}</span>
+                  </div>
+                </td>
+                <td>
+                  <span class="status-badge" style="background:var(--gray-100);color:var(--gray-600);font-size:11px">
+                    {{ prediction.get_category_display }}
+                  </span>
+                </td>
+                <td>
+                  <span class="status-badge {{ prediction.verdict }}">
+                    <span class="status-dot"></span> {{ prediction.get_verdict_display }}
+                  </span>
+                </td>
+                <td>
+                  <div class="risk-bar-wrap">
+                    <div class="risk-bar">
+                      <div
+                        class="risk-fill {% if prediction.risk_score > 70 %}bg-red{% elif prediction.risk_score > 40 %}bg-orange{% else %}bg-green{% endif %}"
+                        style="width:{{ prediction.risk_score }}%"></div>
+                    </div>
+                    <span class="risk-score-num">{{ prediction.risk_score }}%</span>
+                  </div>
+                </td>
+                <td style="text-align:center">
+                  {% if prediction.is_verified %}
+                  <span style="color:var(--green);font-size:16px" title="Verified Original">✅</span>
+                  {% else %}
+                  <span style="color:var(--gray-400);font-size:16px" title="Unverified/Predatory">❌</span>
+                  {% endif %}
+                </td>
+                <td style="white-space:nowrap;font-size:12px;color:var(--gray-600)">
+                  {{ prediction.created_at|date:"M d, Y" }}<br>
+                  <span style="font-size:10px;color:var(--gray-400)">{{ prediction.created_at|time:"H:i" }} UTC</span>
+                </td>
+              </tr>
+              {% empty %}
+              <tr>
+                <td colspan="7" style="text-align:center;padding:40px;color:var(--gray-400)">No journal predictions
+                  found in system history.</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLACKLIST -->
+    <section id="s-blacklist" class="page-section {% if active_section == 'blacklist' %}active{% endif %}">
+      <div class="page-header">
+        <h1>Blacklist Management</h1>
+        <p>Add and manage predatory or fake journal domains</p>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-header">
+            <h2>➕ Add Predatory Journal</h2>
+          </div>
+          <div class="card-body">
+            <form method="POST" action="{% url 'admin_portal:add_blacklist' %}">
+              {% csrf_token %}
+              <div class="form-grid" style="grid-template-columns:1fr">
+                <div class="form-group">
+                  <label class="form-label">Domain URL</label>
+                  <input name="url" class="form-control" placeholder="e.g. fakescience-journal.org" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Reason / Notes</label>
+                  <textarea name="description" class="form-control" rows="2"
+                    placeholder="Describe why this journal is predatory…"></textarea>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%">🚫 Add to Blacklist</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>🚫 Blacklisted Domains</h2>
+          </div>
+          <div class="card-body" style="padding:0">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Domain</th>
+                  <th>Reason</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for item in blacklist %}
+                <tr>
+                  <td class="url-cell">{{ item.url }}</td>
+                  <td>{{ item.description|truncatechars:30 }}</td>
+                  <td>
+                    <a href="{% url 'admin_portal:delete_blacklist' item.id %}" class="icon-btn del">❌</a>
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- REPORTS -->
+    <section id="s-reports" class="page-section {% if active_section == 'reports' %}active{% endif %}">
+      <div class="page-header">
+        <h1>Reports & Analytics</h1>
+        <p>Visual insights into journal verification activity and category distribution</p>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-icon-wrap">👥</div>
+          <div class="stat-body">
+            <div class="stat-label">Total Users</div>
+            <div class="stat-value">{{ total_users }}</div>
+          </div>
+        </div>
+
+        <div class="stat-card danger">
+          <div class="stat-icon-wrap">🚨</div>
+          <div class="stat-body">
+            <div class="stat-label">Fake Journal Detection</div>
+            <div class="stat-value">{{ total_fake }}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Analytics Charts -->
+      <div class="two-col">
+        <div class="card">
+          <div class="card-header">
+            <h2>📊 Submissions by Category</h2>
+          </div>
+          <div class="card-body">
+            <div style="height: 300px; position: relative;">
+              <canvas id="categoryBarChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>🎯 Overall Verdict Distribution</h2>
+          </div>
+          <div class="card-body">
+            <div style="height: 300px; position: relative; display: flex; justify-content: center;">
+              <canvas id="verdictPieChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECURITY -->
+    <section id="s-security" class="page-section">
+      <div class="page-header">
+        <h1>System Security</h1>
+        <p>Monitor threats and access controls</p>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>🔐 Access Controls</h2>
+        </div>
+        <div class="card-body">
+          <div class="toggle-wrap"><span>Two-Factor Authentication</span>
+            <div class="toggle on"></div>
+          </div>
+          <div class="toggle-wrap"><span>User Registration</span>
+            <div class="toggle on"></div>
+          </div>
+          <div class="toggle-wrap"><span>API Access</span>
+            <div class="toggle on"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="s-messages" class="page-section {% if active_section == 'messages' %}active{% endif %}">
+      <div class="page-header">
+        <h1>Contact Messages</h1>
+        <p>Manage and respond to user messages</p>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>💬 User Messages</h2>
+        </div>
+        <div class="card-body" style="padding:0">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>User</th>
+                <th>Email</th>
+                <th>Message</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for msg in messages_list %}
+              <tr>
+                <td>
+                  <div style="display:flex;align-items:center;gap:8px">
+                    <div class="avatar" style="width:30px;height:30px;font-size:11px">{{ msg.name|slice:":2"|upper }}
+                    </div><span style="font-weight:600;font-size:13px">{{ msg.name }}</span>
+                  </div>
+                </td>
+                <td style="font-size:12.5px">{{ msg.email }}</td>
+                <td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px">{{
+                  msg.message }}</td>
+                <td style="font-size:12px;color:var(--gray-400)">{{ msg.created_at|date:"M d, Y" }}</td>
+              </tr>
+              {% empty %}
+              <tr>
+                <td colspan="4" style="text-align:center;padding:20px">No messages found</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROFILE -->
+    <section id="s-profile" class="page-section">
+      <div class="page-header">
+        <h1>Admin Profile</h1>
+        <p>Manage your account settings and preferences</p>
+      </div>
+
+      <div class="profile-hero">
+        <div class="profile-avatar">{{ request.user.username|slice:":2"|upper }}</div>
+        <div class="profile-info">
+          <h2>{{ request.user.get_full_name|default:request.user.username }}</h2>
+          <p>Administrator · SecureNet Platform</p>
+          <span class="profile-badge">🛡️ Super Admin</span>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-header">
+            <h2>👤 Profile Information</h2>
+          </div>
+          <div class="card-body">
+            <div class="form-grid" style="grid-template-columns:1fr">
+              <div class="form-group"><label class="form-label">Username</label><input class="form-control"
+                  value="{{ request.user.username }}" readonly></div>
+              <div class="form-group"><label class="form-label">Email Address</label><input class="form-control"
+                  value="{{ request.user.email }}" readonly></div>
+              <div class="form-group"><label class="form-label">Role</label><input class="form-control"
+                  value="{% if request.user.is_superuser %}Super Administrator{% else %}Administrator{% endif %}"
+                  readonly></div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h2>🔒 Change Password</h2>
+          </div>
+          <div class="card-body">
+            <div class="form-grid" style="grid-template-columns:1fr">
+              <div class="form-group"><label class="form-label">Current Password</label><input class="form-control"
+                  type="password" placeholder="••••••••"></div>
+              <div class="form-group"><label class="form-label">New Password</label><input class="form-control"
+                  type="password" placeholder="••••••••"></div>
+              <div class="form-group"><label class="form-label">Confirm New Password</label><input class="form-control"
+                  type="password" placeholder="••••••••"></div>
+            </div>
+            <button class="btn btn-primary">🔑 Update Password</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer" style="margin-left:var(--sidebar-w)">
+    © {% now "Y" %} SecureNet – Journal Verification System &nbsp;|&nbsp; All Rights Reserved &nbsp;|&nbsp; 🛡️
+    Protecting Academic Integrity
+  </footer>
+
+  <script>
+    function showSection(id) {
+      document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+      const el = document.getElementById('s-' + id);
+      if (el) el.classList.add('active');
+    }
+
+    function setSidebarActive(el) {
+      document.querySelectorAll('.sidebar-item').forEach(i => i.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    function setNavActive(el) {
+      document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    // Wire sidebar clicks to nav updates and vice versa
+    document.querySelectorAll('.sidebar-item').forEach((item, i) => {
+      item.addEventListener('click', function () { setSidebarActive(this); });
+    });
+
+    // Toggle buttons
+    document.querySelectorAll('.toggle').forEach(t => {
+      t.addEventListener('click', function () { this.classList.toggle('on'); });
+    });
+
+    // Auto-dismiss alerts
+    setTimeout(() => {
+      document.querySelectorAll('.alert').forEach(el => {
+        el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+        el.style.opacity = '0';
+        el.style.transform = 'translateX(20px)';
+        setTimeout(() => el.remove(), 500);
+      });
+    }, 5000);
+
+    // Initialize Analytics Charts if data exists
+    const catLabels = {{ cat_labels|safe|default:"[]" }};
+    const catCounts = {{ cat_counts|safe|default:"[]" }};
+    const verdictLabels = {{ verdict_labels|safe|default:"[]" }};
+    const verdictCounts = {{ verdict_counts|safe|default:"[]" }};
+
+    if (catLabels.length > 0) {
+      const ctxBar = document.getElementById('categoryBarChart').getContext('2d');
+      new Chart(ctxBar, {
+        type: 'bar',
+        data: {
+          labels: catLabels,
+          datasets: [{
+            label: 'Number of Submissions',
+            data: catCounts,
+            backgroundColor: 'rgba(59, 130, 246, 0.6)',
+            borderColor: 'rgba(59, 130, 246, 1)',
+            borderWidth: 1,
+            borderRadius: 8
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false }
+          },
+          scales: {
+            y: { beginAtZero: true, grid: { color: 'rgba(0,0,0,0.05)' } },
+            x: { grid: { display: false } }
+          }
+        }
+      });
+
+      const ctxPie = document.getElementById('verdictPieChart').getContext('2d');
+      new Chart(ctxPie, {
+        type: 'doughnut',
+        data: {
+          labels: verdictLabels,
+          datasets: [{
+            data: verdictCounts,
+            backgroundColor: [
+              'rgba(34, 197, 94, 0.7)', // Green (Original)
+              'rgba(245, 158, 11, 0.7)', // Orange (Suspicious)
+              'rgba(239, 68, 68, 0.7)'   // Red (Fake)
+            ],
+            borderColor: '#ffffff',
+            borderWidth: 2
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'bottom' }
+          },
+          cutout: '60%'
+        }
+      });
+    }
+  </script>
+</body>
+
+</html>

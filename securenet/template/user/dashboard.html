@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SecureNet Journal Verification System</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --navy: #0a1628;
+      --navy-mid: #112240;
+      --blue: #1a56db;
+      --blue-light: #3b82f6;
+      --accent: #06b6d4;
+      --accent-glow: rgba(6, 182, 212, 0.15);
+      --silver: #94a3b8;
+      --muted: #64748b;
+      --surface: #f0f4ff;
+      --white: #ffffff;
+      --card-bg: #ffffff;
+      --border: rgba(26, 86, 219, 0.12);
+      --shadow-soft: 0 4px 24px rgba(10, 22, 40, 0.08);
+      --shadow-hover: 0 16px 48px rgba(26, 86, 219, 0.18);
+      --radius: 16px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #f0f4ff;
+      color: var(--navy);
+      min-height: 100vh;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(26, 86, 219, 0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 90% 60%, rgba(6, 182, 212, 0.06) 0%, transparent 60%);
+    }
+
+    .top-bar {
+      background: var(--navy);
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .top-bar-inner {
+      max-width: 1280px;
+      margin: auto;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.45);
+      letter-spacing: 0.04em;
+    }
+
+    .top-bar-inner span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 6px #22c55e;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: 0.4
+      }
+    }
+
+    nav {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 20px rgba(10, 22, 40, 0.06);
+    }
+
+    .nav-inner {
+      max-width: 1280px;
+      margin: auto;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      gap: 0;
+      height: 64px;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      margin-right: 40px;
+      flex-shrink: 0;
+    }
+
+    .nav-brand .shield-logo {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, var(--blue), var(--accent));
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(26, 86, 219, 0.3);
+    }
+
+    .nav-brand .shield-logo svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .nav-brand .brand-text {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      font-size: 17px;
+      color: var(--navy);
+    }
+
+    .nav-brand .brand-sub {
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 1px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      flex: 1;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 8px;
+      transition: all 0.2s;
+      position: relative;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+      color: var(--blue);
+      background: rgba(26, 86, 219, 0.06);
+    }
+
+    .nav-links a.active {
+      color: var(--blue);
+      background: rgba(26, 86, 219, 0.08);
+      font-weight: 600;
+    }
+
+    .nav-links a.active::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 20px;
+      height: 2px;
+      background: var(--blue);
+      border-radius: 2px;
+    }
+
+    .nav-links a.danger {
+      color: #ef4444;
+    }
+
+    .nav-links a.danger:hover {
+      background: rgba(239, 68, 68, 0.08);
+    }
+
+    .nav-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(26, 86, 219, 0.1);
+      border: 1px solid rgba(26, 86, 219, 0.2);
+      color: var(--blue);
+      border-radius: 20px;
+      padding: 4px 12px 4px 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-left: 8px;
+    }
+
+    .nav-badge .avatar {
+      width: 22px;
+      height: 22px;
+      background: linear-gradient(135deg, var(--blue), var(--accent));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .hero {
+      max-width: 1280px;
+      margin: 48px auto 0;
+      padding: 0 32px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 40px;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(6, 182, 212, 0.1);
+      border: 1px solid rgba(6, 182, 212, 0.25);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 20px;
+      margin-bottom: 18px;
+    }
+
+    .hero-tag .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 3.5vw, 42px);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--blue);
+    }
+
+    .hero p {
+      font-size: 15.5px;
+      color: var(--muted);
+      line-height: 1.65;
+      max-width: 520px;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 24px;
+      margin-top: 28px;
+    }
+
+    .hero-stat {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-stat .val {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1;
+    }
+
+    .hero-stat .lbl {
+      font-size: 11px;
+      color: var(--silver);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-top: 4px;
+    }
+
+    .hero-divider {
+      width: 1px;
+      background: var(--border);
+      align-self: stretch;
+    }
+
+    .hero-right {
+      flex-shrink: 0;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      box-shadow: var(--shadow-soft);
+      min-width: 220px;
+    }
+
+    .hero-right .label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--silver);
+      margin-bottom: 10px;
+    }
+
+    .verify-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .v-step {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .v-step .num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), var(--accent));
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .section {
+      max-width: 1280px;
+      margin: 48px auto 80px;
+      padding: 0 32px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 28px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .section-sub {
+      font-size: 13px;
+      color: var(--silver);
+      margin-top: 3px;
+    }
+
+    .see-all {
+      font-size: 13px;
+      color: var(--blue);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .cat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      cursor: pointer;
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+      overflow: hidden;
+      text-decoration: none;
+      display: block;
+      animation: fadeUp 0.5s both;
+    }
+
+    .cat-card:nth-child(1) {
+      animation-delay: .05s
+    }
+
+    .cat-card:nth-child(2) {
+      animation-delay: .10s
+    }
+
+    .cat-card:nth-child(3) {
+      animation-delay: .15s
+    }
+
+    .cat-card:nth-child(4) {
+      animation-delay: .20s
+    }
+
+    .cat-card:nth-child(5) {
+      animation-delay: .25s
+    }
+
+    .cat-card:nth-child(6) {
+      animation-delay: .30s
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .cat-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(26, 86, 219, 0.04), rgba(6, 182, 212, 0.04));
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .cat-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue), var(--accent));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cat-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-hover);
+      border-color: rgba(26, 86, 219, 0.2);
+    }
+
+    .cat-card:hover::before {
+      opacity: 1;
+    }
+
+    .cat-card:hover::after {
+      transform: scaleX(1);
+    }
+
+    .cat-icon-wrap {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      position: relative;
+      transition: transform 0.3s;
+    }
+
+    .cat-card:hover .cat-icon-wrap {
+      transform: scale(1.08);
+    }
+
+    .cat-icon-wrap svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    .theme-tech {
+      background: rgba(26, 86, 219, 0.1);
+    }
+
+    .theme-tech svg {
+      color: #1a56db;
+    }
+
+    .theme-med {
+      background: rgba(239, 68, 68, 0.1);
+    }
+
+    .theme-med svg {
+      color: #ef4444;
+    }
+
+    .theme-mgmt {
+      background: rgba(16, 185, 129, 0.1);
+    }
+
+    .theme-mgmt svg {
+      color: #10b981;
+    }
+
+    .theme-arts {
+      background: rgba(245, 158, 11, 0.1);
+    }
+
+    .theme-arts svg {
+      color: #f59e0b;
+    }
+
+    .theme-eng {
+      background: rgba(99, 102, 241, 0.1);
+    }
+
+    .theme-eng svg {
+      color: #6366f1;
+    }
+
+    .theme-other {
+      background: rgba(6, 182, 212, 0.1);
+    }
+
+    .theme-other svg {
+      color: #06b6d4;
+    }
+
+    .cat-count {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .count-tech {
+      color: #1a56db;
+    }
+
+    .count-med {
+      color: #ef4444;
+    }
+
+    .count-mgmt {
+      color: #10b981;
+    }
+
+    .count-arts {
+      color: #f59e0b;
+    }
+
+    .count-eng {
+      color: #6366f1;
+    }
+
+    .count-other {
+      color: #06b6d4;
+    }
+
+    .cat-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .cat-desc {
+      font-size: 13px;
+      color: var(--silver);
+      line-height: 1.55;
+      margin-bottom: 20px;
+    }
+
+    .cat-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cat-verify-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--blue);
+      transition: gap 0.2s;
+    }
+
+    .cat-card:hover .cat-verify-btn {
+      gap: 10px;
+    }
+
+    .cat-journals {
+      font-size: 11.5px;
+      color: var(--silver);
+    }
+
+    .activity-strip {
+      max-width: 1280px;
+      margin: 0 auto 60px;
+      padding: 0 32px;
+    }
+
+    .activity-inner {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 28px;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      box-shadow: var(--shadow-soft);
+      overflow-x: auto;
+    }
+
+    .act-label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--silver);
+      white-space: nowrap;
+    }
+
+    .act-divider {
+      width: 1px;
+      height: 32px;
+      background: var(--border);
+      flex-shrink: 0;
+    }
+
+    .act-items {
+      display: flex;
+      gap: 16px;
+      flex: 1;
+    }
+
+    .act-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 14px;
+      white-space: nowrap;
+    }
+
+    .act-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .act-dot.verified {
+      background: #22c55e;
+    }
+
+    .act-dot.pending {
+      background: #f59e0b;
+    }
+
+    .act-dot.flagged {
+      background: #ef4444;
+    }
+
+    .act-text {
+      font-size: 12.5px;
+      color: var(--navy);
+      font-weight: 500;
+    }
+
+    .act-time {
+      font-size: 11px;
+      color: var(--silver);
+    }
+
+    footer {
+      background: var(--navy);
+      color: rgba(255, 255, 255, 0.4);
+      text-align: center;
+      font-size: 12px;
+      padding: 20px 32px;
+      letter-spacing: 0.03em;
+    }
+
+    footer a {
+      color: rgba(255, 255, 255, 0.6);
+      text-decoration: none;
+    }
+
+    @media(max-width: 768px) {
+      .hero {
+        flex-direction: column;
+      }
+
+      .hero-right {
+        width: 100%;
+      }
+
+      .cat-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .nav-links a {
+        padding: 8px 10px;
+        font-size: 13px;
+      }
+
+      .nav-brand .brand-text {
+        font-size: 14px;
+      }
+    }
+
+    @media(max-width: 520px) {
+      .cat-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <span><span class="status-dot"></span> System Operational — All verification services running normally</span>
+      <span>Last sync: Just now &nbsp;|&nbsp; Version 3.1.4</span>
+    </div>
+  </div>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="{% url 'user:dashboard' %}" class="nav-brand">
+        <div class="shield-logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <polyline points="9 12 11 14 15 10" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-text">SecureNet</div>
+          <div class="brand-sub">Journal Verification</div>
+        </div>
+      </a>
+
+      <div class="nav-links">
+        <a href="{% url 'user:dashboard' %}" class="active">Home</a>
+        <a href="{% url 'user:blacklist_search' %}">Blacklist Search</a>
+        <a href="{% url 'user:journal_templates' %}">Templates</a>
+        <a href="{% url 'user:journal_history' %}">History</a>
+        <span class="avatar">{{user.first_name|default:user.username|slice:":1"|upper }}</span>
+        {{ user.get_full_name|default:user.username }}
+        </span>
+        <a href="{% url 'user:logout' %}" class="danger" style="margin-left:8px;">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            style="display:inline;margin-right:4px;vertical-align:middle;">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" y1="12" x2="9" y2="12" />
+          </svg>
+          Logout
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-tag"><span class="dot"></span> Trusted Verification Platform</div>
+      <h1>Verify <em>Journal Authenticity</em><br>with Confidence</h1>
+      <p>Select a category below to begin the verification process. SecureNet cross-references your journal submission
+        against global academic databases and predatory journal blacklists.</p>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="val">48K+</div>
+          <div class="lbl">Journals Indexed</div>
+        </div>
+        <div class="hero-divider"></div>
+        <div class="hero-stat">
+          <div class="val">99.2%</div>
+          <div class="lbl">Accuracy Rate</div>
+        </div>
+        <div class="hero-divider"></div>
+        <div class="hero-stat">
+          <div class="val">12K</div>
+          <div class="lbl">Institutions</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="label">How it works</div>
+      <div class="verify-steps">
+        <div class="v-step">
+          <div class="num">1</div>Choose a journal category
+        </div>
+        <div class="v-step">
+          <div class="num">2</div>Enter journal URL
+        </div>
+        <div class="v-step">
+          <div class="num">3</div>Review authenticity report
+        </div>
+        <div class="v-step">
+          <div class="num">4</div>View verification certificate
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="activity-strip" style="margin-top:32px;">
+    <div class="activity-inner">
+      <div class="act-label">Recent Activity</div>
+      <div class="act-divider"></div>
+      <div class="act-items">
+        <div class="act-item">
+          <div class="act-dot verified"></div>
+          <div>
+            <div class="act-text">Nature (ISSN 0028-0836)</div>
+            <div class="act-time">Verified · 2 min ago</div>
+          </div>
+        </div>
+        <div class="act-item">
+          <div class="act-dot pending"></div>
+          <div>
+            <div class="act-text">Med Sci Monitor</div>
+            <div class="act-time">Pending · 8 min ago</div>
+          </div>
+        </div>
+        <div class="act-item">
+          <div class="act-dot flagged"></div>
+          <div>
+            <div class="act-text">Intl J Sci Research</div>
+            <div class="act-time">Flagged · 21 min ago</div>
+          </div>
+        </div>
+        <div class="act-item">
+          <div class="act-dot verified"></div>
+          <div>
+            <div class="act-text">IEEE Trans on Eng</div>
+            <div class="act-time">Verified · 1 hr ago</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div>
+        <div class="section-title">Select Verification Category</div>
+        <div class="section-sub">Choose the discipline that best matches your journal submission</div>
+      </div>
+    </div>
+
+    <div class="cat-grid">
+      <a href="{% url 'user:tech' %}" class="cat-card">
+        <div class="cat-icon-wrap theme-tech">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2" />
+            <line x1="8" y1="21" x2="16" y2="21" />
+            <line x1="12" y1="17" x2="12" y2="21" />
+            <polyline points="9 10 12 7 15 10" />
+            <line x1="12" y1="7" x2="12" y2="13" />
+          </svg>
+        </div>
+        <div class="cat-count count-tech">3,840 Journals</div>
+        <div class="cat-name">Technology</div>
+        <div class="cat-desc">Computer science, information technology, AI, software engineering, and emerging digital
+          innovations.</div>
+        <div class="cat-arrow">
+          <div class="cat-verify-btn">Verify Now <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2.5">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg></div>
+          <div class="cat-journals">ISI · Scopus</div>
+        </div>
+      </a>
+
+      <a href="{% url 'user:medical' %}" class="cat-card">
+        <div class="cat-icon-wrap theme-med">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+          </svg>
+        </div>
+        <div class="cat-count count-med">6,210 Journals</div>
+        <div class="cat-name">Medical</div>
+        <div class="cat-desc">Clinical research, biomedical sciences, pharmacology, public health, and medical
+          innovations.</div>
+        <div class="cat-arrow">
+          <div class="cat-verify-btn" style="color:#ef4444;">Verify Now <svg width="14" height="14" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg></div>
+          <div class="cat-journals">PubMed · ISI</div>
+        </div>
+      </a>
+
+      <a href="{% url 'user:management' %}" class="cat-card">
+        <div class="cat-icon-wrap theme-mgmt">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round">
+            <line x1="18" y1="20" x2="18" y2="10" />
+            <line x1="12" y1="20" x2="12" y2="4" />
+            <line x1="6" y1="20" x2="6" y2="14" />
+          </svg>
+        </div>
+        <div class="cat-count count-mgmt">2,580 Journals</div>
+        <div class="cat-name">Management</div>
+        <div class="cat-desc">Business administration, organizational behavior, strategic management, economics, and
+          finance.</div>
+        <div class="cat-arrow">
+          <div class="cat-verify-btn" style="color:#10b981;">Verify Now <svg width="14" height="14" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg></div>
+          <div class="cat-journals">ABS · ABDC</div>
+        </div>
+      </a>
+
+      <a href="{% url 'user:arts' %}" class="cat-card">
+        <div class="cat-icon-wrap theme-arts">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M8 14s1.5 2 4 2 4-2 4-2" />
+            <line x1="9" y1="9" x2="9.01" y2="9" />
+            <line x1="15" y1="9" x2="15.01" y2="9" />
+          </svg>
+        </div>
+        <div class="cat-count count-arts">1,920 Journals</div>
+        <div class="cat-name">Arts & Humanities</div>
+        <div class="cat-desc">Literature, philosophy, history, linguistics, cultural studies, and interdisciplinary
+          humanities research.</div>
+        <div class="cat-arrow">
+          <div class="cat-verify-btn" style="color:#f59e0b;">Verify Now <svg width="14" height="14" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg></div>
+          <div class="cat-journals">ERIH · MLA</div>
+        </div>
+      </a>
+
+      <a href="{% url 'user:engineering' %}" class="cat-card">
+        <div class="cat-icon-wrap theme-eng">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+            <path d="M4.93 4.93a10 10 0 0 0 0 14.14" />
+            <line x1="12" y1="2" x2="12" y2="4" />
+            <line x1="12" y1="20" x2="12" y2="22" />
+            <line x1="2" y1="12" x2="4" y2="12" />
+            <line x1="20" y1="12" x2="22" y2="12" />
+          </svg>
+        </div>
+        <div class="cat-count count-eng">4,460 Journals</div>
+        <div class="cat-name">Engineering</div>
+        <div class="cat-desc">Civil, mechanical, electrical, chemical, and materials engineering plus applied sciences
+          research.</div>
+        <div class="cat-arrow">
+          <div class="cat-verify-btn" style="color:#6366f1;">Verify Now <svg width="14" height="14" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg></div>
+          <div class="cat-journals">Ei · Scopus</div>
+        </div>
+      </a>
+
+      <a href="{% url 'user:other' %}" class="cat-card">
+        <div class="cat-icon-wrap theme-other">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="8" x2="12" y2="12" />
+            <line x1="12" y1="16" x2="12.01" y2="16" />
+          </svg>
+        </div>
+        <div class="cat-count count-other">2,130 Journals</div>
+        <div class="cat-name">Other</div>
+        <div class="cat-desc">Interdisciplinary, social sciences, environmental studies, education, law, and other
+          academic fields.</div>
+        <div class="cat-arrow">
+          <div class="cat-verify-btn" style="color:#06b6d4;">Verify Now <svg width="14" height="14" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg></div>
+          <div class="cat-journals">Scopus · DOAJ</div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2026 SecureNet Journal Verification System &nbsp;·&nbsp; <a href="{% url 'user:privacy_policy' %}">Privacy
+        Policy</a> &nbsp;·&nbsp; <a href="{% url 'user:terms_conditions' %}">Terms of Use</a> &nbsp;·&nbsp; <a
+        href="{% url 'user:profile' %}">Profile</a> &nbsp;·&nbsp; Powered by SecureNet Intelligence Engine v3</p>
+  </footer>
+
+</body>
+
+</html>

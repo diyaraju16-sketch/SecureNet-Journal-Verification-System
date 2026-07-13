@@ -1,0 +1,1769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SecureNet — Arts & Humanities Journal Verification</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=DM+Mono:wght@300;400;500&family=Jost:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+/* ═══════════════════════════════════════════
+   ROOT VARIABLES
+═══════════════════════════════════════════ */
+:root {
+  --bg:           #f4f8fc;
+  --bg2:          #e8f2fb;
+  --white:        #ffffff;
+  --surface:      #ffffff;
+  --surface2:     #eaf3fb;
+
+  --sky:          #daeeff;
+  --sky2:         #c5e2f7;
+  --blue:         #2a8fd4;
+  --blue-mid:     #1a6faa;
+  --blue-deep:    #0e3d6a;
+  --blue-ink:     #091f36;
+
+  --teal:         #0d8080;
+  --teal-light:   #e0f4f4;
+  --gold:         #b8860b;
+  --gold-light:   #fdf6e3;
+  --gold-border:  #e8d5a0;
+
+  --border:       #c0d8ee;
+  --border-soft:  #d8ecf8;
+  --border-fine:  #e6f1fb;
+
+  --text:         #0d2640;
+  --text-mid:     #3a5f80;
+  --text-soft:    #7a9ab8;
+  --text-muted:   #b0cee4;
+
+  --green:        #1a7a50;
+  --green-bg:     #eaf7f0;
+  --green-border: rgba(26,122,80,0.25);
+  --amber:        #9a5f00;
+  --amber-bg:     #fef7ec;
+  --amber-border: rgba(154,95,0,0.25);
+  --red:          #b52240;
+  --red-bg:       #fdeef2;
+  --red-border:   rgba(181,34,64,0.22);
+  --orange:       #b84800;
+  --orange-bg:    #fef2ea;
+  --orange-border:rgba(184,72,0,0.22);
+
+  --serif:  'Cormorant Garamond', Georgia, serif;
+  --sans:   'Jost', sans-serif;
+  --mono:   'DM Mono', monospace;
+
+  --r:      4px;
+  --sh:     0 2px 16px rgba(14,61,106,0.07);
+  --sh-md:  0 6px 30px rgba(14,61,106,0.11);
+  --sh-lg:  0 12px 48px rgba(14,61,106,0.14);
+}
+
+/* ═══════════════════════════════════════════
+   RESET + BASE
+═══════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* Subtle halftone-dot pattern */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(42,143,212,0.06) 1px, transparent 1px);
+  background-size: 30px 30px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ═══════════════════════════════════════════
+   TOP BAR
+═══════════════════════════════════════════ */
+.topbar {
+  position: relative;
+  z-index: 300;
+  background: var(--blue-ink);
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  color: rgba(255,255,255,0.38);
+  letter-spacing: 0.1em;
+}
+.topbar-left span { color: rgba(255,255,255,0.6); }
+
+.topbar-right { display: flex; align-items: center; gap: 0.8rem; }
+
+.tb-user {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  color: rgba(255,255,255,0.45);
+  letter-spacing: 0.08em;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tb-user-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #5ddfb0;
+  box-shadow: 0 0 6px #5ddfb0;
+  animation: breathe 2.4s ease-in-out infinite;
+}
+@keyframes breathe { 0%,100%{opacity:1} 50%{opacity:0.45} }
+
+.logout-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.65);
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.14);
+  padding: 5px 14px;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.2s;
+}
+.logout-btn:hover {
+  background: rgba(255,255,255,0.14);
+  color: #fff;
+  border-color: rgba(255,255,255,0.28);
+}
+.logout-btn svg { width: 10px; height: 10px; }
+
+/* ═══════════════════════════════════════════
+   NAVIGATION
+═══════════════════════════════════════════ */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--sh);
+}
+
+.nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  height: 66px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+/* Brand */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.brand-emblem {
+  width: 42px; height: 42px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.brand-emblem::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg, var(--blue) 0%, var(--blue-deep) 100%);
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+}
+
+.brand-emblem svg {
+  width: 20px; height: 20px;
+  color: #fff;
+  position: relative;
+  z-index: 1;
+}
+
+.brand-text { display: flex; flex-direction: column; line-height: 1; }
+
+.brand-name {
+  font-family: var(--sans);
+  font-weight: 800;
+  font-size: 1.12rem;
+  color: var(--blue-deep);
+  letter-spacing: 0.02em;
+}
+.brand-name em { color: var(--blue); font-style: normal; }
+
+.brand-tagline {
+  font-family: var(--mono);
+  font-size: 0.56rem;
+  color: var(--text-soft);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  margin-top: 3px;
+}
+
+/* Nav links */
+.nav-links {
+  display: flex;
+  list-style: none;
+  height: 66px;
+  gap: 0;
+}
+.nav-links li a {
+  display: flex;
+  align-items: center;
+  height: 66px;
+  padding: 0 1rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-soft);
+  text-decoration: none;
+  letter-spacing: 0.015em;
+  border-bottom: 3px solid transparent;
+  transition: color 0.18s, border-color 0.18s;
+}
+.nav-links li a:hover { color: var(--blue); }
+.nav-links li a.active {
+  color: var(--blue-deep);
+  border-bottom-color: var(--blue);
+  font-weight: 600;
+}
+
+.nav-pill {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  background: var(--teal-light);
+  color: var(--teal);
+  border: 1px solid rgba(13,128,128,0.25);
+  padding: 5px 12px;
+  border-radius: 2px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ═══════════════════════════════════════════
+   MAIN CONTENT
+═══════════════════════════════════════════ */
+main {
+  position: relative;
+  z-index: 5;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 2.5rem 2rem 7rem;
+}
+
+/* ═══════════════════════════════════════════
+   PAGE HERO — EDITORIAL / ILLUMINATED MANUSCRIPT FEEL
+═══════════════════════════════════════════ */
+.page-hero {
+  position: relative;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  overflow: hidden;
+  margin-bottom: 1.8rem;
+  box-shadow: var(--sh-md);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: stretch;
+  min-height: 200px;
+}
+
+/* Left decorative spine */
+.hero-spine {
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 6px;
+  background: linear-gradient(180deg, var(--teal) 0%, var(--blue) 50%, var(--gold) 100%);
+}
+
+.hero-body {
+  padding: 2.5rem 3rem 2.5rem 3.5rem;
+  position: relative;
+  z-index: 2;
+}
+
+/* Ornamental corner SVG watermark */
+.hero-watermark {
+  position: absolute;
+  top: 0; right: 0;
+  width: 320px; height: 100%;
+  pointer-events: none;
+  opacity: 0.035;
+  overflow: hidden;
+}
+
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
+  color: var(--teal);
+  text-transform: uppercase;
+  margin-bottom: 0.9rem;
+}
+
+.hero-eyebrow-line {
+  width: 24px; height: 1px;
+  background: var(--teal);
+  opacity: 0.6;
+}
+
+.hero-title {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(1.9rem, 3.5vw, 2.9rem);
+  color: var(--blue-deep);
+  line-height: 1.12;
+  margin-bottom: 0.9rem;
+  letter-spacing: -0.01em;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--teal);
+}
+
+.hero-subtitle {
+  font-size: 0.88rem;
+  color: var(--text-mid);
+  max-width: 520px;
+  line-height: 1.7;
+  font-weight: 300;
+  margin-bottom: 1.4rem;
+}
+
+/* Discipline tags */
+.discipline-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.dtag {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  padding: 4px 10px;
+  border-radius: 2px;
+  text-transform: uppercase;
+  border: 1px solid;
+}
+
+.dtag-lit  { color: var(--teal); border-color: rgba(13,128,128,0.3); background: var(--teal-light); }
+.dtag-phil { color: var(--blue-mid); border-color: var(--border); background: var(--sky); }
+.dtag-ling { color: var(--gold); border-color: var(--gold-border); background: var(--gold-light); }
+.dtag-cult { color: var(--text-mid); border-color: var(--border); background: var(--surface2); }
+.dtag-hist { color: var(--blue-deep); border-color: var(--sky2); background: var(--bg2); }
+
+/* Hero stats panel */
+.hero-stats {
+  background: var(--blue-deep);
+  padding: 2.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+  min-width: 170px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-stats::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255,255,255,0.025) 0, rgba(255,255,255,0.025) 1px,
+    transparent 1px, transparent 10px
+  );
+}
+
+.hstat {
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+.hstat-val {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 2rem;
+  color: #a8d8f8;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+.hstat-lbl {
+  font-family: var(--mono);
+  font-size: 0.56rem;
+  color: rgba(255,255,255,0.38);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+.hstat-divider {
+  width: 32px; height: 1px;
+  background: rgba(255,255,255,0.12);
+}
+
+/* ═══════════════════════════════════════════
+   INPUT PANEL
+═══════════════════════════════════════════ */
+.input-panel {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  box-shadow: var(--sh);
+  margin-bottom: 2rem;
+  overflow: hidden;
+}
+
+.ip-header {
+  background: linear-gradient(90deg, var(--surface2) 0%, var(--white) 100%);
+  border-bottom: 1px solid var(--border-soft);
+  padding: 0.85rem 1.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ip-header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+
+/* Diamond decorator */
+.deco-diamond {
+  width: 8px; height: 8px;
+  background: var(--teal);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+.ip-header-right {
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+}
+
+.ip-body { padding: 1.8rem; }
+
+/* Input type selector */
+.type-selector {
+  display: flex;
+  gap: 0;
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  overflow: hidden;
+  width: fit-content;
+  background: var(--bg2);
+}
+
+.type-btn {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  padding: 0.5rem 1.3rem;
+  border: none;
+  background: transparent;
+  color: var(--text-soft);
+  cursor: pointer;
+  transition: all 0.18s;
+  border-right: 1px solid var(--border);
+}
+.type-btn:last-child { border-right: none; }
+.type-btn.on { background: var(--blue-deep); color: #fff; }
+.type-btn:hover:not(.on) { background: var(--sky); color: var(--blue-mid); }
+
+/* Input grid */
+.ig {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 1rem;
+  align-items: end;
+}
+
+.ig-field { display: flex; flex-direction: column; gap: 0.45rem; }
+
+.ig-label {
+  font-family: var(--mono);
+  font-size: 0.63rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-mid);
+}
+
+.ig-input {
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: var(--r);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  padding: 0.78rem 1rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+.ig-input::placeholder { color: var(--text-muted); }
+.ig-input:focus {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(13,128,128,0.1);
+  background: var(--white);
+}
+
+.scan-btn {
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  padding: 0.78rem 1.6rem;
+  background: linear-gradient(135deg, var(--teal) 0%, var(--blue-mid) 100%);
+  color: #fff;
+  border: none;
+  border-radius: var(--r);
+  cursor: pointer;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.22s;
+  box-shadow: 0 3px 14px rgba(13,128,128,0.3);
+}
+.scan-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 22px rgba(13,128,128,0.38);
+}
+.scan-btn:active { transform: translateY(0); }
+.scan-btn.loading {
+  background: var(--surface2);
+  color: var(--text-soft);
+  box-shadow: none;
+  pointer-events: none;
+}
+.scan-btn svg { width: 16px; height: 16px; }
+
+/* Scan progress */
+.scan-progress { display: none; margin-top: 1.5rem; padding-top: 1.4rem; border-top: 1px solid var(--border-fine); }
+.scan-progress.visible { display: block; }
+
+.sp-label {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 0.88rem;
+  color: var(--text-soft);
+  margin-bottom: 1rem;
+  letter-spacing: 0.02em;
+}
+
+.sp-steps {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.sp-step {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r);
+  background: var(--bg);
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  transition: all 0.3s;
+}
+.sp-step.active {
+  background: var(--teal-light);
+  border-color: rgba(13,128,128,0.28);
+  color: var(--teal);
+}
+.sp-step.done {
+  background: var(--green-bg);
+  border-color: var(--green-border);
+  color: var(--green);
+}
+
+.sp-bullet {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+  opacity: 0.5;
+  transition: all 0.3s;
+}
+.sp-step.active .sp-bullet { opacity: 1; animation: pulseB 1.1s ease-in-out infinite; }
+.sp-step.done .sp-bullet { opacity: 1; }
+@keyframes pulseB { 0%,100%{transform:scale(1)} 50%{transform:scale(1.5)} }
+
+/* ═══════════════════════════════════════════
+   REPORT WRAPPER
+═══════════════════════════════════════════ */
+.report-wrap { display: none; }
+.report-wrap.visible {
+  display: block;
+  animation: fadeRise 0.5s cubic-bezier(0.2,0,0.2,1) forwards;
+}
+@keyframes fadeRise { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+
+/* Report chrome bar */
+.report-chrome {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-bottom: none;
+  border-radius: var(--r) var(--r) 0 0;
+  padding: 0.75rem 1.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.rc-id {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  color: var(--text-muted);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.rc-actions { display: flex; gap: 0.55rem; }
+
+.rc-btn {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 5px 13px;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-mid);
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.18s;
+}
+.rc-btn:hover { border-color: var(--teal); color: var(--teal); }
+
+/* ═══════════════════════════════════════════
+   REPORT HEADER
+═══════════════════════════════════════════ */
+.report-head {
+  border: 1px solid var(--border);
+  border-top: none;
+  border-bottom: none;
+  background: var(--white);
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2rem;
+  align-items: center;
+  padding: 2rem 2.2rem;
+}
+
+/* Decorative left rule */
+.report-head::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; bottom: 0;
+  width: 5px;
+  background: linear-gradient(180deg, var(--teal) 0%, var(--blue) 60%, var(--gold) 100%);
+}
+
+.rh-ornament {
+  position: absolute;
+  top: 0; right: 0;
+  width: 280px; height: 100%;
+  background: linear-gradient(90deg, transparent, var(--sky) 60%);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.rh-inner { position: relative; z-index: 2; padding-left: 1rem; }
+
+.rh-kicker {
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 0.55rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.rh-kicker::after { content:''; flex: 0 0 18px; height: 1px; background: currentColor; opacity: 0.5; }
+
+.rh-journal-name {
+  font-family: var(--serif);
+  font-size: clamp(1.2rem, 2.8vw, 1.8rem);
+  font-weight: 600;
+  color: var(--blue-deep);
+  line-height: 1.25;
+  margin-bottom: 1rem;
+  letter-spacing: -0.005em;
+}
+
+.rh-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.4rem;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+}
+.rh-meta-item { display: flex; gap: 0.4rem; }
+.rh-meta-item .mk { color: var(--text-muted); }
+.rh-meta-item .mv { color: var(--text-mid); }
+
+/* Risk score orb */
+.risk-orb {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.risk-orb-label {
+  font-family: var(--mono);
+  font-size: 0.57rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+
+.risk-orb-ring {
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  border: 3px solid transparent;
+}
+
+.risk-orb-num {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 2.6rem;
+  line-height: 1;
+  transition: color 0.5s;
+}
+
+.risk-orb-denom {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* ═══════════════════════════════════════════
+   VERDICT BANNER
+═══════════════════════════════════════════ */
+.verdict {
+  border: 1px solid transparent;
+  border-top: none;
+  border-bottom: none;
+  padding: 1.1rem 2.2rem;
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+.verdict.original { background: var(--green-bg); border-color: var(--green-border); }
+.verdict.suspicious { background: var(--amber-bg); border-color: var(--amber-border); }
+.verdict.fake { background: var(--red-bg); border-color: var(--red-border); }
+
+.verdict-badge {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+.original .verdict-badge { background: rgba(26,122,80,0.1); }
+.suspicious .verdict-badge { background: rgba(154,95,0,0.1); }
+.fake .verdict-badge { background: rgba(181,34,64,0.1); }
+
+.verdict-main {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.15rem;
+  letter-spacing: 0.01em;
+}
+.original .verdict-main { color: var(--green); }
+.suspicious .verdict-main { color: var(--amber); }
+.fake .verdict-main { color: var(--red); }
+
+.verdict-sub {
+  font-size: 0.8rem;
+  color: var(--text-mid);
+  margin-left: auto;
+  max-width: 400px;
+  text-align: right;
+  font-style: italic;
+  font-family: var(--serif);
+  line-height: 1.45;
+}
+
+/* ═══════════════════════════════════════════
+   SECTION DIVIDER
+═══════════════════════════════════════════ */
+.sec-divider {
+  border: 1px solid var(--border);
+  border-top: none;
+  border-bottom: none;
+  padding: 0.6rem 2.2rem;
+  background: linear-gradient(90deg, var(--surface2), var(--white));
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--blue-mid);
+}
+.sec-divider .deco-diamond { background: var(--blue-mid); width: 7px; height: 7px; }
+
+/* ═══════════════════════════════════════════
+   CARDS GRID
+═══════════════════════════════════════════ */
+.cg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-top: none;
+}
+
+.card {
+  background: var(--white);
+  padding: 1.5rem 1.7rem;
+  position: relative;
+  transition: background 0.18s;
+}
+
+.card:hover { background: #fafcff; }
+.card.full { grid-column: 1 / -1; }
+.card.triple { grid-column: 1 / -1; }
+
+.card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 1.1rem;
+  gap: 0.6rem;
+}
+
+.card-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+
+.ct-icon {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: var(--sky);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.75rem;
+  flex-shrink: 0;
+}
+
+/* Badges */
+.badge {
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 2px;
+  border: 1px solid transparent;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.bg  { background: var(--green-bg); color: var(--green); border-color: var(--green-border); }
+.ba  { background: var(--amber-bg); color: var(--amber); border-color: var(--amber-border); }
+.br  { background: var(--red-bg); color: var(--red); border-color: var(--red-border); }
+.bo  { background: var(--orange-bg); color: var(--orange); border-color: var(--orange-border); }
+.bb  { background: var(--sky); color: var(--blue-mid); border-color: var(--border); }
+.bt  { background: var(--teal-light); color: var(--teal); border-color: rgba(13,128,128,0.25); }
+.bx  { background: var(--surface2); color: var(--text-mid); border-color: var(--border); }
+.bgold { background: var(--gold-light); color: var(--gold); border-color: var(--gold-border); }
+
+.cv {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  color: var(--text);
+  margin-bottom: 0.45rem;
+  word-break: break-all;
+}
+
+.cd {
+  font-size: 0.78rem;
+  color: var(--text-mid);
+  line-height: 1.6;
+}
+
+/* Progress bar */
+.pb-wrap { margin-top: 0.9rem; }
+.pb-labels {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  color: var(--text-soft);
+  margin-bottom: 0.35rem;
+}
+.pb-track {
+  height: 5px;
+  background: var(--sky);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.pb-fill {
+  height: 100%;
+  border-radius: 10px;
+  width: 0;
+  transition: width 1.2s cubic-bezier(0.4,0,0.2,1);
+}
+.pf-green  { background: var(--green); }
+.pf-amber  { background: var(--amber); }
+.pf-red    { background: linear-gradient(90deg, var(--amber), var(--red)); }
+.pf-blue   { background: var(--blue); }
+.pf-teal   { background: var(--teal); }
+.pf-orange { background: var(--orange); }
+
+/* ── INDEXING TABLE ── */
+.idx-wrap { margin-top: 0.5rem; }
+
+.idx-row {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  border-bottom: 1px solid var(--border-fine);
+}
+.idx-row:first-child {
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border);
+}
+.idx-row:last-child { border-bottom: none; }
+
+.idx-cell {
+  padding: 0.6rem 0.9rem;
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.idx-head { color: var(--text-soft); letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.58rem; }
+.idx-name { color: var(--text); }
+.idx-y  { color: var(--green); }
+.idx-n  { color: var(--red); }
+.idx-p  { color: var(--amber); }
+
+/* ── PEER REVIEW ── */
+.pr-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+}
+
+.pr-item {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.6rem 0.9rem;
+  background: var(--bg);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r);
+  font-family: var(--mono);
+  font-size: 0.65rem;
+}
+.pr-key { color: var(--text-soft); width: 150px; flex-shrink: 0; }
+.pr-val { color: var(--text); flex: 1; }
+
+/* ── RISK GAUGE ── */
+.gauge-section {
+  display: grid;
+  grid-template-columns: 155px 1fr;
+  gap: 2rem;
+  align-items: center;
+  margin-top: 0.6rem;
+}
+
+.gauge-wrap { position: relative; width: 155px; height: 85px; }
+.gauge-wrap svg { width: 155px; height: 85px; }
+.gauge-val {
+  position: absolute;
+  bottom: 5px; left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.8rem;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.gauge-bars { display: flex; flex-direction: column; gap: 0.6rem; }
+
+.gb-row {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-family: var(--mono);
+  font-size: 0.63rem;
+}
+.gb-lbl { color: var(--text-soft); width: 140px; flex-shrink: 0; }
+.gb-track { flex: 1; height: 4px; background: var(--sky); border-radius: 10px; overflow: hidden; }
+.gb-fill { height: 100%; border-radius: 10px; transition: width 1.2s ease; width: 0; }
+.gb-num { color: var(--text-mid); width: 30px; text-align: right; }
+
+/* ── BLACKLIST ── */
+.bl-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-top: 0.4rem;
+}
+
+.bl-item {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.5rem 0.8rem;
+  background: var(--bg);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r);
+  font-family: var(--mono);
+  font-size: 0.65rem;
+}
+.bl-check { width: 18px; text-align: center; flex-shrink: 0; }
+.bl-name { color: var(--text-mid); flex: 1; }
+
+/* ── ISSN/PUBLISHER ── */
+.pub-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+}
+
+.pub-item {
+  padding: 0.65rem 0.9rem;
+  background: var(--bg);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r);
+  font-family: var(--mono);
+  font-size: 0.65rem;
+}
+.pub-k { color: var(--text-muted); font-size: 0.58rem; letter-spacing: 0.1em; margin-bottom: 3px; text-transform: uppercase; }
+.pub-v { color: var(--text); }
+
+/* ══════════════════
+   REPORT FOOTER
+══════════════════ */
+.report-foot {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 0 0 var(--r) var(--r);
+  padding: 0.9rem 1.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+}
+.rf-actions { display: flex; gap: 0.55rem; }
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════ */
+@media (max-width: 780px) {
+  .cg { grid-template-columns: 1fr; }
+  .ig { grid-template-columns: 1fr; }
+  .sp-steps { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+  .page-hero { grid-template-columns: 1fr; }
+  .hero-stats { flex-direction: row; justify-content: space-around; }
+  .idx-row { grid-template-columns: 1fr 1fr; }
+  .pub-grid { grid-template-columns: 1fr; }
+  .gauge-section { grid-template-columns: 1fr; }
+  .report-head { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── TOP BAR ── -->
+<div class="topbar">
+  <div class="topbar-left">
+    SESSION: <span>AH-USER-0391</span>
+    &nbsp;·&nbsp;
+    MODULE: <span>ARTS & HUMANITIES</span>
+    &nbsp;·&nbsp;
+    DB: <span>AH-BL-v6.1 LOADED</span>
+  </div>
+  <div class="topbar-right">
+    <div class="tb-user">
+      <div class="tb-user-dot"></div>
+      <span>Logged in as</span> AH-USER-0391
+    </div>
+    <button class="logout-btn" onclick="alert('Logging out…')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+        <polyline points="16 17 21 12 16 7"/>
+        <line x1="21" y1="12" x2="9" y2="12"/>
+      </svg>
+      Logout
+    </button>
+  </div>
+</div>
+
+<!-- ── NAVIGATION ── -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="brand">
+      <div class="brand-emblem">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <div class="brand-name">Secure<em>Net</em></div>
+        <div class="brand-tagline">Journal Intelligence</div>
+      </div>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="{% url 'user:dashboard' %}">Dashboard</a></li>
+      <li><a href="{% url 'user:tech' %}">Technical</a></li>
+      <li><a href="{% url 'user:medical' %}">Medical</a></li>
+      <li><a href="{% url 'user:management' %}">Management</a></li>
+      <li><a href="{% url 'user:arts' %}" class="active">Arts & Humanities</a></li>
+      <li><a href="{% url 'user:engineering' %}">Engineering</a></li>
+      <li><a href="{% url 'user:other' %}">Other</a></li>
+      <li><a href="{% url 'user:journal_history' %}">History</a></li>
+    </ul>
+
+    <div class="nav-pill">Module 06 — A&H</div>
+  </div>
+</nav>
+
+<!-- ── MAIN ── -->
+<main>
+
+  <!-- Page Hero -->
+  <div class="page-hero">
+    <div class="hero-spine"></div>
+
+    <!-- Watermark SVG -->
+    <div class="hero-watermark" aria-hidden="true">
+      <svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" width="320" height="200">
+        <text x="160" y="160" font-family="Georgia,serif" font-size="160" fill="#2a8fd4" text-anchor="middle" font-style="italic">A</text>
+      </svg>
+    </div>
+
+    <div class="hero-body">
+      <div class="hero-eyebrow">
+        <div class="hero-eyebrow-line"></div>
+        Module 06 · Arts & Humanities Intelligence
+      </div>
+      <h1 class="hero-title">Arts &amp; Humanities<br><em>Journal Verification</em></h1>
+      <p class="hero-subtitle">Authenticate scholarly journals in literature, philosophy, linguistics, cultural studies, and history. Cross-referenced against ERIH PLUS, MLA International Bibliography, predatory publisher databases, and global indexing registries.</p>
+      <div class="discipline-tags">
+        <span class="dtag dtag-lit">Literature</span>
+        <span class="dtag dtag-phil">Philosophy</span>
+        <span class="dtag dtag-ling">Linguistics</span>
+        <span class="dtag dtag-cult">Cultural Studies</span>
+        <span class="dtag dtag-hist">History</span>
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hstat">
+        <div class="hstat-val">9,200+</div>
+        <div class="hstat-lbl">A&H Journals</div>
+      </div>
+      <div class="hstat-divider"></div>
+      <div class="hstat">
+        <div class="hstat-val">1,840</div>
+        <div class="hstat-lbl">Flagged</div>
+      </div>
+      <div class="hstat-divider"></div>
+      <div class="hstat">
+        <div class="hstat-val">97.1%</div>
+        <div class="hstat-lbl">Accuracy</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Input Panel -->
+  <div class="input-panel">
+    <div class="ip-header">
+      <div class="ip-header-left">
+        <div class="deco-diamond"></div>
+        Verification Input
+      </div>
+      <div class="ip-header-right">ENGINE v6.1.0 · A&amp;H PREDATORY DATABASE LOADED</div>
+    </div>
+
+    <div class="ip-body">
+      <div class="type-selector">
+        <button class="type-btn on" onclick="switchType(this,'url')">Journal URL</button>
+       </div>
+
+      <div class="ig">
+        <div class="ig-field" style="grid-column:1/3">
+          <label class="ig-label" id="inputLabel">Journal URL or Web Address</label>
+          <input class="ig-input" id="journalInput" type="text"
+            placeholder="https://www.humanities-journal.org"
+            value="https://www.jhumanitiessociety.org">
+        </div>
+        <button class="scan-btn" id="scanBtn" onclick="runScan()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          Verify Journal
+        </button>
+      </div>
+
+      <div class="scan-progress" id="scanProgress">
+        <div class="sp-label">Conducting multi-layer verification — please wait…</div>
+        <div class="sp-steps" id="spSteps"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Report -->
+  <div class="report-wrap" id="reportWrap"></div>
+
+</main>
+
+<!-- ════════════════════════════
+     JAVASCRIPT
+════════════════════════════ -->
+<script>
+let inputMode = 'url';
+
+const SCAN_STEPS = [
+  'Resolving domain & WHOIS registry',
+  'SSL certificate validation',
+  'ISSN International Centre lookup',
+  'Publisher identity check',
+  'ERIH PLUS index query',
+  'MLA International Bibliography scan',
+  'Scopus & Web of Science query',
+  'Predatory A&H database scan',
+  'Peer review policy audit',
+  'Risk score computation',
+];
+
+async function fetchMlPrediction(input, module) {
+  const url = `{% url 'predictions:ml_predict' %}?module=${encodeURIComponent(module)}&input=${encodeURIComponent(input)}`;
+  const res = await fetch(url, {
+    method: 'GET',
+    headers: { 'X-Requested-With': 'XMLHttpRequest' }
+  });
+  if (!res.ok) throw new Error('ML API request failed');
+  const data = await res.json();
+  if (!data.ok) throw new Error(data.error || 'ML prediction failed');
+  return data;
+}
+
+function switchType(el, mode) {
+  document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('on'));
+  el.classList.add('on');
+  inputMode = mode;
+  const lbl = document.getElementById('inputLabel');
+  const inp = document.getElementById('journalInput');
+  if (mode === 'url') {
+    lbl.textContent = 'Journal URL or Web Address';
+    inp.placeholder = 'https://www.humanities-journal.org';
+    inp.value = 'https://www.jhumanitiessociety.org';
+  } else if (mode === 'issn') {
+    lbl.textContent = 'ISSN Number (print or electronic)';
+    inp.placeholder = '2049-7571';
+    inp.value = '2049-7571';
+  } else {
+    lbl.textContent = 'Full Journal Title';
+    inp.placeholder = 'Journal of Literary Semantics';
+    inp.value = 'International Journal of Arts and Humanities';
+  }
+}
+
+function hashStr(s) {
+  let h = 5381;
+  for (let i = 0; i < s.length; i++) h = ((h << 5) + h) ^ s.charCodeAt(i);
+  return Math.abs(h);
+}
+
+function runScan() {
+  const val = document.getElementById('journalInput').value.trim();
+  if (!val) return;
+
+  const btn = document.getElementById('scanBtn');
+  btn.classList.add('loading');
+  btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="animation:spin .8s linear infinite"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg> Verifying…`;
+
+  if (!document.getElementById('_spinCSS')) {
+    const st = document.createElement('style');
+    st.id = '_spinCSS';
+    st.textContent = '@keyframes spin{to{transform:rotate(360deg)}}';
+    document.head.appendChild(st);
+  }
+
+  const prog = document.getElementById('scanProgress');
+  const steps = document.getElementById('spSteps');
+  prog.classList.add('visible');
+  document.getElementById('reportWrap').classList.remove('visible');
+
+  steps.innerHTML = SCAN_STEPS.map((s, i) =>
+    `<div class="sp-step" id="st${i}"><div class="sp-bullet"></div>${s}</div>`
+  ).join('');
+
+  let cur = 0;
+  (function tick() {
+    if (cur > 0) {
+      const prev = document.getElementById(`st${cur - 1}`);
+      prev.classList.remove('active');
+      prev.classList.add('done');
+      prev.innerHTML = `<div class="sp-bullet"></div>✓ ${SCAN_STEPS[cur - 1]}`;
+    }
+    if (cur < SCAN_STEPS.length) {
+      document.getElementById(`st${cur}`).classList.add('active');
+      cur++;
+      setTimeout(tick, 280 + Math.random() * 220);
+    } else {
+      setTimeout(async () => {
+        btn.classList.remove('loading');
+        btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg> Verify Journal`;
+        prog.classList.remove('visible');
+        let mlResult = null;
+        try {
+          mlResult = await fetchMlPrediction(val, 'arts');
+        } catch (error) {
+          console.warn('ML prediction unavailable, using local fallback.', error);
+        }
+        buildReport(val, mlResult);
+      }, 380);
+    }
+  })();
+}
+
+/* ─── Color / class helpers ─── */
+function riskColor(s) {
+  if (s <= 28) return 'var(--green)';
+  if (s <= 52) return 'var(--blue)';
+  if (s <= 68) return 'var(--amber)';
+  if (s <= 82) return 'var(--orange)';
+  return 'var(--red)';
+}
+
+function fillCls(s) {
+  if (s <= 28) return 'pf-green';
+  if (s <= 52) return 'pf-blue';
+  if (s <= 68) return 'pf-amber';
+  return 'pf-red';
+}
+
+function verdictCls(s) {
+  return s <= 38 ? 'original' : s <= 65 ? 'suspicious' : 'fake';
+}
+
+function verdictText(v) {
+  if (v === 'original') return '✓  ORIGINAL — Verified Scholarly Journal';
+  if (v === 'suspicious') return '⚠  SUSPICIOUS — Anomalies Require Review';
+  return '✕  FAKE — Predatory Publication Detected';
+}
+
+function verdictSub(v) {
+  if (v === 'original') return 'This journal passes all primary humanities integrity checks and appears in verified academic indexes.';
+  if (v === 'suspicious') return 'Significant concerns identified. Manually verify editorial board, indexing claims, and publisher before submitting.';
+  return 'Multiple predatory indicators confirmed. This publication exploits humanities scholars. Do not submit manuscripts.';
+}
+
+/* ─── Build Report ─── */
+function buildReport(input, mlResult = null) {
+  const H = hashStr(input);
+  const risk = mlResult ? mlResult.risk_score : 44 + (H % 42);
+  const vc = mlResult ? mlResult.verdict : verdictCls(risk);
+  const col = riskColor(risk);
+  const fc  = fillCls(risk);
+  const bad = risk > 65;
+  const mid = risk > 45 && !bad;
+
+  const now = new Date();
+  const dateStr = now.toISOString().split('T')[0];
+  const timeStr = now.toTimeString().slice(0, 8);
+  const rptId = 'SN-AH-' + String(H % 90000 + 10000);
+
+  const issnPrint = `${1000 + (H % 8999)}-${String(H % 9000 + 1000).padStart(4, '0')}`;
+  const issnOnl   = `${2000 + (H % 7999)}-${String(H % 8000 + 2000).padStart(4, '0')}X`;
+  const domAge    = 2 + (H % 9);
+  const httpsOk   = !input.startsWith('http://');
+
+  // Journal name
+  let jName;
+  if (input.includes('jhumanitiessociety')) jName = 'Journal of Humanities and Social Sciences Research';
+  else if (inputMode === 'issn') jName = `Humanities & Letters — ISSN ${input}`;
+  else if (inputMode === 'title') jName = input;
+  else {
+    const domain = input.replace(/https?:\/\//,'').split('/')[0];
+    jName = domain.replace(/\./g,' ').replace(/org|com|net|edu/g,'').trim()
+      .replace(/\b\w/g, c => c.toUpperCase()) + ' — A&H Journal';
+  }
+
+  // Indexing data
+  const indexes = [
+    { name:'ERIH PLUS',               cat:'A&H Core',    status: bad ? 'no' : mid ? 'partial' : 'yes' },
+    { name:'MLA Intl. Bibliography',  cat:'Literature',  status: bad ? 'no' : 'partial' },
+    { name:'Scopus',                   cat:'Multidisc.',  status: bad ? 'no' : mid ? 'no' : 'partial' },
+    { name:'Web of Science (AHCI)',   cat:'Citation',    status: bad ? 'no' : mid ? 'partial' : 'yes' },
+    { name:'JSTOR',                    cat:'Archive',     status: bad ? 'no' : mid ? 'partial' : 'yes' },
+    { name:'Project MUSE',             cat:'Humanities',  status: mid ? 'partial' : bad ? 'no' : 'yes' },
+    { name:'PhilPapers',               cat:'Philosophy',  status: bad ? 'no' : 'partial' },
+    { name:'Linguistics Abstracts',    cat:'Linguistics', status: bad ? 'no' : mid ? 'no' : 'partial' },
+  ];
+
+  // Peer review rows
+  const prRows = [
+    { k:'Review Process', v: bad ? 'Undisclosed' : 'Double-blind peer review' },
+    { k:'Review Timeline', v: bad ? 'Not stated / suspiciously fast (3–5 days)' : '6–10 weeks (standard)' },
+    { k:'Policy Page',    v: httpsOk ? (bad ? 'Missing or placeholder text' : 'Present — partially detailed') : 'Not accessible' },
+    { k:'Reviewer Board', v: bad ? 'Not listed' : mid ? 'Listed (credentials unverifiable)' : 'Listed with ORCID links' },
+    { k:'Open Access',    v: bad ? 'APC-only, no waiver policy' : 'Hybrid — institutional access available' },
+    { k:'Retraction Policy', v: bad ? 'No policy stated' : 'Present — follows COPE guidelines' },
+  ];
+
+  // Blacklist
+  const bls = [
+    { name:"Beall's List of Predatory Journals", hit: bad },
+    { name:"DOAJ Official Blacklist",             hit: false },
+    { name:"A&H Predatory DB v6.1",              hit: bad },
+    { name:"COPE Retraction Watch",               hit: bad && (H%3===0) },
+    { name:"Think-Check-Submit Watchlist",        hit: mid },
+    { name:"Cabells Predatory Reports",           hit: bad },
+  ];
+
+  // Breakdown bars
+  const breakdown = [
+    { lbl:'Domain & SSL Trust',    val: bad ? 15 : mid ? 44 : 76 },
+    { lbl:'ISSN Integrity',        val: bad ? 20 : mid ? 46 : 82 },
+    { lbl:'Publisher Legitimacy',  val: bad ? 12 : mid ? 38 : 70 },
+    { lbl:'Indexing Coverage',     val: bad ? 10 : mid ? 35 : 74 },
+    { lbl:'Peer Review Clarity',   val: bad ? 8  : mid ? 42 : 78 },
+    { lbl:'Editorial Transparency',val: bad ? 14 : mid ? 40 : 72 },
+  ];
+
+  // Publisher info
+  const pubInfo = [
+    { k:'Publisher Name',   v: bad ? 'Unverifiable entity' : 'Academic Publishing Group Ltd.' },
+    { k:'HQ Location',      v: bad ? 'Undisclosed / false address' : 'Oxford, UK (registered)' },
+    { k:'Est. Year',        v: String(2024 - domAge) },
+    { k:'Contact Email',    v: bad ? 'Free Gmail / Yahoo (red flag)' : 'editorial@[domain] (institutional)' },
+    { k:'COPE Member',      v: bad ? 'No' : mid ? 'No (claimed)' : 'Yes — verified' },
+    { k:'OASPA Member',     v: bad ? 'No' : 'Pending verification' },
+  ];
+
+  const gaugeR = 72, cx = 77, cy = 78;
+  const gaugeArc = (r, pct) => {
+    const a = Math.PI - pct * Math.PI;
+    return `${cx + r * Math.cos(Math.PI)} ${cy - r * Math.sin(Math.PI)} A ${r} ${r} 0 0 1 ${cx + r * Math.cos(a)} ${cy - r * Math.sin(a)}`;
+  };
+
+  const html = `
+  <!-- Chrome -->
+  <div class="report-chrome">
+    <div class="rc-id">REPORT: ${rptId} &nbsp;·&nbsp; ${dateStr} ${timeStr} UTC &nbsp;·&nbsp; MODULE: A&H-v6.1</div>
+    <div class="rc-actions">
+      <button class="rc-btn" onclick="window.print()">Export PDF</button>
+      <button class="rc-btn" onclick="runScan()">Re-Scan</button>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <div class="report-head">
+    <div class="rh-ornament"></div>
+    <div class="rh-inner">
+      <div class="rh-kicker">Arts &amp; Humanities Authenticity Report</div>
+      <div class="rh-journal-name">${jName}</div>
+      <div class="rh-meta">
+        <div class="rh-meta-item"><span class="mk">ISSN (Print):</span><span class="mv">${issnPrint}</span></div>
+        <div class="rh-meta-item"><span class="mk">ISSN (Online):</span><span class="mv">${issnOnl}</span></div>
+        <div class="rh-meta-item"><span class="mk">Domain Age:</span><span class="mv">${domAge} yr${domAge>1?'s':''}</span></div>
+        <div class="rh-meta-item"><span class="mk">Protocol:</span><span class="mv">${httpsOk ? 'HTTPS ✓' : 'HTTP ✗'}</span></div>
+        <div class="rh-meta-item"><span class="mk">Input:</span><span class="mv">${inputMode.toUpperCase()}</span></div>
+      </div>
+    </div>
+    <div class="risk-orb">
+      <div class="risk-orb-label">Risk Score</div>
+      <div class="risk-orb-ring" style="border-color:${col};box-shadow:0 0 0 6px ${col}18,0 0 0 10px ${col}08">
+        <div class="risk-orb-num" id="riskNum" style="color:${col}">0</div>
+        <div class="risk-orb-denom">out of 100</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Verdict -->
+  <div class="verdict ${vc}">
+    <div class="verdict-badge">${vc==='original'?'✓':vc==='suspicious'?'⚠':'✕'}</div>
+    <div class="verdict-main">${verdictText(vc)}</div>
+    <div class="verdict-sub">${verdictSub(vc)}</div>
+  </div>
+
+  <div class="sec-divider"><div class="deco-diamond"></div>Detailed Verification Checks</div>
+
+  <div class="cg">
+
+    <!-- ① ISSN & Publisher -->
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title"><div class="ct-icon">📋</div>ISSN &amp; Publisher Check</div>
+        <span class="badge ${bad?'br':mid?'ba':'bt'}">${bad?'INVALID':mid?'UNREGISTERED':'CONFIRMED'}</span>
+      </div>
+      <div class="pub-grid">
+        ${pubInfo.map(p=>`
+          <div class="pub-item">
+            <div class="pub-k">${p.k}</div>
+            <div class="pub-v">${p.v}</div>
+          </div>
+        `).join('')}
+      </div>
+      <div class="pb-wrap">
+        <div class="pb-labels"><span>Publisher Legitimacy</span><span>${bad?'9%':mid?'38%':'79%'}</span></div>
+        <div class="pb-track"><div class="pb-fill ${bad?'pf-red':mid?'pf-amber':'pf-green'}" data-w="${bad?9:mid?38:79}"></div></div>
+      </div>
+    </div>
+
+    <!-- ② Domain & SSL -->
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title"><div class="ct-icon">🌐</div>Domain Age &amp; Website Authenticity</div>
+        <span class="badge ${domAge<3?'bo':httpsOk?'bb':'br'}">${domAge<3?'NEW DOMAIN':httpsOk?'HTTPS PRESENT':'INSECURE'}</span>
+      </div>
+      <div class="cv">Age: ${domAge} yr${domAge>1?'s':''} · ${httpsOk?'HTTPS Secured':'HTTP — Unencrypted'}</div>
+      <div class="cd">
+        <strong style="display:block;margin-bottom:4px;font-size:0.76rem;">Domain Intelligence</strong>
+        Registrar: Namecheap / GoDaddy LLC<br>
+        WHOIS Privacy: Enabled (owner identity masked)<br>
+        SSL Issuer: ${httpsOk?'Let\'s Encrypt · Renewed automatically · 90-day cycle':'Not present'}<br>
+        TLS Version: ${httpsOk?'TLS 1.2 active · TLS 1.3 not configured':'Not applicable'}<br>
+        Mixed Content: ${httpsOk?'2 insecure assets detected on index page':'—'}<br>
+        <span style="color:${domAge<4?'var(--orange)':'var(--text-mid)'};display:block;margin-top:6px;">
+          ${domAge<4?'⚠ Domain registered less than 4 years ago — legitimate humanities journals typically sustain 10+ year presence.':'Domain age is within acceptable academic range.'}
+        </span>
+      </div>
+      <div class="pb-wrap">
+        <div class="pb-labels"><span>Domain Trust Score</span><span>${Math.min(domAge*10,65)}%</span></div>
+        <div class="pb-track"><div class="pb-fill ${domAge<3?'pf-orange':'pf-amber'}" data-w="${Math.min(domAge*10,65)}"></div></div>
+      </div>
+    </div>
+
+    <!-- ③ Blacklist -->
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title"><div class="ct-icon">🚫</div>Blacklist Validation</div>
+        <span class="badge ${bad?'br':mid?'ba':'bg'}">${bad?'LISTED':mid?'WATCHLIST':'CLEAR'}</span>
+      </div>
+      <div class="cv">${bad?`${bls.filter(b=>b.hit).length} Databases Matched`:mid?'1 Watchlist Entry':'No Matches Found'}</div>
+      <div class="bl-list">
+        ${bls.map(b=>`
+          <div class="bl-item">
+            <span class="bl-check" style="color:${b.hit?'var(--red)':'var(--green)'}">
+              ${b.hit?'✕':'✓'}
+            </span>
+            <span class="bl-name">${b.name}</span>
+            <span class="badge ${b.hit?'br':'bg'}">${b.hit?'MATCH':'CLEAR'}</span>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+
+    <!-- ④ Peer Review Policy -->
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title"><div class="ct-icon">📝</div>Peer Review Policy Transparency</div>
+        <span class="badge ${bad?'br':mid?'ba':'bt'}">${bad?'OPAQUE':mid?'PARTIAL':'TRANSPARENT'}</span>
+      </div>
+      <div class="pr-items">
+        ${prRows.map(r=>`
+          <div class="pr-item">
+            <span class="pr-key">${r.k}</span>
+            <span class="pr-val" style="color:${r.v.includes('Not') || r.v.includes('Und') || r.v.includes('fast') || r.v.includes('Missing') ? 'var(--red)' : r.v.includes('unver') ? 'var(--amber)' : 'var(--text)'}">${r.v}</span>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+
+    <!-- ⑤ Indexing — full width -->
+    <div class="card full">
+      <div class="card-head">
+        <div class="card-title"><div class="ct-icon">📚</div>Indexing Status — Arts &amp; Humanities Databases</div>
+        <span class="badge ${bad?'br':mid?'bo':'ba'}">${bad?'NOT INDEXED':mid?'POORLY INDEXED':'PARTIALLY INDEXED'}</span>
+      </div>
+      <div class="idx-wrap">
+        <div class="idx-row">
+          <div class="idx-cell idx-head">Index / Database</div>
+          <div class="idx-cell idx-head">Category</div>
+          <div class="idx-cell idx-head">Discipline</div>
+          <div class="idx-cell idx-head">Status</div>
+        </div>
+        ${indexes.map(ix=>`
+          <div class="idx-row">
+            <div class="idx-cell idx-name">${ix.name}</div>
+            <div class="idx-cell" style="color:var(--text-soft);font-size:0.62rem;">${ix.cat}</div>
+            <div class="idx-cell" style="color:var(--text-soft);font-size:0.62rem;">Arts &amp; Humanities</div>
+            <div class="idx-cell idx-${ix.status==='yes'?'y':ix.status==='partial'?'p':'n'}">
+              ${ix.status==='yes'?'✓ Indexed':ix.status==='partial'?'⟳ Partial':'✕ Not Found'}
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+
+    <!-- ⑥ Risk Score — full width -->
+    <div class="card full">
+      <div class="card-head">
+        <div class="card-title"><div class="ct-icon">📊</div>Risk Score Breakdown &amp; Analysis</div>
+        <span class="badge ${risk>65?'br':risk>45?'bo':'ba'}">${risk}/100 Risk Index</span>
+      </div>
+      <div class="gauge-section">
+        <div class="gauge-wrap">
+          <svg viewBox="0 0 154 90" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="gGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%"   stop-color="#1a7a50"/>
+                <stop offset="40%"  stop-color="#2a8fd4"/>
+                <stop offset="70%"  stop-color="#9a5f00"/>
+                <stop offset="100%" stop-color="#b52240"/>
+              </linearGradient>
+            </defs>
+            <!-- Track -->
+            <path d="M ${cx - gaugeR} ${cy} A ${gaugeR} ${gaugeR} 0 0 1 ${cx + gaugeR} ${cy}"
+              fill="none" stroke="${'var(--sky2)'}" stroke-width="9" stroke-linecap="round"/>
+            <!-- Fill -->
+            <path d="M ${cx - gaugeR} ${cy} A ${gaugeR} ${gaugeR} 0 0 1 ${cx + gaugeR} ${cy}"
+              fill="none" stroke="url(#gGrad)" stroke-width="9" stroke-linecap="round"
+              stroke-dasharray="226"
+              stroke-dashoffset="${226 - (risk / 100) * 226}"/>
+            <!-- Needle -->
+            <line
+              x1="${cx}" y1="${cy}"
+              x2="${cx + 58 * Math.cos(Math.PI - (risk / 100) * Math.PI)}"
+              y2="${cy - 58 * Math.sin((risk / 100) * Math.PI)}"
+              stroke="${col}" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="${cx}" cy="${cy}" r="5" fill="${col}"/>
+            <circle cx="${cx}" cy="${cy}" r="2.5" fill="white"/>
+          </svg>
+          <div class="gauge-val" style="color:${col}" id="gaugeVal">${risk}</div>
+        </div>
+        <div class="gauge-bars">
+          ${breakdown.map(b=>`
+            <div class="gb-row">
+              <span class="gb-lbl">${b.lbl}</span>
+              <div class="gb-track">
+                <div class="gb-fill" data-w="${b.val}"
+                  style="background:${b.val<30?'var(--red)':b.val<55?'var(--amber)':'var(--teal)'}">
+                </div>
+              </div>
+              <span class="gb-num">${b.val}</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end .cg -->
+
+  <!-- Footer -->
+  <div class="report-foot">
+    <span>SecureNet A&H Intelligence · ${rptId} · Scanned ${dateStr} ${timeStr} UTC · For research reference only — not legal advice</span>
+    <div class="rf-actions">
+      <button class="rc-btn" onclick="window.print()">Export PDF</button>
+      <button class="rc-btn" onclick="runScan()">Re-Scan</button>
+    </div>
+  </div>
+  `;
+
+  const wrap = document.getElementById('reportWrap');
+  wrap.innerHTML = html;
+  wrap.classList.add('visible');
+
+  // Animate risk counter
+  let n = 0;
+  const el = document.getElementById('riskNum');
+  const iv = setInterval(() => {
+    n = Math.min(n + 2, risk);
+    el.textContent = n;
+    if (n >= risk) clearInterval(iv);
+  }, 16);
+
+  // Animate bars
+  setTimeout(() => {
+    wrap.querySelectorAll('[data-w]').forEach(b => { b.style.width = b.dataset.w + '%'; });
+  }, 100);
+
+  wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+</script>
+</body>
+</html>

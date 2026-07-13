@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Submissions - SecureNet</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-dark: #0a192f;
+            --primary-blue: #1e3a8a;
+            --accent-blue: #3b82f6;
+            --light-blue: #60a5fa;
+            --cyber-green: #10b981;
+            --cyber-red: #ef4444;
+            --cyber-yellow: #f59e0b;
+            --light-gray: #f8fafc;
+            --dark-gray: #334155;
+            --text-light: #e2e8f0;
+            --text-lighter: #f1f5f9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text-light);
+            background-color: var(--primary-dark);
+            min-height: 100vh;
+        }
+
+        .submissions-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background: linear-gradient(145deg, rgba(30, 58, 138, 0.3), rgba(15, 23, 42, 0.4));
+            border-right: 1px solid rgba(59, 130, 246, 0.2);
+            padding: 2rem;
+        }
+
+        .sidebar-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 3rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .sidebar-logo {
+            font-size: 1.8rem;
+            color: var(--accent-blue);
+        }
+
+        .sidebar-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-lighter);
+        }
+
+        .nav-menu {
+            list-style: none;
+        }
+
+        .nav-item {
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.8rem 1rem;
+            color: var(--text-light);
+            text-decoration: none;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+
+        .nav-link:hover {
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--light-blue);
+            transform: translateX(5px);
+        }
+
+        .nav-link.active {
+            background: rgba(59, 130, 246, 0.2);
+            color: var(--accent-blue);
+        }
+
+        .nav-icon {
+            font-size: 1.2rem;
+            width: 20px;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .header-title {
+            font-size: 2rem;
+            color: var(--text-lighter);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-blue), var(--primary-blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .user-name {
+            color: var(--text-lighter);
+            font-weight: 500;
+        }
+
+        .logout-btn {
+            padding: 0.5rem 1rem;
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--cyber-red);
+            border: 1px solid var(--cyber-red);
+            border-radius: 20px;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: rgba(239, 68, 68, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Submissions List */
+        .submissions-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-blue), var(--primary-blue));
+            color: white;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.6);
+        }
+
+        .submissions-grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .submission-card {
+            background: linear-gradient(145deg, rgba(30, 58, 138, 0.2), rgba(15, 23, 42, 0.3));
+            border-radius: 20px;
+            padding: 1.5rem;
+            border: 1px solid rgba(59, 130, 246, 0.1);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submission-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            border-color: rgba(59, 130, 246, 0.3);
+        }
+
+        .submission-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .submission-info h3 {
+            color: var(--text-lighter);
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .submission-meta {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .meta-icon {
+            color: var(--light-blue);
+        }
+
+        .status-badge {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-pending {
+            background: rgba(245, 158, 11, 0.2);
+            color: var(--cyber-yellow);
+            border: 1px solid var(--cyber-yellow);
+        }
+
+        .status-analyzing {
+            background: rgba(59, 130, 246, 0.2);
+            color: var(--light-blue);
+            border: 1px solid var(--light-blue);
+        }
+
+        .status-completed {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--cyber-green);
+            border: 1px solid var(--cyber-green);
+        }
+
+        .status-failed {
+            background: rgba(239, 68, 68, 0.2);
+            color: var(--cyber-red);
+            border: 1px solid var(--cyber-red);
+        }
+
+        .threat-level {
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-left: 0.5rem;
+        }
+
+        .threat-low {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--cyber-green);
+        }
+
+        .threat-medium {
+            background: rgba(245, 158, 11, 0.2);
+            color: var(--cyber-yellow);
+        }
+
+        .threat-high {
+            background: rgba(239, 68, 68, 0.2);
+            color: var(--cyber-red);
+        }
+
+        .threat-critical {
+            background: rgba(239, 68, 68, 0.3);
+            color: var(--cyber-red);
+            font-weight: 700;
+        }
+
+        .submission-description {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .submission-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(59, 130, 246, 0.1);
+        }
+
+        .prediction-score {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .score-value {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+        }
+
+        .score-label {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .view-details-btn {
+            padding: 0.5rem 1rem;
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--light-blue);
+            border: 1px solid var(--light-blue);
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .view-details-btn:hover {
+            background: rgba(59, 130, 246, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: linear-gradient(145deg, rgba(30, 58, 138, 0.2), rgba(15, 23, 42, 0.3));
+            border-radius: 20px;
+            border: 1px solid rgba(59, 130, 246, 0.1);
+        }
+
+        .empty-icon {
+            font-size: 4rem;
+            color: var(--light-blue);
+            margin-bottom: 1rem;
+        }
+
+        .empty-title {
+            font-size: 1.5rem;
+            color: var(--text-lighter);
+            margin-bottom: 0.5rem;
+        }
+
+        .empty-description {
+            color: var(--text-light);
+            margin-bottom: 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .submissions-container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                padding: 1rem;
+            }
+            
+            .submissions-header {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: stretch;
+            }
+            
+            .submission-header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .submission-footer {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: stretch;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="submissions-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div class="sidebar-title">SecureNet</div>
+            </div>
+            
+            <nav>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="{% url 'user:dashboard' %}" class="nav-link">
+                            <i class="fas fa-home nav-icon"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{% url 'user:profile' %}" class="nav-link">
+                            <i class="fas fa-user nav-icon"></i>
+                            <span>Profile</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{% url 'user:submission' %}" class="nav-link">
+                            <i class="fas fa-exclamation-triangle nav-icon"></i>
+                            <span>Submit Data</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{% url 'user:submission_list' %}" class="nav-link active">
+                            <i class="fas fa-history nav-icon"></i>
+                            <span>Submissions</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="fas fa-chart-bar nav-icon"></i>
+                            <span>Analytics</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="header">
+                <h1 class="header-title">My Security Submissions</h1>
+                <div class="user-info">
+                    <div class="user-avatar">
+                        {{ user.get_short_name|default:user.username|slice:":2"|upper }}
+                    </div>
+                    <div class="user-name">{{ user.get_full_name|default:user.username }}</div>
+                    <a href="{% url 'user:logout' %}" class="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </a>
+                </div>
+            </header>
+
+            <div class="submissions-header">
+                <h2 style="color: var(--text-lighter);">Submission History</h2>
+                <a href="{% url 'user:submission' %}" class="btn btn-primary">
+                    <i class="fas fa-plus"></i>
+                    New Submission
+                </a>
+            </div>
+
+            {% if submissions %}
+                <div class="submissions-grid">
+                    {% for submission in submissions %}
+                        <div class="submission-card">
+                            <div class="submission-header">
+                                <div class="submission-info">
+                                    <h3>{{ submission.organization }}</h3>
+                                    <div class="submission-meta">
+                                        <div class="meta-item">
+                                            <i class="fas fa-user meta-icon"></i>
+                                            <span>{{ submission.get_role_display }}</span>
+                                        </div>
+                                        <div class="meta-item">
+                                            <i class="fas fa-calendar meta-icon"></i>
+                                            <span>{{ submission.submitted_at|date:"M d, Y H:i" }}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <span class="status-badge status-{{ submission.status }}">
+                                        {{ submission.get_status_display }}
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="submission-description">
+                                <strong>Threat Level:</strong>
+                                <span class="threat-level threat-{{ submission.threat_level }}">
+                                    {{ submission.get_threat_level_display }}
+                                </span>
+                                <br><br>
+                                {{ submission.description|truncatewords:30 }}
+                            </div>
+
+                            <div class="submission-footer">
+                                {% if submission.prediction_score is not None %}
+                                    <div class="prediction-score">
+                                        <span class="score-value">{{ submission.prediction_score|floatformat:2 }}</span>
+                                        <span class="score-label">Risk Score</span>
+                                    </div>
+                                {% endif %}
+                                
+                                <a href="{% url 'user:submission_detail' submission.pk %}" class="view-details-btn">
+                                    <i class="fas fa-eye"></i>
+                                    View Details
+                                </a>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <div class="empty-icon">
+                        <i class="fas fa-inbox"></i>
+                    </div>
+                    <h3 class="empty-title">No Submissions Yet</h3>
+                    <p class="empty-description">You haven't submitted any security data for analysis yet.</p>
+                    <a href="{% url 'user:submission' %}" class="btn btn-primary">
+                        <i class="fas fa-plus"></i>
+                        Submit Your First Security Data
+                    </a>
+                </div>
+            {% endif %}
+        </main>
+    </div>
+</body>
+</html>

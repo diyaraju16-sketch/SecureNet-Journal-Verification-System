@@ -1,0 +1,309 @@
+url,site_source,detection_tag,category,notes
+https://www.doaj.org,original,legitimate,Other,Directory of Open Access Journals
+https://www.unesco.org,original,legitimate,Other,UNESCO official site
+https://www.oecd.org,original,legitimate,Other,OECD publications portal
+https://www.un.org,original,legitimate,Other,United Nations resources
+https://www.nature.com,original,legitimate,Other,Nature publishing platform
+https://www.frontiersin.org,original,legitimate,Other,Frontiers journals platform
+http://doaj-fast-inclusion.xyz,fake,suspicious,Other,Fake quick inclusion portal
+http://unesco-journal-certificate.ru,fake,fake,Other,Impersonates UNESCO services
+http://oecd-impact-rank.top,fake,suspicious,Other,Suspect ranking claims
+https://www.naturemedicine.com,original,legitimate,Medical,Nature Medicine
+https://www.cellmetabolism.org,original,legitimate,Medical,Cell Metabolism journal
+https://www.cancercell.com,original,legitimate,Medical,Cancer Cell journal
+https://www.gastrojournal.org,original,legitimate,Medical,Gastroenterology journal
+https://www.immunityjournal.org,original,legitimate,Medical,Immunity journal
+https://www.jci.org,original,legitimate,Medical,Journal of Clinical Investigation
+https://www.annals.org,original,legitimate,Medical,Annals of Internal Medicine
+https://www.thelancetneurology.com,original,legitimate,Medical,Lancet Neurology
+https://www.nejm.org/doi/full/10.1056/NEJMoa2021436,original,legitimate,Medical,NEJM article link
+https://www.jamanetwork.com/journals/jama,original,legitimate,Medical,JAMA Journal
+https://www.sciencedirect.com/journal/biochemical-pharmacology,original,legitimate,Medical,ScienceDirect
+https://www.springer.com/journal/40259,original,legitimate,Medical,Springer journal
+https://www.frontiersin.org/journals/neuroscience,original,legitimate,Medical,Frontiers Neuroscience
+https://www.mdpi.com/journal/nutrients,original,legitimate,Medical,MDPI Nutrients
+https://www.sciencedirect.com/journal/neurology-clinics,original,legitimate,Medical,Neurology Clinics
+https://www.elsevier.com/journals/journal-of-neuroscience,original,legitimate,Medical,Elsevier Neuroscience
+https://www.cell.com/neuron,original,legitimate,Medical,Neuron journal
+https://www.sciencedirect.com/journal/molecular-cell,original,legitimate,Medical,Molecular Cell journal
+https://www.journalofmedicalinternetresearch.com,original,legitimate,Medical,JMIR Journal
+https://www.bmj.com/content/370/bmj.m333,original,legitimate,Medical,BMJ article
+https://www.springer.com/journal/10439,original,legitimate,Education,Springer Education
+https://www.tandfonline.com/toc/edre20/current,original,legitimate,Education,Taylor & Francis
+https://journals.sagepub.com/home/edr,original,legitimate,Education,SAGE Education journals
+https://eric.ed.gov/?ti=Journal,original,legitimate,Education,ERIC Education database
+https://www.sciencedirect.com/journal/computers-education,original,legitimate,Education,ScienceDirect
+https://www.frontiersin.org/journals/education,original,legitimate,Education,Frontiers Education
+https://www.springer.com/journal/10734,original,legitimate,Education,Springer Education
+https://www.sciencedirect.com/journal/international-journal-of-educational-research,original,legitimate,Education,Elsevier
+https://www.cambridge.org/core/journals/journal-of-education,original,legitimate,Education,Cambridge Education
+https://www.mdpi.com/journal/education,original,legitimate,Education,MDPI Education
+https://www.tandfonline.com/journals/uedr20,original,legitimate,Education,Taylor & Francis Education
+https://www.sciencedirect.com/journal/journal-of-educational-psychology,original,legitimate,Education,Elsevier
+https://www.journals.sagepub.com/home/psp,original,legitimate,Psychology,SAGE Psychology
+https://www.frontiersin.org/journals/psychology,original,legitimate,Psychology,Frontiers Psychology
+https://psycnet.apa.org/journals,original,legitimate,Psychology,APA PsycNET
+https://www.sciencedirect.com/journal/journal-of-behavioral-therapy-and-experimental-psychiatry,original,legitimate,Psychology,Elsevier
+https://www.springer.com/journal/10608,original,legitimate,Psychology,Springer Psychology
+https://www.tandfonline.com/journals/udps20,original,legitimate,Psychology,Taylor & Francis
+https://www.mdpi.com/journal/behavioralsciences,original,legitimate,Psychology,MDPI Behavioral Sciences
+https://www.sciencedirect.com/journal/personality-and-individual-differences,original,legitimate,Psychology,Elsevier
+https://www.frontiersin.org/journals/cognitive-science,original,legitimate,Psychology,Frontiers Cognitive Science
+https://www.springer.com/journal/11858,original,legitimate,Law,Springer Law
+https://academic.oup.com/journals/pages/law,original,legitimate,Law,Oxford University Press Law
+https://www.cambridge.org/core/browse-subjects/law,original,legitimate,Law,Cambridge Law
+https://www.tandfonline.com/subjects/law,original,legitimate,Law,Taylor & Francis Law
+https://harvardlawreview.org,original,legitimate,Law,Harvard Law Review
+https://lawreview.uchicago.edu,original,legitimate,Law,University of Chicago
+https://www.sciencedirect.com/journal/journal-of-law-and-biology,original,legitimate,Law,Elsevier
+https://www.frontiersin.org/journals/law,original,legitimate,Law,Frontiers Law
+https://www.springer.com/journal/11127,original,legitimate,Law,Springer Law
+https://www.sciencedirect.com/journal/environmental-law-review,original,legitimate,Law,ScienceDirect
+https://www.mdpi.com/journal/legislation,original,legitimate,Law,MDPI Law
+https://www.tandfonline.com/journals/ulaw20,original,legitimate,Law,Taylor & Francis
+https://www.scimagojr.com,original,legitimate,General,SCImago journal ranking
+https://www.scopus.com,original,legitimate,General,Scopus database
+https://www.webofscience.com,original,legitimate,General,Web of Science database
+https://www.doaj.org,original,legitimate,General,Directory of Open Access Journals
+https://www.issn.org,original,legitimate,General,ISSN registration
+https://www.ncbi.nlm.nih.gov,original,legitimate,Medical,PubMed database
+https://www.nature.com/nchem,original,legitimate,Chemistry,Nature Chemistry
+https://www.nature.com/nchembio,original,legitimate,Chemistry,Nature Chemical Biology
+https://www.sciencedirect.com/journal/tetrahedron,original,legitimate,Chemistry,Tetrahedron
+https://pubs.acs.org,original,legitimate,Chemistry,American Chemical Society
+https://pubs.rsc.org,original,legitimate,Chemistry,Royal Society of Chemistry
+https://aip.scitation.org,original,legitimate,Physics,AIP journals
+https://iopscience.iop.org,original,legitimate,Physics,IOP Science
+https://www.sciencedirect.com/journal/physical-review,original,legitimate,Physics,ScienceDirect
+https://www.springer.com/journal/11434,original,legitimate,Physics,Springer Physics
+https://www.tandfonline.com/subjects/physics,original,legitimate,Physics,Taylor & Francis Physics
+https://www.mdpi.com/journal/physics,original,legitimate,Physics,MDPI Physics
+https://www.frontiersin.org/journals/physics,original,legitimate,Physics,Frontiers Physics
+https://www.omicsonline.org,fake,fake,Medical,Suspected predatory
+https://www.hilarispublisher.com,fake,fake,Medical,Suspected predatory
+https://www.macrothink.org,fake,fake,Education,Suspected predatory
+https://www.iosrjournals.org,fake,fake,Education,Suspected predatory
+https://www.iaeme.com,fake,fake,Engineering,Suspected predatory
+https://www.scitechnol.com,fake,fake,Medical,Suspected predatory
+https://www.longdom.org,fake,fake,Medical,Suspected predatory
+https://www.peertechz.com,fake,fake,Medical,Suspected predatory
+https://www.gavinpublishers.com,fake,fake,Medical,Suspected predatory
+https://www.clinmedjournals.org,fake,fake,Medical,Suspected predatory
+https://www.pulsus.com,fake,fake,Medical,Suspected predatory
+https://www.openaccesstext.org,fake,fake,Medical,Suspected predatory
+https://www.jscimedcentral.com,fake,fake,Medical,Suspected predatory
+https://www.walshmedicalmedia.com,fake,fake,Medical,Suspected predatory
+https://www.opastpublishers.com,fake,fake,Medical,Suspected predatory
+https://www.annexpublishers.com,fake,fake,Medical,Suspected predatory
+https://www.asidejournals.com,fake,fake,Medical,Suspected predatory
+https://www.springjournals.net,fake,fake,Science,Suspected predatory
+https://www.syncsci.com,fake,fake,Science,Suspected predatory
+https://www.bluemarkpublishers.com,fake,fake,Science,Suspected predatory
+https://www.themedwriters.com,fake,fake,Medical,Questionable
+https://www.consumerresearcher.com,fake,fake,General,Questionable
+https://www.noapc.com,fake,fake,General,Questionable
+https://www.ooir.org,fake,fake,Medical,Questionable
+https://www.abcdindex.com,fake,fake,General,Questionable
+https://www.journalsinsights.com,fake,fake,General,Suspected predatory
+https://www.iscopepublication.com,fake,fake,General,Suspected predatory
+https://www.researchpromotion.com,fake,fake,General,Suspected predatory
+https://www.directivepublications.org,fake,fake,General,Suspected predatory
+https://www.neuroquantology.com,fake,fake,Medical,Suspected predatory
+http://un-verified-publication.click,fake,malicious,Other,Phishing-style verification page
+http://nature-acceptance-letter.win,fake,fake,Other,Fake acceptance letter generator
+http://frontiers-review-payment.biz,fake,malicious,Other,Payment scam targeting authors
+https://www.nature.com,original,legitimate,Science,Nature Publishing Group
+https://www.science.org,original,legitimate,Science,Science Magazine
+https://www.pnas.org,original,legitimate,Science,Proceedings of the National Academy of Sciences
+https://www.cell.com,original,legitimate,Biology,Cell Press journals
+https://www.frontiersin.org,original,legitimate,Science/Medicine,Frontiers open-access journals
+https://www.mdpi.com,original,legitimate,Science/Medicine,MDPI open-access journals
+https://www.springernature.com,original,legitimate,Science,Springer Nature journals
+https://www.sciencedirect.com,original,legitimate,Science,Elsevier journals database
+https://www.nejm.org,original,legitimate,Medical,New England Journal of Medicine
+https://www.thelancet.com,original,legitimate,Medical,The Lancet
+https://jamanetwork.com,original,legitimate,Medical,JAMA network
+https://www.bmj.com,original,legitimate,Medical,British Medical Journal
+https://www.who.int/publications/journals,original,legitimate,Medical,World Health Organization publications
+https://www.ncbi.nlm.nih.gov/pmc,original,legitimate,Medical,PubMed Central
+https://www.tandfonline.com/subjects/education,original,legitimate,Education,Taylor & Francis education journals
+https://journals.sagepub.com/home/edr,original,legitimate,Education,SAGE Education journals
+https://www.springer.com/gp/education,original,legitimate,Education,Springer Education journals
+https://eric.ed.gov,original,legitimate,Education,ERIC Education database
+https://agupubs.onlinelibrary.wiley.com,original,legitimate,Science,AGU Wiley publications
+https://www.sciencedirect.com/journal/global-environmental-change,original,legitimate,Environmental Science,Global Environmental Change journal
+https://www.nature.com/natureclimatechange,original,legitimate,Environmental Science,Nature Climate Change
+https://www.copernicus.org,original,legitimate,Environmental Science,Copernicus journals
+https://pubs.acs.org,original,legitimate,Chemistry,American Chemical Society journals
+https://pubs.rsc.org,original,legitimate,Chemistry,Royal Society of Chemistry journals
+https://aip.scitation.org,original,legitimate,Physics,AIP journals
+https://iopscience.iop.org,original,legitimate,Physics,IOPscience journals
+https://psycnet.apa.org,original,legitimate,Psychology,APA PsycNET database
+https://journals.sagepub.com/home/psp,original,legitimate,Psychology,SAGE Psychology journals
+https://www.frontiersin.org/journals/psychology,original,legitimate,Psychology,Frontiers Psychology
+https://www.scopus.com,original,legitimate,Science,Scopus abstract & citation database
+https://www.webofscience.com,original,legitimate,Science,Web of Science database
+https://www.scimagojr.com,original,legitimate,Science,SCImago Journal & Country Rank
+https://doaj.org,original,legitimate,Science,Directory of Open Access Journals
+https://www.issn.org,original,legitimate,General,International Standard Serial Number
+https://heinonline.org,original,legitimate,Law,HeinOnline legal journals
+https://academic.oup.com/journals/pages/law,original,legitimate,Law,Oxford University Press Law journals
+https://www.cambridge.org/core/browse-subjects/law,original,legitimate,Law,Cambridge Law journals
+https://journals.sagepub.com/home/law,original,legitimate,Law,SAGE Law journals
+https://www.tandfonline.com/subjects/law,original,legitimate,Law,Taylor & Francis Law journals
+https://lawreview.uchicago.edu,original,legitimate,Law,University of Chicago Law Review
+https://harvardlawreview.org,original,legitimate,Law,Harvard Law Review
+https://www.nature.com/nchem,original,legitimate,Chemistry,Nature Chemistry
+https://www.nature.com/nchembio,original,legitimate,Chemistry,Nature Chemical Biology
+https://www.sciencedirect.com/journal/tetrahedron,original,legitimate,Chemistry,Tetrahedron journal
+https://onlinelibrary.wiley.com,original,legitimate,Science,Wiley Online Library
+https://www.jbc.org,original,legitimate,Biology,Journal of Biological Chemistry
+https://www.omicsonline.org,fake,fake,Medical,Suspected predatory publisher
+https://www.hilarispublisher.com,fake,fake,Medical,Suspected predatory publisher
+https://www.macrothink.org,fake,fake,Education,Suspected predatory publisher
+https://www.iosrjournals.org,fake,fake,Education,Suspected predatory publisher
+https://www.iaeme.com,fake,fake,Engineering,Suspected predatory publisher
+https://www.scitechnol.com,fake,fake,Medical,Suspected predatory publisher
+https://www.longdom.org,fake,fake,Medical,Suspected predatory publisher
+https://www.peertechz.com,fake,fake,Medical,Suspected predatory publisher
+https://www.gavinpublishers.com,fake,fake,Medical,Suspected predatory publisher
+https://www.clinmedjournals.org,fake,fake,Medical,Suspected predatory publisher
+https://www.pulsus.com,fake,fake,Medical,Suspected predatory publisher
+https://www.openaccesstext.org,fake,fake,Medical,Suspected predatory publisher
+https://www.jscimedcentral.com,fake,fake,Medical,Suspected predatory publisher
+https://www.walshmedicalmedia.com,fake,fake,Medical,Suspected predatory publisher
+https://www.opastpublishers.com,fake,fake,Medical,Suspected predatory publisher
+https://www.annexpublishers.com,fake,fake,Medical,Suspected predatory publisher
+https://www.asidejournals.com,fake,fake,Medical,Suspected predatory publisher
+https://www.springjournals.net,fake,fake,Science,Suspected predatory publisher
+https://www.syncsci.com,fake,fake,Science,Suspected predatory publisher
+https://www.bluemarkpublishers.com,fake,fake,Science,Suspected predatory publisher
+https://www.themedwriters.com,fake,fake,Medical,Questionable content
+https://www.consumerresearcher.com,fake,fake,General,Questionable content
+https://www.noapc.com,fake,fake,General,Questionable content
+https://www.ooir.org,fake,fake,Medical,Questionable content
+https://www.abcdindex.com,fake,fake,General,Questionable content
+https://www.journalsinsights.com,fake,fake,General,Suspected predatory
+https://www.iscopepublication.com,fake,fake,General,Suspected predatory
+https://www.researchpromotion.com,fake,fake,General,Suspected predatory
+https://www.directivepublications.org,fake,fake,General,Suspected predatory
+https://www.neuroquantology.com,fake,fake,Medical,Suspected predatory
+https://www.benthamopen.com,fake,suspicious,Medical,Predatory publisher
+https://www.environmentalresearchjournal.com,fake,fake,Environmental,Suspected predatory
+https://www.agriculturesciencejournal.org,fake,fake,Agriculture,Suspected predatory
+https://www.climatechangejournalhub.com,fake,fake,Environmental,Suspected predatory
+https://www.ecologyresearchstudies.net,fake,fake,Environmental,Suspected predatory
+https://www.greenearthsciencejournal.com,fake,fake,Environmental,Suspected predatory
+https://www.sustainabledevelopmentjournal.org,fake,fake,Environmental,Suspected predatory
+https://www.educationresearchjournal.com,fake,fake,Education,Suspected predatory
+https://www.teachingandlearningjournal.org,fake,fake,Education,Suspected predatory
+https://www.businessmanagementjournalhub.com,fake,fake,Management,Suspected predatory
+https://www.organizationalstudiesjournal.net,fake,fake,Management,Suspected predatory
+https://www.hrmanagementresearchjournal.com,fake,fake,Management,Suspected predatory
+https://www.marketingresearchjournalhub.org,fake,fake,Management,Suspected predatory
+https://www.psychologyresearchjournal.com,fake,fake,Psychology,Suspected predatory
+https://www.behavioralscienceresearchhub.org,fake,fake,Psychology,Suspected predatory
+https://www.socialpsychologyjournal.net,fake,fake,Psychology,Suspected predatory
+https://www.humanbehaviorstudiesjournal.com,fake,fake,Psychology,Suspected predatory
+https://www.cognitivesciencejournalhub.org,fake,fake,Psychology,Suspected predatory
+https://www.naturemedicine.com,original,legitimate,Medical,Nature Medicine
+https://www.cellmetabolism.org,original,legitimate,Medical,Cell Metabolism journal
+https://www.cancercell.com,original,legitimate,Medical,Cancer Cell journal
+https://www.gastrojournal.org,original,legitimate,Medical,Gastroenterology journal
+https://www.immunityjournal.org,original,legitimate,Medical,Immunity journal
+https://www.jci.org,original,legitimate,Medical,Journal of Clinical Investigation
+https://www.annals.org,original,legitimate,Medical,Annals of Internal Medicine
+https://www.thelancetneurology.com,original,legitimate,Medical,Lancet Neurology
+https://www.nejm.org/doi/full/10.1056/NEJMoa2021436,original,legitimate,Medical,NEJM article link
+https://www.jamanetwork.com/journals/jama,original,legitimate,Medical,JAMA Journal
+https://www.sciencedirect.com/journal/biochemical-pharmacology,original,legitimate,Medical,ScienceDirect
+https://www.springer.com/journal/40259,original,legitimate,Medical,Springer journal
+https://www.frontiersin.org/journals/neuroscience,original,legitimate,Medical,Frontiers Neuroscience
+https://www.mdpi.com/journal/nutrients,original,legitimate,Medical,MDPI Nutrients
+https://www.sciencedirect.com/journal/neurology-clinics,original,legitimate,Medical,Neurology Clinics
+https://www.elsevier.com/journals/journal-of-neuroscience,original,legitimate,Medical,Elsevier Neuroscience
+https://www.cell.com/neuron,original,legitimate,Medical,Neuron journal
+https://www.sciencedirect.com/journal/molecular-cell,original,legitimate,Medical,Molecular Cell journal
+https://www.journalofmedicalinternetresearch.com,original,legitimate,Medical,JMIR Journal
+https://www.bmj.com/content/370/bmj.m333,original,legitimate,Medical,BMJ article
+https://www.springer.com/journal/10439,original,legitimate,Education,Springer Education
+https://www.tandfonline.com/toc/edre20/current,original,legitimate,Education,Taylor & Francis
+https://journals.sagepub.com/home/edr,original,legitimate,Education,SAGE Education journals
+https://eric.ed.gov/?ti=Journal,original,legitimate,Education,ERIC Education database
+https://www.sciencedirect.com/journal/computers-education,original,legitimate,Education,ScienceDirect
+https://www.frontiersin.org/journals/education,original,legitimate,Education,Frontiers Education
+https://www.springer.com/journal/10734,original,legitimate,Education,Springer Education
+https://www.sciencedirect.com/journal/international-journal-of-educational-research,original,legitimate,Education,Elsevier
+https://www.cambridge.org/core/journals/journal-of-education,original,legitimate,Education,Cambridge Education
+https://www.mdpi.com/journal/education,original,legitimate,Education,MDPI Education
+https://www.tandfonline.com/journals/uedr20,original,legitimate,Education,Taylor & Francis Education
+https://www.sciencedirect.com/journal/journal-of-educational-psychology,original,legitimate,Education,Elsevier
+https://www.journals.sagepub.com/home/psp,original,legitimate,Psychology,SAGE Psychology
+https://www.frontiersin.org/journals/psychology,original,legitimate,Psychology,Frontiers Psychology
+https://psycnet.apa.org/journals,original,legitimate,Psychology,APA PsycNET
+https://www.sciencedirect.com/journal/journal-of-behavioral-therapy-and-experimental-psychiatry,original,legitimate,Psychology,Elsevier
+https://www.springer.com/journal/10608,original,legitimate,Psychology,Springer Psychology
+https://www.tandfonline.com/journals/udps20,original,legitimate,Psychology,Taylor & Francis
+https://www.mdpi.com/journal/behavioralsciences,original,legitimate,Psychology,MDPI Behavioral Sciences
+https://www.sciencedirect.com/journal/personality-and-individual-differences,original,legitimate,Psychology,Elsevier
+https://www.frontiersin.org/journals/cognitive-science,original,legitimate,Psychology,Frontiers Cognitive Science
+https://www.springer.com/journal/11858,original,legitimate,Law,Springer Law
+https://academic.oup.com/journals/pages/law,original,legitimate,Law,Oxford University Press Law
+https://www.cambridge.org/core/browse-subjects/law,original,legitimate,Law,Cambridge Law
+https://www.tandfonline.com/subjects/law,original,legitimate,Law,Taylor & Francis Law
+https://harvardlawreview.org,original,legitimate,Law,Harvard Law Review
+https://lawreview.uchicago.edu,original,legitimate,Law,University of Chicago
+https://www.sciencedirect.com/journal/journal-of-law-and-biology,original,legitimate,Law,Elsevier
+https://www.frontiersin.org/journals/law,original,legitimate,Law,Frontiers Law
+https://www.springer.com/journal/11127,original,legitimate,Law,Springer Law
+https://www.sciencedirect.com/journal/environmental-law-review,original,legitimate,Law,ScienceDirect
+https://www.mdpi.com/journal/legislation,original,legitimate,Law,MDPI Law
+https://www.tandfonline.com/journals/ulaw20,original,legitimate,Law,Taylor & Francis
+https://www.scimagojr.com,original,legitimate,General,SCImago journal ranking
+https://www.scopus.com,original,legitimate,General,Scopus database
+https://www.webofscience.com,original,legitimate,General,Web of Science database
+https://www.doaj.org,original,legitimate,General,Directory of Open Access Journals
+https://www.issn.org,original,legitimate,General,ISSN registration
+https://www.ncbi.nlm.nih.gov,original,legitimate,Medical,PubMed database
+https://www.nature.com/nchem,original,legitimate,Chemistry,Nature Chemistry
+https://www.nature.com/nchembio,original,legitimate,Chemistry,Nature Chemical Biology
+https://www.sciencedirect.com/journal/tetrahedron,original,legitimate,Chemistry,Tetrahedron
+https://pubs.acs.org,original,legitimate,Chemistry,American Chemical Society
+https://pubs.rsc.org,original,legitimate,Chemistry,Royal Society of Chemistry
+https://aip.scitation.org,original,legitimate,Physics,AIP journals
+https://iopscience.iop.org,original,legitimate,Physics,IOP Science
+https://www.sciencedirect.com/journal/physical-review,original,legitimate,Physics,ScienceDirect
+https://www.springer.com/journal/11434,original,legitimate,Physics,Springer Physics
+https://www.tandfonline.com/subjects/physics,original,legitimate,Physics,Taylor & Francis Physics
+https://www.mdpi.com/journal/physics,original,legitimate,Physics,MDPI Physics
+https://www.frontiersin.org/journals/physics,original,legitimate,Physics,Frontiers Physics
+https://www.omicsonline.org,fake,fake,Medical,Suspected predatory
+https://www.hilarispublisher.com,fake,fake,Medical,Suspected predatory
+https://www.macrothink.org,fake,fake,Education,Suspected predatory
+https://www.iosrjournals.org,fake,fake,Education,Suspected predatory
+https://www.iaeme.com,fake,fake,Engineering,Suspected predatory
+https://www.scitechnol.com,fake,fake,Medical,Suspected predatory
+https://www.longdom.org,fake,fake,Medical,Suspected predatory
+https://www.peertechz.com,fake,fake,Medical,Suspected predatory
+https://www.gavinpublishers.com,fake,fake,Medical,Suspected predatory
+https://www.clinmedjournals.org,fake,fake,Medical,Suspected predatory
+https://www.pulsus.com,fake,fake,Medical,Suspected predatory
+https://www.openaccesstext.org,fake,fake,Medical,Suspected predatory
+https://www.jscimedcentral.com,fake,fake,Medical,Suspected predatory
+https://www.walshmedicalmedia.com,fake,fake,Medical,Suspected predatory
+https://www.opastpublishers.com,fake,fake,Medical,Suspected predatory
+https://www.annexpublishers.com,fake,fake,Medical,Suspected predatory
+https://www.asidejournals.com,fake,fake,Medical,Suspected predatory
+https://www.springjournals.net,fake,fake,Science,Suspected predatory
+https://www.syncsci.com,fake,fake,Science,Suspected predatory
+https://www.bluemarkpublishers.com,fake,fake,Science,Suspected predatory
+https://www.themedwriters.com,fake,fake,Medical,Questionable
+https://www.consumerresearcher.com,fake,fake,General,Questionable
+https://www.noapc.com,fake,fake,General,Questionable
+https://www.ooir.org,fake,fake,Medical,Questionable
+https://www.abcdindex.com,fake,fake,General,Questionable
+https://www.journalsinsights.com,fake,fake,General,Suspected predatory
+https://www.iscopepublication.com,fake,fake,General,Suspected predatory
+https://www.researchpromotion.com,fake,fake,General,Suspected predatory
+https://www.directivepublications.org,fake,fake,General,Suspected predatory
+https://www.neuroquantology.com,fake,fake,Medical,Suspected predatory

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submission Details - SecureNet</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary-dark: #0a192f; --accent-blue: #3b82f6; --light-blue: #60a5fa; --cyber-green: #10b981; --cyber-red: #ef4444; --text-light: #e2e8f0; --text-lighter: #f1f5f9; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; color: var(--text-light); background: var(--primary-dark); min-height: 100vh; }
+        .detail-container { display: flex; min-height: 100vh; }
+        .sidebar { width: 250px; background: rgba(30, 58, 138, 0.3); border-right: 1px solid rgba(59, 130, 246, 0.2); padding: 2rem; }
+        .main-content { flex: 1; padding: 2rem; }
+        .detail-section { background: rgba(30, 58, 138, 0.2); border-radius: 20px; padding: 2rem; margin-bottom: 2rem; border: 1px solid rgba(59, 130, 246, 0.1); }
+        .section-title { color: var(--text-lighter); margin-bottom: 1.5rem; font-size: 1.3rem; }
+        .detail-item { margin-bottom: 1rem; }
+        .detail-label { color: var(--light-blue); font-weight: 600; margin-bottom: 0.3rem; }
+        .detail-value { color: var(--text-lighter); }
+        .status-badge { padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.8rem; font-weight: 600; }
+        .status-completed { background: rgba(16, 185, 129, 0.2); color: var(--cyber-green); }
+        .prediction-result { background: rgba(30, 58, 138, 0.2); border-radius: 20px; padding: 2rem; white-space: pre-line; font-family: monospace; }
+        .btn { padding: 0.8rem 1.5rem; border-radius: 50px; background: var(--accent-blue); color: white; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; }
+    </style>
+</head>
+<body>
+    <div class="detail-container">
+        <aside class="sidebar">
+            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 2rem;">
+                <i class="fas fa-shield-alt" style="color: var(--accent-blue); font-size: 1.8rem;"></i>
+                <span style="color: var(--text-lighter); font-weight: 700;">SecureNet</span>
+            </div>
+            <nav>
+                <a href="{% url 'user:dashboard' %}" style="color: var(--text-light); text-decoration: none; padding: 0.8rem; display: block; border-radius: 10px; margin-bottom: 0.5rem;">
+                    <i class="fas fa-home"></i> Dashboard
+                </a>
+                <a href="{% url 'user:submission_list' %}" style="color: var(--accent-blue); text-decoration: none; padding: 0.8rem; display: block; border-radius: 10px; background: rgba(59, 130, 246, 0.2);">
+                    <i class="fas fa-history"></i> Submissions
+                </a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <h1 style="color: var(--text-lighter); margin-bottom: 2rem;">Submission Details</h1>
+            
+            <div class="detail-section">
+                <h2 class="section-title">Basic Information</h2>
+                <div class="detail-item">
+                    <div class="detail-label">Organization</div>
+                    <div class="detail-value">{{ submission.organization }}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Role</div>
+                    <div class="detail-value">{{ submission.get_role_display }}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Threat Level</div>
+                    <div class="detail-value">{{ submission.get_threat_level_display }}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Status</div>
+                    <div class="detail-value">
+                        <span class="status-badge status-{{ submission.status }}">
+                            {{ submission.get_status_display }}
+                        </span>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Submitted</div>
+                    <div class="detail-value">{{ submission.submitted_at|date:"Y-m-d H:i" }}</div>
+                </div>
+            </div>
+
+            <div class="detail-section">
+                <h2 class="section-title">Security Data</h2>
+                <div class="detail-item">
+                    <div class="detail-label">Description</div>
+                    <div class="detail-value">{{ submission.description }}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Affected Systems</div>
+                    <div class="detail-value">{{ submission.affected_systems }}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Indicators</div>
+                    <div class="detail-value">{{ submission.indicators|default:"None provided" }}</div>
+                </div>
+            </div>
+
+            {% if submission.prediction_result %}
+                <div class="detail-section">
+                    <h2 class="section-title">Prediction Analysis</h2>
+                    {% if submission.prediction_score %}
+                        <div class="detail-item">
+                            <div class="detail-label">Risk Score</div>
+                            <div class="detail-value">{{ submission.prediction_score|floatformat:2 }}</div>
+                        </div>
+                    {% endif %}
+                    <div class="prediction-result">{{ submission.prediction_result }}</div>
+                </div>
+            {% endif %}
+
+            <div style="margin-top: 2rem;">
+                <a href="{% url 'user:submission_list' %}" class="btn">
+                    <i class="fas fa-arrow-left"></i> Back to Submissions
+                </a>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

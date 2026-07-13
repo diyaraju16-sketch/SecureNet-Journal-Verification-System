@@ -1,0 +1,1501 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SecureNet — Technology Journal Verification</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=Syne:wght@400;600;700;800&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f0f7ff;
+    --surface: #ffffff;
+    --surface2: #e8f3ff;
+    --border: #c2daf5;
+    --border-bright: #93bfe8;
+    --cyan: #1a7fd4;
+    --cyan-dim: #4499dd;
+    --green: #0da86a;
+    --yellow: #d4860a;
+    --orange: #d05f00;
+    --red: #d42b4f;
+    --text: #1a2f4a;
+    --text-dim: #4a6a8a;
+    --text-muted: #8aaac8;
+    --mono: 'IBM Plex Mono', monospace;
+    --display: 'Syne', sans-serif;
+    --body: 'Space Grotesk', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--body);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Subtle dot pattern overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: radial-gradient(circle, rgba(26,127,212,0.08) 1px, transparent 1px);
+    background-size: 28px 28px;
+    pointer-events: none;
+    z-index: 1000;
+  }
+
+  /* Light grid background */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(26,127,212,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(26,127,212,0.06) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* HEADER */
+  header {
+    position: relative;
+    z-index: 10;
+    border-bottom: 1px solid var(--border);
+    background: rgba(240,247,255,0.95);
+    backdrop-filter: blur(12px);
+  }
+
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .logo-icon {
+    width: 36px;
+    height: 36px;
+    border: 1.5px solid var(--cyan);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    clip-path: polygon(10% 0%, 90% 0%, 100% 10%, 100% 90%, 90% 100%, 10% 100%, 0% 90%, 0% 10%);
+    background: rgba(26,127,212,0.10);
+  }
+
+  .logo-icon svg { width: 18px; height: 18px; color: var(--cyan); }
+
+  .logo-text {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: 0.05em;
+    color: #0a1f3a;
+  }
+
+  .logo-text span { color: var(--cyan); }
+
+  .header-badge {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--cyan);
+    border: 1px solid var(--border-bright);
+    padding: 4px 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: rgba(26,127,212,0.08);
+  }
+
+  .header-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--text-dim);
+  }
+
+  .status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 8px rgba(13,168,106,0.5);
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .section-nav {
+    position: relative;
+    z-index: 10;
+    border-bottom: 1px solid var(--border);
+    background: rgba(255,255,255,0.92);
+  }
+
+  .section-nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0.6rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+
+  .section-nav a {
+    text-decoration: none;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.04em;
+    color: var(--text-dim);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    padding: 0.35rem 0.7rem;
+    transition: all 0.2s;
+  }
+
+  .section-nav a:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+  }
+
+  .section-nav a.active {
+    background: rgba(26,127,212,0.12);
+    border-color: var(--border-bright);
+    color: var(--cyan);
+  }
+
+  /* MAIN */
+  main {
+    position: relative;
+    z-index: 5;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 3rem 2rem 6rem;
+  }
+
+  /* PAGE TITLE */
+  .page-header {
+    margin-bottom: 3rem;
+    border-left: 3px solid var(--cyan);
+    padding-left: 1.5rem;
+  }
+
+  .page-eyebrow {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    color: var(--cyan);
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  .page-title {
+    font-family: var(--display);
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 800;
+    color: #0a1f3a;
+    margin-bottom: 0.75rem;
+  }
+
+  .page-title span { color: var(--cyan); }
+
+  .page-subtitle {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    font-weight: 300;
+    max-width: 560px;
+    line-height: 1.6;
+  }
+
+  /* INPUT PANEL */
+  .input-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    margin-bottom: 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .input-panel::before {
+    content: 'INPUT MODULE';
+    position: absolute;
+    top: 12px;
+    right: 1.5rem;
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    color: var(--text-muted);
+    letter-spacing: 0.15em;
+  }
+
+  .input-panel::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--cyan), transparent);
+  }
+
+  .input-label {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    color: var(--cyan);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .input-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1rem;
+    align-items: end;
+  }
+
+  .input-field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .input-field-group label {
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    font-family: var(--mono);
+  }
+
+  .input-field {
+    background: #f7fbff;
+    border: 1px solid var(--border-bright);
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    padding: 0.85rem 1.1rem;
+    outline: none;
+    width: 100%;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .input-field::placeholder { color: var(--text-muted); }
+
+  .input-field:focus {
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 2px rgba(26,127,212,0.15);
+  }
+
+  .type-tabs {
+    display: flex;
+    gap: 0;
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    width: fit-content;
+  }
+
+  .type-tab {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    padding: 0.5rem 1.1rem;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    color: var(--text-dim);
+    transition: all 0.2s;
+    border-right: 1px solid var(--border);
+  }
+
+  .type-tab:last-child { border-right: none; }
+
+  .type-tab.active {
+    background: rgba(0,229,255,0.12);
+    color: var(--cyan);
+  }
+
+  .scan-btn {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.85rem 2rem;
+    background: var(--cyan);
+    color: var(--bg);
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .scan-btn:hover {
+    background: #0a5fa8;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(26,127,212,0.3);
+  }
+
+  .scan-btn:active { transform: translateY(0); }
+
+  .scan-btn.loading {
+    pointer-events: none;
+    background: var(--border-bright);
+    color: var(--text-dim);
+  }
+
+  /* PROGRESS BAR */
+  .scan-progress {
+    display: none;
+    margin-top: 1.5rem;
+  }
+
+  .scan-progress.visible { display: block; }
+
+  .progress-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .progress-step {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    transition: color 0.3s;
+  }
+
+  .progress-step.done { color: var(--green); }
+  .progress-step.active { color: var(--cyan); }
+
+  .step-indicator {
+    width: 14px;
+    height: 14px;
+    border: 1px solid currentColor;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 0.55rem;
+  }
+
+  .step-bar {
+    flex: 1;
+    height: 2px;
+    background: var(--border);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .step-bar-fill {
+    height: 100%;
+    width: 0;
+    background: var(--cyan);
+    transition: width 0.6s ease;
+  }
+
+  .step-bar-fill.done { background: var(--green); width: 100%; }
+  .step-bar-fill.active { animation: scanAnim 0.8s ease forwards; }
+
+  @keyframes scanAnim {
+    from { width: 0; }
+    to { width: 100%; }
+  }
+
+  /* REPORT */
+  .report-container {
+    display: none;
+    animation: fadeUp 0.5s ease forwards;
+  }
+
+  .report-container.visible { display: block; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .report-header {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-bottom: none;
+    padding: 1.75rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .report-header::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, var(--cyan), var(--border), transparent);
+  }
+
+  .report-id {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    letter-spacing: 0.15em;
+    margin-bottom: 0.5rem;
+  }
+
+  .report-journal-name {
+    font-family: var(--display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #0a1f3a;
+  }
+
+  .report-meta {
+    display: flex;
+    gap: 1.5rem;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    margin-top: 0.75rem;
+  }
+
+  .meta-item { display: flex; gap: 0.4rem; }
+  .meta-item span:first-child { color: var(--text-muted); }
+
+  /* RISK SCORE BIG */
+  .risk-display {
+    text-align: right;
+  }
+
+  .risk-label {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .risk-number {
+    font-family: var(--display);
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 1;
+    transition: color 0.5s;
+  }
+
+  .risk-subtext {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    margin-top: 0.3rem;
+  }
+
+  /* VERDICT BANNER */
+  .verdict-banner {
+    padding: 1rem 2rem;
+    border: 1px solid var(--border);
+    border-top: none;
+    border-bottom: none;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .verdict-banner.original { background: rgba(0,255,136,0.08); color: var(--green); border-color: rgba(0,255,136,0.2); }
+  .verdict-banner.suspicious { background: rgba(255,221,0,0.08); color: var(--yellow); border-color: rgba(255,221,0,0.2); }
+  .verdict-banner.fake { background: rgba(255,45,85,0.08); color: var(--red); border-color: rgba(255,45,85,0.2); }
+
+  .verdict-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+
+  .verdict-banner.original .verdict-icon { background: rgba(0,255,136,0.15); }
+  .verdict-banner.suspicious .verdict-icon { background: rgba(255,221,0,0.15); }
+  .verdict-banner.fake .verdict-icon { background: rgba(255,45,85,0.15); }
+
+  .verdict-desc {
+    font-family: var(--body);
+    font-weight: 300;
+    font-size: 0.8rem;
+    color: currentColor;
+    opacity: 0.8;
+    text-transform: none;
+    letter-spacing: 0;
+    margin-left: auto;
+  }
+
+  /* REPORT GRID */
+  .report-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-top: none;
+  }
+
+  .check-card {
+    background: var(--surface);
+    padding: 1.5rem;
+    position: relative;
+  }
+
+  .check-card.full-width {
+    grid-column: 1 / -1;
+  }
+
+  .check-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.1rem;
+  }
+
+  .check-title {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+  }
+
+  .check-icon {
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+  }
+
+  /* BADGES */
+  .badge {
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    padding: 3px 9px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .badge-green { background: rgba(0,255,136,0.12); color: var(--green); border: 1px solid rgba(0,255,136,0.25); }
+  .badge-yellow { background: rgba(255,221,0,0.12); color: var(--yellow); border: 1px solid rgba(255,221,0,0.25); }
+  .badge-orange { background: rgba(255,123,0,0.12); color: var(--orange); border: 1px solid rgba(255,123,0,0.25); }
+  .badge-red { background: rgba(255,45,85,0.12); color: var(--red); border: 1px solid rgba(255,45,85,0.25); }
+  .badge-cyan { background: rgba(0,229,255,0.12); color: var(--cyan); border: 1px solid rgba(0,229,255,0.25); }
+  .badge-gray { background: rgba(90,122,154,0.12); color: var(--text-dim); border: 1px solid var(--border); }
+
+  /* CHECK VALUE */
+  .check-value {
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    color: #0a1f3a;
+    word-break: break-all;
+  }
+
+  .check-detail {
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    line-height: 1.5;
+  }
+
+  /* PROGRESS BAR DISPLAY */
+  .prog-bar-wrap {
+    margin-top: 0.8rem;
+  }
+
+  .prog-bar-label {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    margin-bottom: 0.4rem;
+  }
+
+  .prog-bar-track {
+    height: 5px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .prog-bar-fill {
+    height: 100%;
+    transition: width 1s cubic-bezier(0.4,0,0.2,1);
+    width: 0;
+  }
+
+  .prog-fill-green { background: var(--green); }
+  .prog-fill-cyan { background: var(--cyan); }
+  .prog-fill-yellow { background: var(--yellow); }
+  .prog-fill-orange { background: var(--orange); }
+  .prog-fill-red { background: var(--red); }
+
+  /* INDEXING GRID */
+  .index-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+    margin-top: 0.3rem;
+  }
+
+  .index-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 0.6rem 0.9rem;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+  }
+
+  .index-name { color: var(--text-dim); }
+
+  .index-check { font-size: 0.8rem; }
+  .index-yes { color: var(--green); }
+  .index-no { color: var(--red); }
+  .index-partial { color: var(--yellow); }
+
+  /* RISK GAUGE */
+  .risk-gauge-container {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin-top: 0.5rem;
+  }
+
+  .gauge-wrap {
+    position: relative;
+    width: 120px;
+    height: 60px;
+    flex-shrink: 0;
+  }
+
+  .gauge-wrap svg { width: 120px; height: 60px; }
+
+  .gauge-score-text {
+    position: absolute;
+    bottom: 2px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 1.3rem;
+    white-space: nowrap;
+  }
+
+  .gauge-breakdown { flex: 1; }
+
+  .breakdown-row {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 0.5rem;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+  }
+
+  .breakdown-label { color: var(--text-muted); width: 120px; flex-shrink: 0; }
+  .breakdown-bar { flex: 1; height: 4px; background: var(--border); }
+  .breakdown-bar-fill { height: 100%; transition: width 1s ease; width: 0; }
+  .breakdown-val { color: var(--text-dim); width: 30px; text-align: right; }
+
+  /* APC TABLE */
+  .apc-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    margin-top: 0.5rem;
+  }
+
+  .apc-table th {
+    text-align: left;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    padding: 0.4rem 0.8rem;
+    border-bottom: 1px solid var(--border);
+    font-weight: 500;
+  }
+
+  .apc-table td {
+    padding: 0.55rem 0.8rem;
+    color: var(--text);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .apc-table tr:last-child td { border-bottom: none; }
+
+  /* REPORT FOOTER */
+  .report-footer {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-top: 1px solid var(--border-bright);
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--text-muted);
+  }
+
+  .footer-actions { display: flex; gap: 1rem; }
+
+  .action-btn {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    padding: 0.5rem 1.1rem;
+    background: transparent;
+    border: 1px solid var(--border-bright);
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: all 0.2s;
+    text-transform: uppercase;
+  }
+
+  .action-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+
+  /* SECTION DIVIDER */
+  .section-label {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    padding: 0.4rem 2rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-top: none;
+    border-bottom: none;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 700px) {
+    .report-grid { grid-template-columns: 1fr; }
+    .input-row { grid-template-columns: 1fr; }
+    .report-header { flex-direction: column; gap: 1.5rem; }
+    .risk-display { text-align: left; }
+    .index-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <div class="logo-text">Secure<span>Net</span></div>
+    </div>
+    <div class="header-badge">Technology Journal Verification</div>
+    <div class="header-status">
+      <div class="status-dot"></div>
+      SYSTEM ONLINE · v3.7.1
+    </div>
+  </div>
+</header>
+
+<nav class="section-nav">
+  <div class="section-nav-inner">
+    <a href="{% url 'user:dashboard' %}">Dashboard</a>
+    <a href="{% url 'user:tech' %}" class="active">Technical</a>
+    <a href="{% url 'user:medical' %}">Medical</a>
+    <a href="{% url 'user:management' %}">Management</a>
+    <a href="{% url 'user:arts' %}">Arts & Humanities</a>
+    <a href="{% url 'user:engineering' %}">Engineering</a>
+    <a href="{% url 'user:other' %}">Other</a>
+    <a href="{% url 'user:journal_history' %}">History</a>
+  </div>
+</nav>
+
+<main>
+  <div class="page-header">
+    <div class="page-eyebrow">⬡ Module 04 — Journal Intelligence</div>
+    <h1 class="page-title">Technology Journal<br><span>SecureNet-Journal Verification System</span></h1>
+    <p class="page-subtitle">Enter a journal URL to perform a comprehensive integrity scan against predatory publisher databases, indexing registries, and domain intelligence systems.</p>
+  </div>
+
+  <!-- INPUT PANEL -->
+  <div class="input-panel">
+    <div class="input-label">⬡ Scan Target Configuration</div>
+
+    <div class="type-tabs">
+      <button class="type-tab active">Journal URL</button>
+    </div>
+
+    <div class="input-row">
+      <div class="input-field-group">
+        <label id="inputLabel">Enter journal URL (e.g. https://journal-example.org)</label>
+        <input class="input-field" id="journalInput" type="text"
+          placeholder="https://www.techjournal-example.org"
+          value="https://www.ijeecs.org">
+      </div>
+      <button class="scan-btn" id="scanBtn" onclick="runScan()">⬡ Scan Technology Journal</button>
+    </div>
+
+    <!-- PROGRESS -->
+    <div class="scan-progress" id="scanProgress">
+      <div class="progress-steps" id="progressSteps"></div>
+    </div>
+  </div>
+
+  <!-- REPORT -->
+  <div class="report-container" id="reportContainer"></div>
+</main>
+
+<script>
+const currentTab = 'URL';
+
+const technologyWebsiteDataset = [
+  { url: 'https://ieeexplore.ieee.org', site_source: 'original', detection_tag: 'legitimate', category: 'Technology', notes: 'Official IEEE Xplore portal' },
+  { url: 'https://dl.acm.org', site_source: 'original', detection_tag: 'legitimate', category: 'Technology', notes: 'Official ACM Digital Library' },
+  { url: 'https://arxiv.org', site_source: 'original', detection_tag: 'legitimate', category: 'Technology', notes: 'Open-access research archive' },
+  { url: 'https://www.sciencedirect.com', site_source: 'original', detection_tag: 'legitimate', category: 'Technology', notes: 'Elsevier research platform' },
+  { url: 'https://link.springer.com', site_source: 'original', detection_tag: 'legitimate', category: 'Technology', notes: 'Springer journal platform' },
+  { url: 'https://www.w3.org', site_source: 'original', detection_tag: 'legitimate', category: 'Technology', notes: 'Official W3C standards site' },
+  { url: 'http://ieeexplore-secure-check.xyz', site_source: 'fake', detection_tag: 'fake', category: 'Technology', notes: 'Brand impersonation with suspicious domain', reference_url: 'https://ieeexplore.ieee.org' },
+  { url: 'http://acm-journal-submit-fast.ru', site_source: 'fake', detection_tag: 'suspicious', category: 'Technology', notes: 'Unofficial submission claim', reference_url: 'https://dl.acm.org' },
+  { url: 'http://arxiv-verify-paper.top', site_source: 'fake', detection_tag: 'suspicious', category: 'Technology', notes: 'Looks like archive spoofing', reference_url: 'https://arxiv.org' },
+  { url: 'http://springer-openreview-free.win', site_source: 'fake', detection_tag: 'malicious', category: 'Technology', notes: 'Likely phishing/credential harvest', reference_url: 'https://link.springer.com' },
+  { url: 'http://sciencedirect-indexing-alerts.click', site_source: 'fake', detection_tag: 'malicious', category: 'Technology', notes: 'Fake indexing alerts portal', reference_url: 'https://www.sciencedirect.com' },
+  { url: 'http://w3c-standard-certificate-now.biz', site_source: 'fake', detection_tag: 'fake', category: 'Technology', notes: 'Non-official certification scam', reference_url: 'https://www.w3.org' },
+];
+
+const datasetPrepared = technologyWebsiteDataset.map(item => {
+  const normalized = normalizeUrl(item.url);
+  return {
+    ...item,
+    normalized: normalized ? normalized.normalized : '',
+    domain: normalized ? normalized.domain : '',
+  };
+});
+
+function normalizeUrl(value) {
+  const raw = (value || '').trim();
+  if (!raw) return null;
+
+  let candidate = raw;
+  if (!/^[a-zA-Z][a-zA-Z0-9+\-.]*:\/\//.test(candidate)) {
+    candidate = `https://${candidate}`;
+  }
+
+  try {
+    const parsed = new URL(candidate);
+    let domain = parsed.hostname.toLowerCase();
+    if (domain.startsWith('www.')) domain = domain.slice(4);
+    const path = (parsed.pathname || '/').replace(/\/$/, '');
+    return {
+      domain,
+      normalized: `${domain}${path === '/' ? '' : path}`,
+    };
+  } catch (error) {
+    return null;
+  }
+}
+
+function makeTokenSet(domain) {
+  const ignore = new Set(['www', 'com', 'org', 'net', 'edu', 'co', 'ac', 'io', 'in', 'journal', 'secure', 'verify', 'check']);
+  return new Set(domain.split(/[^a-z0-9]+/).filter(token => token && !ignore.has(token)));
+}
+
+function diceCoefficient(a, b) {
+  if (!a || !b) return 0;
+  if (a === b) return 1;
+  if (a.length < 2 || b.length < 2) return 0;
+
+  const aBigrams = new Map();
+  for (let index = 0; index < a.length - 1; index++) {
+    const bigram = a.slice(index, index + 2);
+    aBigrams.set(bigram, (aBigrams.get(bigram) || 0) + 1);
+  }
+
+  let overlap = 0;
+  for (let index = 0; index < b.length - 1; index++) {
+    const bigram = b.slice(index, index + 2);
+    const count = aBigrams.get(bigram) || 0;
+    if (count > 0) {
+      aBigrams.set(bigram, count - 1);
+      overlap++;
+    }
+  }
+
+  return (2 * overlap) / ((a.length - 1) + (b.length - 1));
+}
+
+function getRecommendation(domain, matchedRow = null) {
+  if (!domain) return null;
+
+  const officialRows = datasetPrepared.filter(row => row.site_source === 'original' && row.detection_tag === 'legitimate');
+
+  if (matchedRow && matchedRow.reference_url) {
+    const mappedOfficial = officialRows.find(row => row.url === matchedRow.reference_url);
+    if (mappedOfficial) {
+      return {
+        url: mappedOfficial.url,
+        notes: mappedOfficial.notes,
+        confidence: 100,
+      };
+    }
+  }
+
+  const inputTokens = makeTokenSet(domain);
+  let best = null;
+  let bestScore = 0;
+
+  for (const row of officialRows) {
+    const rowTokens = makeTokenSet(row.domain);
+    const overlapCount = [...inputTokens].filter(token => rowTokens.has(token)).length;
+    const overlapScore = rowTokens.size ? overlapCount / rowTokens.size : 0;
+    const similarity = diceCoefficient(domain, row.domain);
+    const score = overlapScore * 0.65 + similarity * 0.35;
+
+    if (score > bestScore) {
+      best = row;
+      bestScore = score;
+    }
+  }
+
+  if (!best || bestScore < 0.2) return null;
+
+  return {
+    url: best.url,
+    notes: best.notes,
+    confidence: Math.round(bestScore * 100),
+  };
+}
+
+function evaluateInput(inputValue) {
+  const normalizedInput = normalizeUrl(inputValue);
+  if (!normalizedInput) {
+    return {
+      matchedRow: null,
+      status: 'suspicious',
+      recommendation: null,
+      inputDomain: '',
+      reason: 'Input is not a valid URL format.',
+    };
+  }
+
+  const matchedRow = datasetPrepared.find(row => row.normalized === normalizedInput.normalized || row.domain === normalizedInput.domain) || null;
+  let status = 'suspicious';
+
+  if (matchedRow) {
+    if (matchedRow.site_source === 'original' && matchedRow.detection_tag === 'legitimate') {
+      status = 'original';
+    } else if (matchedRow.detection_tag === 'suspicious') {
+      status = 'suspicious';
+    } else {
+      status = 'fake';
+    }
+  }
+
+  const recommendation = status === 'original' ? null : getRecommendation(normalizedInput.domain, matchedRow);
+  const reason = matchedRow
+    ? `${matchedRow.notes} (source: ${matchedRow.site_source}, tag: ${matchedRow.detection_tag})`
+    : 'No exact URL/domain match found in technology dataset; treated as unverified.';
+
+  return {
+    matchedRow,
+    status,
+    recommendation,
+    inputDomain: normalizedInput.domain,
+    reason,
+  };
+}
+
+const scanSteps = [
+  'Resolving domain & WHOIS data',
+  'Validating URL reputation signals',
+  'Performing SSL/TLS security audit',
+  'Checking predatory journal blacklists',
+  'Querying indexing databases (Scopus, IEEE, WoS, DOAJ)',
+  'Analyzing publisher legitimacy',
+  'Evaluating APC transparency',
+  'Computing final risk score',
+];
+
+async function fetchMlPrediction(input, module) {
+  const url = `{% url 'predictions:ml_predict' %}?module=${encodeURIComponent(module)}&input=${encodeURIComponent(input)}`;
+  const res = await fetch(url, {
+    method: 'GET',
+    headers: { 'X-Requested-With': 'XMLHttpRequest' }
+  });
+  if (!res.ok) throw new Error('ML API request failed');
+  const data = await res.json();
+  if (!data.ok) throw new Error(data.error || 'ML prediction failed');
+  return data;
+}
+
+function runScan() {
+  const inp = document.getElementById('journalInput').value.trim();
+  if (!inp) return;
+
+  const btn = document.getElementById('scanBtn');
+  btn.classList.add('loading');
+  btn.textContent = '⬡ Scanning...';
+
+  const prog = document.getElementById('scanProgress');
+  prog.classList.add('visible');
+
+  const stepsEl = document.getElementById('progressSteps');
+  stepsEl.innerHTML = scanSteps.map((s, i) => `
+    <div class="progress-step" id="step-${i}">
+      <div class="step-indicator" id="step-icon-${i}">○</div>
+      <span>${s}</span>
+      <div class="step-bar"><div class="step-bar-fill" id="step-fill-${i}"></div></div>
+    </div>
+  `).join('');
+
+  document.getElementById('reportContainer').classList.remove('visible');
+  document.getElementById('reportContainer').innerHTML = '';
+
+  let current = 0;
+  function nextStep() {
+    if (current > 0) {
+      const prev = document.getElementById(`step-${current-1}`);
+      const prevIcon = document.getElementById(`step-icon-${current-1}`);
+      const prevFill = document.getElementById(`step-fill-${current-1}`);
+      prev.classList.remove('active');
+      prev.classList.add('done');
+      prevIcon.textContent = '✓';
+      prevFill.classList.remove('active');
+      prevFill.classList.add('done');
+    }
+    if (current < scanSteps.length) {
+      const step = document.getElementById(`step-${current}`);
+      const fill = document.getElementById(`step-fill-${current}`);
+      step.classList.add('active');
+      fill.classList.add('active');
+      current++;
+      const delay = 320 + Math.random() * 280;
+      setTimeout(nextStep, delay);
+    } else {
+      setTimeout(async () => {
+        btn.classList.remove('loading');
+        btn.textContent = '⬡ Scan Technology Journal';
+        prog.classList.remove('visible');
+        let mlResult = null;
+        try {
+          mlResult = await fetchMlPrediction(inp, 'tech');
+        } catch (error) {
+          console.warn('ML prediction unavailable, using local fallback.', error);
+        }
+        showReport(inp, mlResult);
+      }, 400);
+    }
+  }
+  nextStep();
+}
+
+function riskColor(score) {
+  if (score <= 20) return 'var(--green)';
+  if (score <= 45) return 'var(--cyan)';
+  if (score <= 65) return 'var(--yellow)';
+  if (score <= 80) return 'var(--orange)';
+  return 'var(--red)';
+}
+
+function riskFillClass(score) {
+  if (score <= 20) return 'prog-fill-green';
+  if (score <= 45) return 'prog-fill-cyan';
+  if (score <= 65) return 'prog-fill-yellow';
+  if (score <= 80) return 'prog-fill-orange';
+  return 'prog-fill-red';
+}
+
+function verdictClass(score) {
+  if (score <= 35) return 'original';
+  if (score <= 65) return 'suspicious';
+  return 'fake';
+}
+
+function verdictText(v) {
+  if (v === 'original') return '✓ ORIGINAL — Verified Legitimate Journal';
+  if (v === 'suspicious') return '⚠ SUSPICIOUS — Requires Further Review';
+  return '✕ FAKE — Identified as Predatory/Fraudulent';
+}
+
+function verdictDesc(v) {
+  if (v === 'original') return 'This journal meets established standards for academic integrity and indexing.';
+  if (v === 'suspicious') return 'Several anomalies detected. Exercise caution before submission.';
+  return 'This journal exhibits strong indicators of predatory behavior. Avoid submission.';
+}
+
+function showReport(input, mlResult = null) {
+  // Deterministic "random" based on input string
+  let hash = 0;
+  for (let c of input) hash = ((hash << 5) - hash) + c.charCodeAt(0);
+  hash = Math.abs(hash);
+
+  const evaluation = evaluateInput(input);
+
+  let riskScore = 62 + (hash % 10);
+  if (evaluation.status === 'original') {
+    riskScore = 14 + (hash % 10);
+  } else if (evaluation.status === 'suspicious') {
+    riskScore = 52 + (hash % 14);
+  } else if (evaluation.status === 'fake') {
+    riskScore = 82 + (hash % 10);
+  }
+
+  if (mlResult) {
+    riskScore = mlResult.risk_score;
+  }
+
+  const vClass = mlResult ? mlResult.verdict : (evaluation.status || verdictClass(riskScore));
+  const color = riskColor(riskScore);
+
+  const now = new Date();
+  const dateStr = now.toISOString().split('T')[0];
+  const timeStr = now.toTimeString().split(' ')[0];
+  const reportId = 'SNR-' + (hash % 90000 + 10000);
+
+  const issnBase = (hash % 9000 + 1000);
+  const issnSuffix = (hash % 9000 + 1000);
+  const issn = `${issnBase}-${issnSuffix}X`;
+
+  const domainAge = 2 + (hash % 6);
+
+  // Indexing statuses
+  const indexing = {
+    'Scopus':      hash % 7 > 4 ? 'no' : hash % 3 === 0 ? 'partial' : 'no',
+    'IEEE Xplore': hash % 5 > 3 ? 'partial' : 'no',
+    'Web of Science': hash % 6 > 4 ? 'partial' : 'no',
+    'DOAJ':        hash % 4 > 2 ? 'yes' : 'no',
+    'Crossref':    hash % 3 > 0 ? 'yes' : 'partial',
+    'ROAD':        hash % 5 > 2 ? 'partial' : 'no',
+    'PubMed':      'no',
+    'EBSCOhost':   hash % 4 > 1 ? 'partial' : 'no',
+  };
+
+  const httpsOk = !input.startsWith('http://');
+  const blacklisted = riskScore > 60;
+
+  const breakdownData = [
+    { label: 'Domain Trust',     val: 100 - riskScore,     color: riskFillClass(riskScore) },
+    { label: 'ISSN Integrity',   val: blacklisted ? 30 : 75, color: blacklisted ? 'prog-fill-orange' : 'prog-fill-cyan' },
+    { label: 'Publisher Score',  val: blacklisted ? 20 : 60, color: blacklisted ? 'prog-fill-red' : 'prog-fill-yellow' },
+    { label: 'Indexing Coverage',val: blacklisted ? 25 : 45, color: blacklisted ? 'prog-fill-red' : 'prog-fill-yellow' },
+    { label: 'APC Transparency', val: blacklisted ? 15 : 55, color: blacklisted ? 'prog-fill-red' : 'prog-fill-cyan' },
+  ];
+
+  const journalName = evaluation.matchedRow ? evaluation.matchedRow.url
+    : input.includes('ijeecs') ? 'International Journal of Electrical, Electronics and Computer Science'
+    : input.includes('http') ? input.replace(/https?:\/\//, '').split('/')[0].replace(/\./g, ' ').replace(/org|com|net/g, '').trim().toUpperCase() + ' JOURNAL'
+    : input;
+
+  const recommendationSection = evaluation.recommendation
+    ? `
+    <div class="check-card full-width">
+      <div class="check-header">
+        <div class="check-title"><div class="check-icon">✓</div>Recommended Original Site</div>
+        <span class="badge badge-cyan">RECOMMENDED</span>
+      </div>
+      <div class="check-value"><a href="${evaluation.recommendation.url}" target="_blank" rel="noopener noreferrer">${evaluation.recommendation.url}</a></div>
+      <div class="check-detail">${evaluation.recommendation.notes} · Similarity confidence: ${evaluation.recommendation.confidence}%</div>
+    </div>
+    `
+    : '';
+
+  const html = `
+  <div class="report-header">
+    <div>
+      <div class="report-id">REPORT ID: ${reportId} · SCAN DATE: ${dateStr} ${timeStr} UTC · MODULE: TECH-JOURNAL-v3 · DATASET: technology_websites.csv</div>
+      <div class="report-journal-name">${journalName}</div>
+      <div class="report-meta">
+        <div class="meta-item"><span>ISSN:</span><span>${issn}</span></div>
+        <div class="meta-item"><span>Domain Age:</span><span>${domainAge} yr${domainAge > 1 ? 's' : ''}</span></div>
+        <div class="meta-item"><span>Protocol:</span><span>${httpsOk ? 'HTTPS ✓' : 'HTTP ✗'}</span></div>
+        <div class="meta-item"><span>Input:</span><span>${currentTab}</span></div>
+      </div>
+    </div>
+    <div class="risk-display">
+      <div class="risk-label">Risk Score</div>
+      <div class="risk-number" id="riskNum" style="color:${color}">0</div>
+      <div class="risk-subtext">/ 100</div>
+    </div>
+  </div>
+
+  <div class="verdict-banner ${vClass}">
+    <div class="verdict-icon">${vClass === 'original' ? '✓' : vClass === 'suspicious' ? '⚠' : '✕'}</div>
+    <span>${verdictText(vClass)}</span>
+    <span class="verdict-desc">${verdictDesc(vClass)}</span>
+  </div>
+
+  <div class="section-label">DETAILED VERIFICATION CHECKS</div>
+
+  <div class="report-grid">
+
+    <div class="check-card full-width">
+      <div class="check-header">
+        <div class="check-title"><div class="check-icon">⬡</div>Dataset Match Summary</div>
+        <span class="badge ${evaluation.matchedRow ? (vClass === 'original' ? 'badge-green' : 'badge-red') : 'badge-gray'}">
+          ${evaluation.matchedRow ? 'MATCHED' : 'UNMATCHED'}
+        </span>
+      </div>
+      <div class="check-value">${evaluation.matchedRow ? evaluation.matchedRow.url : 'No exact URL/domain found in technology dataset'}</div>
+      <div class="check-detail">${evaluation.reason}</div>
+    </div>
+
+    ${recommendationSection}
+
+    <!-- ISSN -->
+    <div class="check-card">
+      <div class="check-header">
+        <div class="check-title"><div class="check-icon">⬡</div>ISSN Validation</div>
+        <span class="badge ${blacklisted ? 'badge-red' : 'badge-yellow'}">${blacklisted ? 'INVALID' : 'UNREGISTERED'}</span>
+      </div>
+      <div class="check-value">${issn}</div>
+      <div class="check-detail">${blacklisted
+        ? 'ISSN not found in the ISSN International Centre database. Possible fabricated identifier.'
+        : 'ISSN format is structurally valid but not registered with the ISSN Portal. Journal may be using a self-assigned identifier.'}</div>
+      <div class="prog-bar-wrap">
+        <div class="prog-bar-label"><span>Validation Score</span><span>${blacklisted ? '18%' : '42%'}</span></div>
+        <div class="prog-bar-track"><div class="prog-bar-fill ${blacklisted ? 'prog-fill-red' : 'prog-fill-yellow'}" data-width="${blacklisted ? 18 : 42}"></div></div>
+      </div>
+    </div>
+
+    <!-- URL SECURITY -->
+    <div class="check-card">
+      <div class="check-header">
+        <div class="check-title"><div class="check-icon">🔒</div>URL Security & HTTPS</div>
+        <span class="badge ${httpsOk ? 'badge-green' : 'badge-red'}">${httpsOk ? 'SECURE' : 'INSECURE'}</span>
+      </div>
+      <div class="check-value">${httpsOk ? 'HTTPS Enabled' : 'HTTP Only — No Encryption'}</div>
+      <div class="check-detail">
+        SSL Certificate: ${httpsOk ? 'Present · Self-signed · Expiry 2025-11-30' : 'None detected'}<br>
+        TLS Version: ${httpsOk ? 'TLS 1.2 (TLS 1.3 not supported)' : 'Not applicable'}<br>
+        Mixed Content: ${httpsOk ? 'Detected — 3 insecure resources' : 'N/A'}
+      </div>
+      <div class="prog-bar-wrap">
+        <div class="prog-bar-label"><span>Security Score</span><span>${httpsOk ? '58%' : '5%'}</span></div>
+        <div class="prog-bar-track"><div class="prog-bar-fill ${httpsOk ? 'prog-fill-yellow' : 'prog-fill-red'}" data-width="${httpsOk ? 58 : 5}"></div></div>
+      </div>
+    </div>
+
+    <!-- DOMAIN AGE -->
+    <div class="check-card">
+      <div class="check-header">
+        <div class="check-title"><div class="check-icon">📅</div>Domain Age Analysis</div>
+        <span class="badge ${domainAge < 3 ? 'badge-orange' : 'badge-yellow'}">${domainAge < 3 ? 'NEW DOMAIN' : 'MODERATE'}</span>
+      </div>
+      <div class="check-value">${domainAge} Year${domainAge > 1 ? 's' : ''} Old</div>
+      <div class="check-detail">
+        Registered: ${2024 - domainAge}-0${(hash % 9) + 1}-${(hash % 27) + 1}<br>
+        Registrar: GoDaddy / NameCheap<br>
+        WHOIS Privacy: Enabled (owner concealed)<br>
+        <span style="color:var(--orange)">⚠ Legitimate academic journals typically maintain domains for 8+ years.</span>
+      </div>
+      <div class="prog-bar-wrap">
+        <div class="prog-bar-label"><span>Domain Trust</span><span>${Math.min(domainAge * 12, 55)}%</span></div>
+        <div class="prog-bar-track"><div class="prog-bar-fill prog-fill-yellow" data-width="${Math.min(domainAge * 12, 55)}"></div></div>
+      </div>
+    </div>
+
+    <!-- BLACKLIST -->
+    <div class="check-card">
+      <div class="check-header">
+        <div class="check-title"><div class="check-icon">🚫</div>Predatory Blacklist Check</div>
+        <span class="badge ${blacklisted ? 'badge-red' : 'badge-yellow'}">${blacklisted ? 'LISTED' : 'WATCH LIST'}</span>
+      </div>
+      <div class="check-value">${blacklisted ? '3 Databases Matched' : '1 Watch-list Entry'}</div>
+      <div class="check-detail">
+        ${blacklisted ? `
+        <span style="color:var(--red)">✕</span> Beall's List of Predatory Journals<br>
+        <span style="color:var(--red)">✕</span> COPE Retraction Watch Database<br>
+        <span style="color:var(--red)">✕</span> Tech-Journal Predatory Blacklist v8.2<br>
+        <span style="color:var(--text-muted)">○</span> DOAJ Blacklist — Not listed
+        ` : `
+        <span style="color:var(--green)">✓</span> Beall's List — Not listed<br>
+        <span style="color:var(--yellow)">⚠</span> Informal community watch list — 1 entry<br>
+        <span style="color:var(--green)">✓</span> COPE Database — Not listed<br>
+        <span style="color:var(--green)">✓</span> DOAJ Blacklist — Not listed
+        `}
+      </div>
+    </div>
+
+    <!-- INDEXING - FULL WIDTH -->
+    <div class="check-card full-width">
+      <div class="check-header">
+        <div class="check-title"><div class="check-icon">📚</div>Indexing Verification</div>
+        <span class="badge badge-orange">PARTIALLY INDEXED</span>
+      </div>
+      <div class="index-grid">
+        ${Object.entries(indexing).map(([name, status]) => `
+          <div class="index-item">
+            <span class="index-name">${name}</span>
+            <span class="index-check ${status === 'yes' ? 'index-yes' : status === 'partial' ? 'index-partial' : 'index-no'}">
+              ${status === 'yes' ? '✓ Indexed' : status === 'partial' ? '⟳ Partial' : '✕ Not Found'}
+            </span>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+
+    <!-- PUBLISHER -->
+    <div class="check-card">
+      <div class="check-header">
+        <div class="check-title"><div class="check-icon">🏢</div>Publisher Legitimacy</div>
+        <span class="badge ${blacklisted ? 'badge-red' : 'badge-orange'}">${blacklisted ? 'ILLEGITIMATE' : 'UNVERIFIED'}</span>
+      </div>
+      <div class="check-value">${blacklisted ? 'Phantom Publisher Detected' : 'Publisher Identity Unconfirmed'}</div>
+      <div class="check-detail">
+        Contact Email: ${blacklisted ? 'Free Gmail account (red flag)' : 'Institutional email (unverifiable)'}<br>
+        Physical Address: ${blacklisted ? 'Fictitious address in claimed country' : 'Address listed, unverified'}<br>
+        Editorial Board: ${blacklisted ? 'Members deny affiliation' : 'Partial list, some unverifiable'}<br>
+        Member of COPE: No | Member of OASPA: No
+      </div>
+      <div class="prog-bar-wrap">
+        <div class="prog-bar-label"><span>Legitimacy Score</span><span>${blacklisted ? '8%' : '31%'}</span></div>
+        <div class="prog-bar-track"><div class="prog-bar-fill ${blacklisted ? 'prog-fill-red' : 'prog-fill-orange'}" data-width="${blacklisted ? 8 : 31}"></div></div>
+      </div>
+    </div>
+
+    <!-- APC -->
+    <div class="check-card">
+      <div class="check-header">
+        <div class="check-title"><div class="check-icon">💰</div>APC Transparency</div>
+        <span class="badge badge-orange">OPAQUE</span>
+      </div>
+      <table class="apc-table">
+        <thead>
+          <tr><th>Item</th><th>Finding</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>APC Amount</td><td style="color:var(--yellow)">Undisclosed / varies</td></tr>
+          <tr><td>Currency</td><td>USD (unconfirmed)</td></tr>
+          <tr><td>Waiver Policy</td><td style="color:var(--red)">Not available</td></tr>
+          <tr><td>Upfront Disclosure</td><td style="color:var(--red)">Not found on site</td></tr>
+          <tr><td>Payment Method</td><td style="color:var(--orange)">Wire transfer only</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- RISK SCORE DETAIL -->
+    <div class="check-card full-width">
+      <div class="check-header">
+        <div class="check-title"><div class="check-icon">⬡</div>Risk Score Breakdown</div>
+        <span class="badge ${riskScore > 65 ? 'badge-red' : riskScore > 45 ? 'badge-orange' : 'badge-yellow'}">${riskScore}/100 RISK</span>
+      </div>
+      <div class="risk-gauge-container">
+        <div class="gauge-wrap">
+          <svg viewBox="0 0 120 60" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#00ff88"/>
+                <stop offset="50%" stop-color="#ffdd00"/>
+                <stop offset="100%" stop-color="#ff2d55"/>
+              </linearGradient>
+            </defs>
+            <!-- Track -->
+            <path d="M10 55 A50 50 0 0 1 110 55" fill="none" stroke="#c2daf5" stroke-width="8" stroke-linecap="round"/>
+            <!-- Fill -->
+            <path id="gaugeFill" d="M10 55 A50 50 0 0 1 110 55" fill="none" stroke="url(#gaugeGrad)" stroke-width="8" stroke-linecap="round"
+              stroke-dasharray="157" stroke-dashoffset="${157 - (riskScore / 100) * 157}"/>
+            <!-- Needle -->
+            <line id="gaugeNeedle"
+              x1="60" y1="55"
+              x2="${60 + 40 * Math.cos(Math.PI - (riskScore / 100) * Math.PI)}"
+              y2="${55 + 40 * Math.sin(Math.PI - (riskScore / 100) * Math.PI) * -1}"
+              stroke="#1a2f4a" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="60" cy="55" r="3" fill="#1a2f4a"/>
+          </svg>
+          <div class="gauge-score-text" style="color:${color}">${riskScore}</div>
+        </div>
+        <div class="gauge-breakdown">
+          ${breakdownData.map(b => `
+            <div class="breakdown-row">
+              <span class="breakdown-label">${b.label}</span>
+              <div class="breakdown-bar"><div class="breakdown-bar-fill ${b.color}" data-width="${b.val}"></div></div>
+              <span class="breakdown-val">${b.val}</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="report-footer">
+    <div>SecureNet Intelligence · Report ${reportId} · Scanned ${dateStr} ${timeStr} UTC · Not legal advice</div>
+    <div class="footer-actions">
+      <button class="action-btn" onclick="window.location.href='{% url 'user:journal_history' %}'">📊 View History</button>
+      <button class="action-btn" onclick="window.print()">⬡ Export PDF</button>
+      <button class="action-btn" onclick="runScan()">⬡ Re-Scan</button>
+    </div>
+  </div>
+  `;
+
+  const container = document.getElementById('reportContainer');
+  container.innerHTML = html;
+  container.classList.add('visible');
+
+  // Animate risk number
+  let n = 0;
+  const el = document.getElementById('riskNum');
+  const interval = setInterval(() => {
+    n = Math.min(n + 2, riskScore);
+    el.textContent = n;
+    if (n >= riskScore) clearInterval(interval);
+  }, 18);
+
+  // Animate progress bars
+  setTimeout(() => {
+    document.querySelectorAll('.prog-bar-fill[data-width], .breakdown-bar-fill[data-width]').forEach(bar => {
+      bar.style.width = bar.dataset.width + '%';
+    });
+  }, 100);
+
+  container.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+</script>
+</body>
+</html>

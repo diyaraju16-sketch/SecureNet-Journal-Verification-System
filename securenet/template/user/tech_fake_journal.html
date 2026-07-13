@@ -1,0 +1,622 @@
+{% load custom_filters %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fake Journal Checker - Technology - SecureNet</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --navy: #0a1628;
+            --navy-mid: #112240;
+            --blue: #1a56db;
+            --blue-light: #3b82f6;
+            --accent: #06b6d4;
+            --accent-glow: rgba(6, 182, 212, 0.15);
+            --silver: #94a3b8;
+            --muted: #64748b;
+            --surface: #f0f4ff;
+            --white: #ffffff;
+            --card-bg: #ffffff;
+            --border: rgba(26, 86, 219, 0.12);
+            --shadow-soft: 0 4px 24px rgba(10, 22, 40, 0.08);
+            --shadow-hover: 0 16px 48px rgba(26, 86, 219, 0.18);
+            --radius: 16px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f0f4ff;
+            color: var(--navy);
+            min-height: 100vh;
+            background-image:
+                radial-gradient(ellipse 80% 50% at 50% -10%, rgba(26, 86, 219, 0.08) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 40% at 90% 60%, rgba(6, 182, 212, 0.06) 0%, transparent 60%);
+        }
+
+        .top-bar {
+            background: var(--navy);
+            padding: 6px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .top-bar-inner {
+            max-width: 1280px;
+            margin: auto;
+            padding: 0 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.45);
+            letter-spacing: 0.04em;
+        }
+
+        .top-bar-inner span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 6px #22c55e;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1
+            }
+
+            50% {
+                opacity: 0.4
+            }
+        }
+
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(10, 22, 40, 0.06);
+        }
+
+        .nav-inner {
+            max-width: 1280px;
+            margin: auto;
+            padding: 0 32px;
+            display: flex;
+            align-items: center;
+            gap: 0;
+            height: 64px;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            margin-right: 40px;
+            flex-shrink: 0;
+        }
+
+        .nav-brand .shield-logo {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--blue), var(--accent));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(26, 86, 219, 0.3);
+        }
+
+        .nav-brand .shield-logo svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .nav-brand .brand-text {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            font-size: 17px;
+            color: var(--navy);
+        }
+
+        .nav-brand .brand-sub {
+            font-size: 10px;
+            color: var(--muted);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-top: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+            flex: 1;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-size: 13.5px;
+            font-weight: 500;
+            color: var(--muted);
+            padding: 8px 14px;
+            border-radius: 8px;
+            transition: all 0.2s;
+            position: relative;
+            white-space: nowrap;
+        }
+
+        .nav-links a:hover {
+            color: var(--blue);
+            background: rgba(26, 86, 219, 0.06);
+        }
+
+        .nav-links a.active {
+            color: var(--blue);
+            background: rgba(26, 86, 219, 0.08);
+            font-weight: 600;
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 2px;
+            background: var(--blue);
+            border-radius: 2px;
+        }
+
+        .nav-links a.danger {
+            color: #ef4444;
+        }
+
+        .nav-links a.danger:hover {
+            background: rgba(239, 68, 68, 0.08);
+        }
+
+        .nav-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: rgba(26, 86, 219, 0.1);
+            border: 1px solid rgba(26, 86, 219, 0.2);
+            color: var(--blue);
+            border-radius: 20px;
+            padding: 4px 12px 4px 8px;
+            font-size: 12.5px;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+
+        .nav-badge .avatar {
+            width: 22px;
+            height: 22px;
+            background: linear-gradient(135deg, var(--blue), var(--accent));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .main-container {
+            max-width: 1280px;
+            margin: 48px auto 80px;
+            padding: 0 32px;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .page-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(28px, 3.5vw, 42px);
+            font-weight: 700;
+            color: var(--navy);
+            line-height: 1.2;
+            margin-bottom: 14px;
+            letter-spacing: -0.02em;
+        }
+
+        .page-title em {
+            font-style: normal;
+            color: var(--blue);
+        }
+
+        .page-subtitle {
+            font-size: 15.5px;
+            color: var(--muted);
+            line-height: 1.65;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .category-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(26, 86, 219, 0.1);
+            border: 1px solid rgba(26, 86, 219, 0.25);
+            color: var(--blue);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 5px 12px;
+            border-radius: 20px;
+            margin-bottom: 18px;
+        }
+
+        .category-badge .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--blue);
+        }
+
+        .search-section {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px;
+            margin-bottom: 32px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .search-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .search-input-group {
+            display: flex;
+            gap: 12px;
+            align-items: stretch;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 14px 20px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 15px;
+            font-family: 'DM Sans', sans-serif;
+            transition: all 0.2s;
+            background: var(--white);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px rgba(26, 86, 219, 0.1);
+        }
+
+        .search-btn {
+            padding: 14px 28px;
+            background: linear-gradient(135deg, var(--blue), var(--accent));
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .search-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(26, 86, 219, 0.3);
+        }
+
+        .results-grid {
+            display: grid;
+            gap: 20px;
+        }
+
+        .result-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .result-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+            border-color: rgba(26, 86, 219, 0.2);
+        }
+
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+
+        .url-info {
+            flex: 1;
+            margin-right: 16px;
+        }
+
+        .url-text {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--navy);
+            margin-bottom: 8px;
+            word-break: break-all;
+        }
+
+        .domain-text {
+            font-size: 13px;
+            color: var(--muted);
+            font-family: 'Courier New', monospace;
+        }
+
+        .fake-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            white-space: nowrap;
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+        }
+
+        .description {
+            font-size: 14px;
+            color: var(--muted);
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .result-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+        }
+
+        .source-info {
+            font-size: 12px;
+            color: var(--silver);
+        }
+
+        .date-info {
+            font-size: 12px;
+            color: var(--silver);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 80px 32px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .empty-icon {
+            font-size: 64px;
+            color: var(--muted);
+            margin-bottom: 24px;
+        }
+
+        .empty-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--navy);
+            margin-bottom: 12px;
+        }
+
+        .empty-description {
+            font-size: 15px;
+            color: var(--muted);
+            line-height: 1.6;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        @media(max-width: 768px) {
+            .search-input-group {
+                flex-direction: column;
+            }
+
+            .result-header {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .url-info {
+                margin-right: 0;
+            }
+
+            .result-footer {
+                flex-direction: column;
+                gap: 12px;
+                align-items: stretch;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="top-bar">
+        <div class="top-bar-inner">
+            <span><span class="status-dot"></span> System Operational — Fake journal database updated regularly</span>
+            <span>Last sync: Just now &nbsp;|&nbsp; Version 3.1.4</span>
+        </div>
+    </div>
+
+    <nav>
+        <div class="nav-inner">
+            <a href="{% url 'user:dashboard' %}" class="nav-brand">
+                <div class="shield-logo">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                        <polyline points="9 12 11 14 15 10" />
+                    </svg>
+                </div>
+                <div>
+                    <div class="brand-text">SecureNet</div>
+                    <div class="brand-sub">Fake Journal Checker</div>
+                </div>
+            </a>
+
+            <div class="nav-links">
+                <a href="{% url 'user:dashboard' %}">Home</a>
+                <a href="{% url 'user:blacklist_search' %}">Blacklist Search</a>
+                <a href="{% url 'user:journal_templates' %}">Templates</a>
+                <a href="{% url 'user:tech_fake_journal' %}" class="active">Tech Journals</a>
+                <a href="{% url 'user:submission_list' %}">Submissions</a>
+                <span class="nav-badge">
+                    <span class="avatar">{{ user.first_name|default:user.username|slice:":1"|upper }}</span>
+                    {{ user.get_full_name|default:user.username }}
+                </span>
+                <a href="{% url 'user:logout' %}" class="danger" style="margin-left:8px;">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        style="display:inline;margin-right:4px;vertical-align:middle;">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                        <polyline points="16 17 21 12 16 7" />
+                        <line x1="21" y1="12" x2="9" y2="12" />
+                    </svg>
+                    Logout
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <div class="page-header">
+            <div class="category-badge"><span class="dot"></span>Technology Journals</div>
+            <h1 class="page-title">Check <em>Fake Technology Journals</em></h1>
+            <p class="page-subtitle">Search through our database of known fake and predatory technology journals. Verify
+                if a technology journal is legitimate before submitting your research.</p>
+        </div>
+
+        <div class="search-section">
+            <form method="get" class="search-form">
+                <div class="search-input-group">
+                    <input type="text" name="search" class="search-input"
+                        placeholder="Enter journal name, URL, or ISSN..." value="{{ search_query }}" autofocus>
+                    <button type="submit" class="search-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <circle cx="11" cy="11" r="8" />
+                            <path d="m21 21-4.35-4.35" />
+                        </svg>
+                        Check Journal
+                    </button>
+                </div>
+
+                {% if search_query %}
+                <div style="text-align: center; margin-top: 16px;">
+                    <a href="{% url 'user:tech_fake_journal' %}" class="clear-filters-btn">
+                        Clear Search
+                    </a>
+                </div>
+                {% endif %}
+            </form>
+        </div>
+
+        <div class="results-grid">
+            {% if fake_journals %}
+            {% for journal in fake_journals %}
+            <div class="result-card">
+                <div class="result-header">
+                    <div class="url-info">
+                        <div class="url-text">{{ journal.url }}</div>
+                        <div class="domain-text">{{ journal.domain }}</div>
+                    </div>
+                    <span class="fake-badge">
+                        ⚠️ FAKE JOURNAL
+                    </span>
+                </div>
+
+                <div class="description">
+                    {{ journal.description|truncatewords:25 }}
+                </div>
+
+                <div class="result-footer">
+                    <div class="source-info">
+                        Source: {{ journal.source|default:"Unknown" }}
+                    </div>
+                    <div class="date-info">
+                        Added: {{ journal.reported_at|date:"M d, Y" }}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+            {% else %}
+            <div class="empty-state">
+                <div class="empty-icon">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                        <circle cx="12" cy="12" r="10" />
+                        <line x1="12" y1="8" x2="12" y2="12" />
+                        <line x1="12" y1="16" x2="12.01" y2="16" />
+                    </svg>
+                </div>
+                <h3 class="empty-title">✅ Journal Not Found in Fake Database</h3>
+                <p class="empty-description">
+                    {% if search_query %}
+                    Great news! "{{ search_query }}" is not in our fake journal database. However, always verify journal
+                    credentials before submitting.
+                    {% else %}
+                    No fake technology journals found in our database for the current search criteria.
+                    {% endif %}
+                </p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+</body>
+
+</html>

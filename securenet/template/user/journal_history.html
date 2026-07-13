@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Journal History - SecureNet</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --navy: #0a1628;
+      --navy-mid: #112240;
+      --blue: #1a56db;
+      --blue-light: #3b82f6;
+      --accent: #06b6d4;
+      --accent-glow: rgba(6, 182, 212, 0.15);
+      --silver: #94a3b8;
+      --muted: #64748b;
+      --surface: #f0f4ff;
+      --white: #ffffff;
+      --card-bg: #ffffff;
+      --border: rgba(26, 86, 219, 0.12);
+      --shadow-soft: 0 4px 24px rgba(10, 22, 40, 0.08);
+      --shadow-hover: 0 16px 48px rgba(26, 86, 219, 0.18);
+      --radius: 16px;
+
+      /* Status Colors */
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #f0f4ff;
+      color: var(--navy);
+      min-height: 100vh;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(26, 86, 219, 0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 90% 60%, rgba(6, 182, 212, 0.06) 0%, transparent 60%);
+    }
+
+    .top-bar {
+      background: var(--navy);
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .top-bar-inner {
+      max-width: 1280px;
+      margin: auto;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.45);
+      letter-spacing: 0.04em;
+    }
+
+    .top-bar-inner span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 6px #22c55e;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: 0.4
+      }
+    }
+
+    nav {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 20px rgba(10, 22, 40, 0.06);
+    }
+
+    .nav-inner {
+      max-width: 1280px;
+      margin: auto;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      gap: 0;
+      height: 64px;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      margin-right: 40px;
+      flex-shrink: 0;
+    }
+
+    .nav-brand .shield-logo {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, var(--blue), var(--accent));
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(26, 86, 219, 0.3);
+    }
+
+    .nav-brand .shield-logo svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .nav-brand .brand-text {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      font-size: 17px;
+      color: var(--navy);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      flex: 1;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 8px;
+      transition: all 0.2s;
+      position: relative;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+      color: var(--blue);
+      background: rgba(26, 86, 219, 0.06);
+    }
+
+    .nav-links a.active {
+      color: var(--blue);
+      background: rgba(26, 86, 219, 0.08);
+      font-weight: 600;
+    }
+
+    .nav-links a.active::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 20px;
+      height: 2px;
+      background: var(--blue);
+      border-radius: 2px;
+    }
+
+    .nav-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(26, 86, 219, 0.1);
+      border: 1px solid rgba(26, 86, 219, 0.2);
+      color: var(--blue);
+      border-radius: 20px;
+      padding: 4px 12px 4px 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-left: 8px;
+    }
+
+    .nav-badge .avatar {
+      width: 22px;
+      height: 22px;
+      background: linear-gradient(135deg, var(--blue), var(--accent));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 40px auto;
+      padding: 0 32px;
+    }
+
+    .page-header {
+      margin-bottom: 32px;
+    }
+
+    .page-header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .page-header p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* CARDS */
+    .premium-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-soft);
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    /* FILTERS */
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      align-items: flex-end;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .filter-group label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .filter-control {
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--navy);
+      background: var(--surface);
+      outline: none;
+      transition: all 0.2s;
+    }
+
+    .filter-control:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(26, 86, 219, 0.1);
+    }
+
+    .btn-apply {
+      background: var(--blue);
+      color: white;
+      border: none;
+      padding: 11px 24px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-apply:hover {
+      background: var(--navy);
+    }
+
+    .btn-clear {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 10px 24px;
+      border-radius: 10px;
+      font-weight: 600;
+      text-decoration: none;
+      text-align: center;
+      transition: all 0.2s;
+    }
+
+    .btn-clear:hover {
+      background: var(--surface);
+      color: var(--navy);
+    }
+
+    /* TABLE */
+    .table-wrapper {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th {
+      padding: 16px;
+      border-bottom: 2px solid var(--surface);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    td {
+      padding: 18px 16px;
+      border-bottom: 1px solid var(--surface);
+      font-size: 14px;
+      color: var(--navy);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: rgba(26, 86, 219, 0.02);
+    }
+
+    .journal-url {
+      color: var(--blue);
+      text-decoration: none;
+      font-weight: 500;
+      max-width: 250px;
+      display: inline-block;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .journal-url:hover {
+      text-decoration: underline;
+    }
+
+    /* BADGES */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: capitalize;
+    }
+
+    .bg-original {
+      background: rgba(34, 197, 94, 0.1);
+      color: var(--success);
+    }
+
+    .bg-suspicious {
+      background: rgba(245, 158, 11, 0.1);
+      color: var(--warning);
+    }
+
+    .bg-fake {
+      background: rgba(239, 68, 68, 0.1);
+      color: var(--danger);
+    }
+
+    .cat-badge {
+      padding: 2px 10px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .cat-tech {
+      background: rgba(26, 86, 219, 0.1);
+      color: var(--blue);
+    }
+
+    .cat-medical {
+      background: rgba(239, 68, 68, 0.1);
+      color: var(--danger);
+    }
+
+    .cat-arts {
+      background: rgba(245, 158, 11, 0.1);
+      color: var(--warning);
+    }
+
+    .cat-engineering {
+      background: rgba(99, 102, 241, 0.1);
+      color: #6366f1;
+    }
+
+    .risk-val {
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .risk-low {
+      color: var(--success);
+    }
+
+    .risk-med {
+      color: var(--warning);
+    }
+
+    .risk-high {
+      color: var(--danger);
+    }
+
+    .verified-icon {
+      color: var(--success);
+      font-size: 18px;
+    }
+
+    .unverified-icon {
+      color: var(--muted);
+      font-size: 18px;
+      opacity: 0.5;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 64px 0;
+    }
+
+    .empty-state i {
+      font-size: 48px;
+      color: var(--silver);
+      margin-bottom: 16px;
+    }
+
+    .empty-state h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+
+    footer {
+      background: var(--navy);
+      color: rgba(255, 255, 255, 0.4);
+      text-align: center;
+      font-size: 12px;
+      padding: 32px;
+      margin-top: auto;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .filter-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <span><span class="status-dot"></span> System Operational — Multi-module intelligence active</span>
+      <span>Session: {{ user.username }} &nbsp;|&nbsp; Verified Portal</span>
+    </div>
+  </div>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="{% url 'user:dashboard' %}" class="nav-brand">
+        <div class="shield-logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <polyline points="9 12 11 14 15 10" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-text">SecureNet</div>
+        </div>
+      </a>
+
+      <div class="nav-links">
+        <a href="{% url 'user:dashboard' %}">Home</a>
+        <a href="{% url 'user:blacklist_search' %}">Blacklist Search</a>
+        <a href="{% url 'user:journal_templates' %}">Templates</a>
+        <a href="{% url 'user:journal_history' %}" class="active">History</a>
+        <span class="nav-badge">
+          <span class="avatar">{{user.first_name|default:user.username|slice:":1"|upper }}</span>
+          {{ user.get_full_name|default:user.username }}
+        </span>
+        <a href="{% url 'user:logout' %}" class="danger" style="margin-left:8px;">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            style="display:inline;margin-right:4px;vertical-align:middle;">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" y1="12" x2="9" y2="12" />
+          </svg>
+          Logout
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="page-header">
+      <h1>Journal Prediction <em>History</em></h1>
+      <p>A comprehensive record of your previous journal verification scans and risk assessments.</p>
+    </div>
+
+    <!-- Filters -->
+    <div class="premium-card">
+      <form method="get" class="filter-grid">
+        <div class="filter-group">
+          <label>Category</label>
+          <select name="category" class="filter-control">
+            <option value="">All Categories</option>
+            {% for code, name in categories %}
+            <option value="{{ code }}" {% if category_filter == code %}selected{% endif %}>{{ name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Status</label>
+          <select name="status" class="filter-control">
+            <option value="">All Statuses</option>
+            {% for code, name in statuses %}
+            <option value="{{ code }}" {% if status_filter == code %}selected{% endif %}>{{ name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="filter-group" style="flex-direction: row; gap: 10px;">
+          <button type="submit" class="btn-apply">Apply Filters</button>
+          <a href="{% url 'user:journal_history' %}" class="btn-clear">Clear</a>
+        </div>
+      </form>
+    </div>
+
+    <!-- History Table -->
+    <div class="premium-card">
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Journal Web Address</th>
+              <th>Category</th>
+              <th>Verdict</th>
+              <th>Risk Score</th>
+              <th>Verified</th>
+              <th>Scan Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for prediction in predictions %}
+            <tr>
+              <td>
+                <a href="{{ prediction.journal_url }}" target="_blank" class="journal-url"
+                  title="{{ prediction.journal_url }}">
+                  {{ prediction.journal_url }}
+                </a>
+              </td>
+              <td>
+                <span class="cat-badge cat-{{ prediction.category }}">
+                  {{ prediction.get_category_display }}
+                </span>
+              </td>
+              <td>
+                <span class="status-badge bg-{{ prediction.verdict }}">
+                  {{ prediction.get_verdict_display }}
+                </span>
+              </td>
+              <td>
+                <span
+                  class="risk-val {% if prediction.risk_score < 35 %}risk-low{% elif prediction.risk_score < 65 %}risk-med{% else %}risk-high{% endif %}">
+                  {{ prediction.risk_score }}%
+                </span>
+              </td>
+              <td style="text-align: center;">
+                {% if prediction.is_verified %}
+                <i class="fas fa-check-circle verified-icon" title="Journal Authenticity Confirmed"></i>
+                {% else %}
+                <i class="far fa-circle unverified-icon" title="Authenticity Not Confirmed"></i>
+                {% endif %}
+              </td>
+              <td>
+                <div style="font-weight: 500;">{{ prediction.created_at|date:"M d, Y" }}</div>
+                <div style="font-size: 11px; color: var(--muted);">{{ prediction.created_at|time:"H:i" }} UTC</div>
+              </td>
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="6">
+                <div class="empty-state">
+                  <i class="far fa-folder-open"></i>
+                  <h3>No Scans Found</h3>
+                  <p>You haven't performed any journal predictions yet.</p>
+                  <a href="{% url 'user:dashboard' %}" class="btn-apply"
+                    style="display: inline-block; margin-top: 16px; text-decoration: none;">Start First Scan</a>
+                </div>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2026 SecureNet Journal Verification System &nbsp;·&nbsp; Powered by AI Intelligence Engine v3</p>
+  </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction History - SecureNet</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-dark: #0a192f;
+            --primary-blue: #1e3a8a;
+            --accent-blue: #3b82f6;
+            --light-blue: #60a5fa;
+            --cyber-green: #10b981;
+            --cyber-red: #ef4444;
+            --cyber-yellow: #f59e0b;
+            --text-light: #e2e8f0;
+            --text-lighter: #f1f5f9;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; color: var(--text-light); background: var(--primary-dark); min-height: 100vh; }
+        
+        .history-container { display: flex; min-height: 100vh; }
+        
+        .sidebar {
+            width: 250px;
+            background: linear-gradient(145deg, rgba(30, 58, 138, 0.3), rgba(15, 23, 42, 0.4));
+            border-right: 1px solid rgba(59, 130, 246, 0.2);
+            padding: 2rem;
+        }
+        
+        .sidebar-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 3rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+        }
+        
+        .sidebar-logo { font-size: 1.8rem; color: var(--accent-blue); }
+        .sidebar-title { font-size: 1.2rem; font-weight: 700; color: var(--text-lighter); }
+        
+        .nav-menu { list-style: none; }
+        .nav-item { margin-bottom: 0.5rem; }
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.8rem 1rem;
+            color: var(--text-light);
+            text-decoration: none;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+        .nav-link:hover { background: rgba(59, 130, 246, 0.1); color: var(--light-blue); transform: translateX(5px); }
+        .nav-link.active { background: rgba(59, 130, 246, 0.2); color: var(--accent-blue); }
+        .nav-icon { font-size: 1.2rem; width: 20px; }
+        
+        .main-content { flex: 1; padding: 2rem; overflow-y: auto; }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+        }
+        
+        .header-title { font-size: 2rem; color: var(--text-lighter); }
+        
+        .user-info { display: flex; align-items: center; gap: 1rem; }
+        .user-avatar {
+            width: 40px; height: 40px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-blue), var(--primary-blue));
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-weight: 600;
+        }
+        .user-name { color: var(--text-lighter); font-weight: 500; }
+        
+        .logout-btn {
+            padding: 0.5rem 1rem;
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--cyber-red);
+            border: 1px solid var(--cyber-red);
+            border-radius: 20px;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        .logout-btn:hover { background: rgba(239, 68, 68, 0.2); transform: translateY(-2px); }
+        
+        /* Filters */
+        .filters-section {
+            background: linear-gradient(145deg, rgba(30, 58, 138, 0.2), rgba(15, 23, 42, 0.3));
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(59, 130, 246, 0.1);
+        }
+        
+        .filters-title { color: var(--text-lighter); margin-bottom: 1rem; font-size: 1.2rem; }
+        
+        .filters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            align-items: end;
+        }
+        
+        .filter-group { display: flex; flex-direction: column; }
+        .filter-label {
+            color: var(--light-blue);
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .filter-select {
+            padding: 0.6rem 1rem;
+            border-radius: 10px;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            background: rgba(15, 23, 42, 0.5);
+            color: var(--text-lighter);
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+        
+        .filter-select:focus { outline: none; border-color: var(--accent-blue); }
+        
+        .filter-actions { display: flex; gap: 0.5rem; }
+        .btn {
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-blue), var(--primary-blue));
+            color: white;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--light-blue);
+            border: 2px solid var(--accent-blue);
+        }
+        
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: linear-gradient(145deg, rgba(30, 58, 138, 0.2), rgba(15, 23, 42, 0.3));
+            border-radius: 15px;
+            padding: 1.5rem;
+            border: 1px solid rgba(59, 130, 246, 0.1);
+            text-align: center;
+        }
+        
+        .stat-icon { font-size: 2rem; margin-bottom: 1rem; }
+        .stat-icon.total { color: var(--accent-blue); }
+        .stat-icon.high { color: var(--cyber-red); }
+        .stat-icon.medium { color: var(--cyber-yellow); }
+        .stat-icon.low { color: var(--cyber-green); }
+        
+        .stat-value { font-size: 2rem; font-weight: 700; color: var(--text-lighter); margin-bottom: 0.5rem; }
+        .stat-label { color: var(--text-light); font-size: 0.9rem; }
+        
+        /* Predictions Grid */
+        .predictions-grid { display: grid; gap: 1.5rem; }
+        
+        .prediction-card {
+            background: linear-gradient(145deg, rgba(30, 58, 138, 0.2), rgba(15, 23, 42, 0.3));
+            border-radius: 20px;
+            padding: 1.5rem;
+            border: 1px solid rgba(59, 130, 246, 0.1);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .prediction-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            border-color: rgba(59, 130, 246, 0.3);
+        }
+        
+        .prediction-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+        
+        .prediction-info h3 { color: var(--text-lighter); margin-bottom: 0.5rem; font-size: 1.1rem; }
+        .prediction-meta {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-light);
+            font-size: 0.8rem;
+        }
+        
+        .meta-icon { color: var(--light-blue); }
+        
+        .risk-badge {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .risk-low { background: rgba(16, 185, 129, 0.2); color: var(--cyber-green); }
+        .risk-medium { background: rgba(245, 158, 11, 0.2); color: var(--cyber-yellow); }
+        .risk-high { background: rgba(239, 68, 68, 0.2); color: var(--cyber-red); }
+        .risk-critical { background: rgba(239, 68, 68, 0.3); color: var(--cyber-red); font-weight: 700; }
+        
+        .prediction-score {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .score-value { font-size: 1.5rem; font-weight: 700; color: var(--accent-blue); }
+        .score-label { color: var(--text-light); font-size: 0.9rem; }
+        
+        .confidence-bar {
+            background: rgba(59, 130, 246, 0.1);
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+        
+        .confidence-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-blue), var(--light-blue));
+            transition: width 0.3s ease;
+        }
+        
+        .prediction-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(59, 130, 246, 0.1);
+        }
+        
+        .processing-time {
+            color: var(--text-light);
+            font-size: 0.8rem;
+        }
+        
+        .view-details-btn {
+            padding: 0.4rem 0.8rem;
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--light-blue);
+            border: 1px solid var(--light-blue);
+            border-radius: 15px;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .view-details-btn:hover {
+            background: rgba(59, 130, 246, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: linear-gradient(145deg, rgba(30, 58, 138, 0.2), rgba(15, 23, 42, 0.3));
+            border-radius: 20px;
+            border: 1px solid rgba(59, 130, 246, 0.1);
+        }
+        
+        .empty-icon { font-size: 4rem; color: var(--light-blue); margin-bottom: 1rem; }
+        .empty-title { font-size: 1.5rem; color: var(--text-lighter); margin-bottom: 0.5rem; }
+        .empty-description { color: var(--text-light); margin-bottom: 2rem; }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .history-container { flex-direction: column; }
+            .sidebar { width: 100%; padding: 1rem; }
+            .filters-grid { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .prediction-header { flex-direction: column; gap: 1rem; }
+            .prediction-footer { flex-direction: column; gap: 1rem; align-items: stretch; }
+        }
+    </style>
+</head>
+<body>
+    <div class="history-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div class="sidebar-title">SecureNet</div>
+            </div>
+            
+            <nav>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="{% url 'user:dashboard' %}" class="nav-link">
+                            <i class="fas fa-home nav-icon"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{% url 'user:profile' %}" class="nav-link">
+                            <i class="fas fa-user nav-icon"></i>
+                            <span>Profile</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{% url 'user:submission' %}" class="nav-link">
+                            <i class="fas fa-exclamation-triangle nav-icon"></i>
+                            <span>Submit Data</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{% url 'user:submission_list' %}" class="nav-link">
+                            <i class="fas fa-history nav-icon"></i>
+                            <span>Submissions</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{% url 'user:prediction_history' %}" class="nav-link active">
+                            <i class="fas fa-brain nav-icon"></i>
+                            <span>Predictions</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="header">
+                <h1 class="header-title">Prediction History</h1>
+                <div class="user-info">
+                    <div class="user-avatar">
+                        {{ user.get_short_name|default:user.username|slice:":2"|upper }}
+                    </div>
+                    <div class="user-name">{{ user.get_full_name|default:user.username }}</div>
+                    <a href="{% url 'user:logout' %}" class="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </a>
+                </div>
+            </header>
+
+            <!-- Filters Section -->
+            <div class="filters-section">
+                <h2 class="filters-title">Filter Predictions</h2>
+                <form method="get" class="filters-grid">
+                    <div class="filter-group">
+                        <label class="filter-label">Role</label>
+                        <select name="role" class="filter-select">
+                            <option value="">All Roles</option>
+                            {% for role in role_options %}
+                                <option value="{{ role }}" {% if role == current_role %}selected{% endif %}>
+                                    {{ role|title }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label class="filter-label">Risk Level</label>
+                        <select name="risk_level" class="filter-select">
+                            <option value="">All Risk Levels</option>
+                            {% for value, label in risk_options %}
+                                <option value="{{ value }}" {% if value == current_risk %}selected{% endif %}>
+                                    {{ label }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label class="filter-label">Date Range</label>
+                        <select name="date_range" class="filter-select">
+                            <option value="">All Time</option>
+                            <option value="today" {% if current_date == 'today' %}selected{% endif %}>Today</option>
+                            <option value="week" {% if current_date == 'week' %}selected{% endif %}>Last Week</option>
+                            <option value="month" {% if current_date == 'month' %}selected{% endif %}>Last Month</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group filter-actions">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-filter"></i> Apply Filters
+                        </button>
+                        <a href="{% url 'user:prediction_history' %}" class="btn btn-secondary">
+                            <i class="fas fa-times"></i> Clear
+                        </a>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon total">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="stat-value">{{ predictions|length }}</div>
+                    <div class="stat-label">Total Predictions</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon high">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="stat-value">{{ predictions|length }}</div>
+                    <div class="stat-label">High Risk</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon medium">
+                        <i class="fas fa-exclamation-circle"></i>
+                    </div>
+                    <div class="stat-value">0</div>
+                    <div class="stat-label">Medium Risk</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon low">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-value">0</div>
+                    <div class="stat-label">Low Risk</div>
+                </div>
+            </div>
+
+            <!-- Predictions Grid -->
+            {% if predictions %}
+                <div class="predictions-grid">
+                    {% for prediction in predictions %}
+                        <div class="prediction-card">
+                            <div class="prediction-header">
+                                <div class="prediction-info">
+                                    <h3>{{ prediction.organization }}</h3>
+                                    <div class="prediction-meta">
+                                        <div class="meta-item">
+                                            <i class="fas fa-user meta-icon"></i>
+                                            <span>{{ prediction.user_role|title }}</span>
+                                        </div>
+                                        <div class="meta-item">
+                                            <i class="fas fa-calendar meta-icon"></i>
+                                            <span>{{ prediction.created_at|date:"M d, Y H:i" }}</span>
+                                        </div>
+                                        <div class="meta-item">
+                                            <i class="fas fa-tachometer-alt meta-icon"></i>
+                                            <span>{{ prediction.processing_time_ms }}ms</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <span class="risk-badge risk-{{ prediction.risk_level }}">
+                                        {{ prediction.get_risk_level_display }}
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="prediction-score">
+                                <span class="score-value">{{ prediction.prediction_score|floatformat:2 }}</span>
+                                <span class="score-label">Risk Score</span>
+                            </div>
+
+                            <div class="confidence-bar">
+                                <div class="confidence-fill" style="width: {{ prediction.confidence_level|mul:100 }}%"></div>
+                            </div>
+                            <div style="color: var(--text-light); font-size: 0.8rem; margin-bottom: 1rem;">
+                                Confidence: {{ prediction.confidence_level|floatformat:2 }}
+                            </div>
+
+                            <div style="color: var(--text-light); margin-bottom: 1rem; line-height: 1.4;">
+                                {{ prediction.description|truncatewords:20 }}
+                            </div>
+
+                            <div class="prediction-footer">
+                                <div class="processing-time">
+                                    Model: {{ prediction.model_version }}
+                                </div>
+                                <a href="{% url 'user:prediction_detail' prediction.pk %}" class="view-details-btn">
+                                    <i class="fas fa-eye"></i> View Details
+                                </a>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <div class="empty-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3 class="empty-title">No Predictions Found</h3>
+                    <p class="empty-description">
+                        {% if current_role or current_risk or current_date %}
+                            No predictions match your current filters. Try adjusting your filter criteria.
+                        {% else %}
+                            You haven't made any predictions yet. Submit security data to get started.
+                        {% endif %}
+                    </p>
+                    {% if not current_role and not current_risk and not current_date %}
+                        <a href="{% url 'user:submission' %}" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Submit Security Data
+                        </a>
+                    {% endif %}
+                </div>
+            {% endif %}
+
+            <section id="history-section" class="history">
+                <h2>Prediction History</h2>
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Fake URL</th>
+                            <th>Original URL</th>
+                            <th>Status</th>
+                            <th>Confidence</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for prediction in predictions %}
+                        <tr>
+                            <td>{{ prediction.date }}</td>
+                            <td>{{ prediction.fake_url }}</td>
+                            <td>{{ prediction.original_url }}</td>
+                            <td>{{ prediction.status }}</td>
+                            <td>{{ prediction.confidence_level|mul:100|floatformat:2 }}%</td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="5">No prediction history found.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                <button id="download-pdf" class="btn btn-primary">Download as PDF</button>
+            </section>
+        </div>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.2/html2pdf.bundle.min.js"></script>
+        <script>
+            document.getElementById('download-pdf').addEventListener('click', function () {
+                const element = document.getElementById('history-section');
+                html2pdf().from(element).save('Prediction_History.pdf');
+            });
+        </script>
+    </div>
+</body>
+</html>

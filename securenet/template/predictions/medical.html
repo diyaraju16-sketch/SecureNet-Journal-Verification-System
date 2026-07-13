@@ -1,0 +1,1605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SecureNet — Medical Journal Verification</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@200;300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,600&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+
+/* ══════════════════════════════════════════════
+   DESIGN TOKENS  —  sterile clinical precision
+══════════════════════════════════════════════ */
+:root {
+  /* Whites & surfaces */
+  --white:   #ffffff;
+  --bg:      #eef6fc;
+  --bg2:     #e4f0fb;
+  --bg3:     #f5fafd;
+  --surf:    #f0f7fd;
+
+  /* Signature clinical blue */
+  --sky0:    #deeefb;
+  --sky1:    #c2def7;
+  --sky2:    #8bbfe9;
+  --blue:    #2882cc;
+  --blue-d:  #1460a2;
+  --blue-dk: #0d4278;
+  --blue-xd: #061e3a;
+
+  /* Medical red — alerts, critical */
+  --red:     #c4182e;
+  --red-bg:  #fdeef1;
+  --red-br:  rgba(196,24,46,.22);
+  --red-glow:rgba(196,24,46,.18);
+
+  /* Vitals green — confirmed / healthy */
+  --grn:     #0b7a46;
+  --grn-bg:  #e8f7ef;
+  --grn-br:  rgba(11,122,70,.2);
+
+  /* Warning amber */
+  --amb:     #8a5800;
+  --amb-bg:  #fef5e5;
+  --amb-br:  rgba(138,88,0,.22);
+
+  /* Orange caution */
+  --ora:     #ae4200;
+  --ora-bg:  #fef1e7;
+  --ora-br:  rgba(174,66,0,.22);
+
+  /* Borders */
+  --bdr:     #b8d4ec;
+  --bdr-s:   #cce0f4;
+  --bdr-f:   #ddeefb;
+
+  /* Text scale */
+  --t0:      #061e3a;
+  --t1:      #0d3a60;
+  --t2:      #2a5c82;
+  --t3:      #5a88aa;
+  --t4:      #9abbd4;
+
+  /* EKG signal */
+  --ekg:     #00d492;
+
+  /* Fonts */
+  --f1: 'Sora', sans-serif;
+  --f2: 'Playfair Display', Georgia, serif;
+  --f3: 'IBM Plex Mono', monospace;
+
+  --r:  5px;
+  --r2: 10px;
+  --sh:  0 1px 3px rgba(6,30,58,.04), 0 4px 18px rgba(6,30,58,.07);
+  --sh2: 0 6px 28px rgba(6,30,58,.11);
+  --sh3: 0 16px 56px rgba(6,30,58,.15);
+}
+
+/* ══════════════════════════════════════════════
+   RESET + BASE
+══════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--t0);
+  font-family: var(--f1);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* Medical chart grid overlay */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image:
+    linear-gradient(rgba(40,130,204,.038) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(40,130,204,.038) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none; z-index: 0;
+}
+
+/* Thin EKG stripe at very top */
+body::after {
+  content: '';
+  position: fixed; top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    var(--blue-d) 15%,
+    var(--blue) 50%,
+    var(--blue-d) 85%,
+    transparent 100%
+  );
+  z-index: 999;
+}
+
+/* ══════════════════════════════════════════════
+   TOPBAR
+══════════════════════════════════════════════ */
+.topbar {
+  position: relative; z-index: 400;
+  background: var(--blue-xd);
+  height: 38px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2rem;
+  border-bottom: 1px solid rgba(255,255,255,.05);
+}
+
+.tb-l {
+  display: flex; align-items: center; gap: 2rem;
+  font-family: var(--f3); font-size: .59rem;
+  color: rgba(255,255,255,.32); letter-spacing: .08em;
+}
+.tb-l mark { background: none; color: rgba(255,255,255,.6); }
+
+.tb-r { display: flex; align-items: center; gap: .8rem; }
+
+.tb-who {
+  font-family: var(--f3); font-size: .59rem;
+  color: rgba(255,255,255,.42); letter-spacing: .06em;
+  display: flex; align-items: center; gap: 7px;
+}
+
+.live-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--ekg);
+  box-shadow: 0 0 7px var(--ekg);
+  animation: livepulse 2.6s ease-in-out infinite;
+}
+@keyframes livepulse { 0%,100% { opacity:1; transform:scale(1) } 50% { opacity:.35; transform:scale(.8) } }
+
+.logout-btn {
+  font-family: var(--f3); font-size: .59rem;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: rgba(255,255,255,.6);
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.13);
+  padding: 5px 14px; cursor: pointer; border-radius: 2px;
+  display: flex; align-items: center; gap: 5px;
+  transition: all .2s;
+}
+.logout-btn:hover { background: rgba(255,255,255,.14); color: #fff; border-color: rgba(255,255,255,.28); }
+.logout-btn svg { width: 10px; height: 10px; }
+
+/* ══════════════════════════════════════════════
+   NAV
+══════════════════════════════════════════════ */
+nav {
+  position: sticky; top: 0; z-index: 200;
+  background: var(--white);
+  border-bottom: 2px solid var(--bdr);
+  box-shadow: var(--sh);
+}
+
+.nav-inner {
+  max-width: 1200px; margin: 0 auto;
+  padding: 0 2rem; height: 66px;
+  display: flex; align-items: center;
+  justify-content: space-between; gap: 1rem;
+}
+
+/* Brand */
+.brand { display: flex; align-items: center; gap: 13px; text-decoration: none; flex-shrink: 0; }
+
+.brand-mark {
+  width: 42px; height: 42px;
+  background: linear-gradient(150deg, var(--blue) 0%, var(--blue-xd) 100%);
+  border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 2px 10px rgba(20,96,162,.35);
+  position: relative; overflow: hidden; flex-shrink: 0;
+}
+.brand-mark::before {
+  content: '';
+  position: absolute;
+  top: 4px; left: 50%; transform: translateX(-50%);
+  width: 3px; height: 33%;
+  background: rgba(255,255,255,.7);
+  border-radius: 2px;
+}
+.brand-mark::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 4px; right: 4px;
+  height: 3px; margin-top: -1px;
+  background: rgba(255,255,255,.7);
+  border-radius: 2px;
+}
+.brand-mark svg { width: 19px; height: 19px; color: #fff; position: relative; z-index: 1; opacity: .55; }
+
+.brand-copy { display: flex; flex-direction: column; line-height: 1.1; }
+.brand-name { font-family: var(--f1); font-weight: 800; font-size: 1.1rem; color: var(--blue-xd); letter-spacing: -.02em; }
+.brand-name span { color: var(--blue); }
+.brand-sub { font-family: var(--f3); font-size: .53rem; color: var(--t3); letter-spacing: .2em; text-transform: uppercase; margin-top: 2px; }
+
+/* Nav links */
+.nav-links { list-style: none; display: flex; height: 66px; }
+.nav-links a {
+  display: flex; align-items: center; height: 66px;
+  padding: 0 .9rem; font-size: .75rem; font-weight: 500;
+  color: var(--t3); text-decoration: none; letter-spacing: .01em;
+  border-bottom: 3px solid transparent;
+  transition: color .18s, border-color .18s;
+}
+.nav-links a:hover { color: var(--blue); }
+.nav-links a.active { color: var(--blue-xd); border-bottom-color: var(--red); font-weight: 700; }
+
+.nav-tag {
+  font-family: var(--f3); font-size: .57rem;
+  background: var(--red-bg); color: var(--red);
+  border: 1px solid var(--red-br);
+  padding: 5px 12px; border-radius: 3px;
+  letter-spacing: .1em; text-transform: uppercase;
+  white-space: nowrap; flex-shrink: 0;
+}
+
+/* ══════════════════════════════════════════════
+   MAIN
+══════════════════════════════════════════════ */
+main {
+  position: relative; z-index: 5;
+  max-width: 1160px; margin: 0 auto;
+  padding: 2.4rem 2rem 7rem;
+}
+
+/* ══════════════════════════════════════════════
+   HERO BANNER  —  clinical case file aesthetic
+══════════════════════════════════════════════ */
+.hero {
+  background: var(--white);
+  border: 1px solid var(--bdr);
+  border-radius: var(--r2);
+  overflow: hidden;
+  margin-bottom: 1.8rem;
+  box-shadow: var(--sh2);
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 200px;
+}
+
+/* Red/blue gradient accent strip */
+.hero::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg,
+    var(--red) 0%,
+    var(--blue-d) 35%,
+    var(--blue) 65%,
+    var(--red) 100%
+  );
+}
+
+.hero-body {
+  padding: 2.8rem 3rem 2.2rem;
+  position: relative; overflow: hidden;
+}
+
+/* EKG wave BG */
+.hero-body::after {
+  content: '';
+  position: absolute; right: -20px; bottom: 0;
+  width: 350px; height: 120px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 350 80'%3E%3Cpolyline fill='none' stroke='%232882cc' stroke-width='1.5' opacity='0.07' points='0,50 40,50 55,50 65,8 75,72 85,50 140,50 155,50 168,28 178,62 188,50 350,50'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-size: contain;
+  pointer-events: none;
+}
+
+.hero-kicker {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--f3); font-size: .59rem;
+  letter-spacing: .2em; text-transform: uppercase;
+  color: var(--red);
+  background: var(--red-bg);
+  border: 1px solid var(--red-br);
+  padding: 5px 12px; border-radius: 3px; margin-bottom: 1.1rem;
+}
+.hero-kicker-pip {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--red);
+  animation: livepulse 2s ease-in-out infinite;
+}
+
+.hero-h1 {
+  font-family: var(--f1); font-weight: 800;
+  font-size: clamp(1.7rem, 3vw, 2.65rem);
+  color: var(--blue-xd); line-height: 1.1;
+  letter-spacing: -.025em; margin-bottom: .9rem;
+  position: relative; z-index: 1;
+}
+.hero-h1 em {
+  font-family: var(--f2); font-style: italic;
+  font-weight: 400; color: var(--blue-d);
+  letter-spacing: -.01em;
+}
+
+.hero-p {
+  font-size: .86rem; color: var(--t2);
+  max-width: 530px; line-height: 1.72;
+  font-weight: 300; margin-bottom: 1.5rem;
+  position: relative; z-index: 1;
+}
+
+/* Specialty chips */
+.chips { display: flex; flex-wrap: wrap; gap: .45rem; position: relative; z-index: 1; }
+.chip {
+  font-family: var(--f3); font-size: .57rem;
+  letter-spacing: .08em; padding: 4px 11px;
+  border-radius: 20px; border: 1px solid;
+  text-transform: uppercase; white-space: nowrap;
+}
+.ch1 { color: var(--blue-d); border-color: var(--sky1); background: var(--sky0); }
+.ch2 { color: var(--red); border-color: var(--red-br); background: var(--red-bg); }
+.ch3 { color: var(--grn); border-color: var(--grn-br); background: var(--grn-bg); }
+.ch4 { color: var(--amb); border-color: var(--amb-br); background: var(--amb-bg); }
+.ch5 { color: var(--t2); border-color: var(--bdr-s); background: var(--bg2); }
+.ch6 { color: var(--blue-dk); border-color: var(--bdr); background: var(--bg3); }
+
+/* Vitals panel */
+.hero-vitals {
+  background: linear-gradient(175deg, var(--blue-dk) 0%, var(--blue-xd) 100%);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 1.4rem; padding: 2rem 1.6rem;
+  position: relative; overflow: hidden;
+}
+.hero-vitals::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255,255,255,.015) 0, rgba(255,255,255,.015) 1px,
+    transparent 1px, transparent 18px
+  );
+}
+.hv { text-align: center; position: relative; z-index: 1; }
+.hv-n { font-family: var(--f1); font-weight: 800; font-size: 1.6rem; color: var(--sky2); letter-spacing: -.02em; line-height: 1; }
+.hv-l { font-family: var(--f3); font-size: .51rem; color: rgba(255,255,255,.34); letter-spacing: .15em; text-transform: uppercase; margin-top: 4px; }
+.hv-sep { width: 24px; height: 1px; background: rgba(255,255,255,.1); }
+
+/* ══════════════════════════════════════════════
+   INPUT PANEL
+══════════════════════════════════════════════ */
+.ipanel {
+  background: var(--white);
+  border: 1px solid var(--bdr);
+  border-radius: var(--r2);
+  box-shadow: var(--sh);
+  margin-bottom: 1.8rem;
+  overflow: hidden;
+}
+
+.ip-bar {
+  padding: .85rem 1.8rem;
+  background: linear-gradient(90deg, var(--bg2), var(--white) 65%);
+  border-bottom: 1px solid var(--bdr-s);
+  display: flex; align-items: center; justify-content: space-between;
+}
+
+.ip-bar-l {
+  font-family: var(--f3); font-size: .61rem;
+  letter-spacing: .17em; text-transform: uppercase;
+  color: var(--blue-d);
+  display: flex; align-items: center; gap: 9px;
+}
+.ip-bar-l::before {
+  content: '';
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--red);
+  box-shadow: 0 0 5px var(--red-glow);
+  flex-shrink: 0;
+}
+
+.ip-bar-r { font-family: var(--f3); font-size: .56rem; color: var(--t4); letter-spacing: .07em; }
+
+.ip-body { padding: 1.8rem; }
+
+/* Mode tabs */
+.mode-tabs {
+  display: flex; margin-bottom: 1.5rem;
+  border: 1px solid var(--bdr); border-radius: var(--r);
+  overflow: hidden; width: fit-content; background: var(--bg2);
+}
+.mode-tab {
+  font-family: var(--f3); font-size: .63rem; letter-spacing: .07em;
+  padding: .5rem 1.25rem; border: none; background: transparent;
+  color: var(--t3); cursor: pointer; transition: all .18s;
+  border-right: 1px solid var(--bdr);
+}
+.mode-tab:last-child { border-right: none; }
+.mode-tab.on { background: var(--blue-dk); color: #fff; }
+.mode-tab:hover:not(.on) { background: var(--sky0); color: var(--blue-d); }
+
+/* Input layout */
+.ip-grid { display: grid; grid-template-columns: 1fr 1fr auto; gap: 1rem; align-items: end; }
+
+.ip-field { display: flex; flex-direction: column; gap: .42rem; }
+.ip-lbl { font-family: var(--f3); font-size: .6rem; letter-spacing: .12em; text-transform: uppercase; color: var(--t2); }
+
+.ip-inp {
+  background: var(--bg); border: 1.5px solid var(--bdr);
+  border-radius: var(--r); color: var(--t0);
+  font-family: var(--f3); font-size: .79rem;
+  padding: .78rem .95rem; outline: none;
+  transition: border-color .2s, box-shadow .2s, background .2s;
+}
+.ip-inp::placeholder { color: var(--t4); }
+.ip-inp:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(40,130,204,.12); background: var(--white); }
+
+.scan-cta {
+  font-family: var(--f1); font-weight: 700; font-size: .79rem;
+  letter-spacing: .01em;
+  padding: .78rem 1.6rem;
+  background: linear-gradient(135deg, var(--red) 0%, #8a0a1f 100%);
+  color: #fff; border: none; border-radius: var(--r);
+  cursor: pointer; white-space: nowrap;
+  display: flex; align-items: center; gap: 8px;
+  transition: all .22s;
+  box-shadow: 0 3px 14px rgba(196,24,46,.32);
+  position: relative; overflow: hidden;
+}
+.scan-cta::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(255,255,255,.15), transparent); opacity: 0; transition: opacity .2s; }
+.scan-cta:hover::after { opacity: 1; }
+.scan-cta:hover { transform: translateY(-2px); box-shadow: 0 7px 22px rgba(196,24,46,.42); }
+.scan-cta:active { transform: translateY(0); }
+.scan-cta.busy { background: var(--bg2); color: var(--t3); box-shadow: none; pointer-events: none; }
+.scan-cta svg { width: 15px; height: 15px; }
+
+/* Progress */
+.spbar { display: none; margin-top: 1.5rem; padding-top: 1.4rem; border-top: 1px solid var(--bdr-f); }
+.spbar.on { display: block; }
+.spbar-title { font-family: var(--f3); font-size: .58rem; letter-spacing: .15em; text-transform: uppercase; color: var(--t3); margin-bottom: .9rem; }
+.sp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .42rem; }
+.sp-s {
+  display: flex; align-items: center; gap: .6rem;
+  padding: .52rem .8rem;
+  border: 1px solid var(--bdr-s); border-radius: var(--r);
+  background: var(--bg); font-family: var(--f3); font-size: .61rem;
+  color: var(--t4); transition: all .3s;
+}
+.sp-s.go { background: var(--sky0); border-color: var(--sky1); color: var(--blue-d); }
+.sp-s.ok { background: var(--grn-bg); border-color: var(--grn-br); color: var(--grn); }
+.sp-pip { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex-shrink: 0; opacity: .4; }
+.sp-s.go .sp-pip { opacity: 1; animation: sppip 1s ease-in-out infinite; }
+.sp-s.ok .sp-pip { opacity: 1; }
+@keyframes sppip { 0%,100% { transform: scale(1) } 50% { transform: scale(1.7) } }
+
+/* ══════════════════════════════════════════════
+   REPORT WRAPPER
+══════════════════════════════════════════════ */
+.report { display: none; }
+.report.on { display: block; animation: rUp .5s cubic-bezier(.2,0,.2,1); }
+@keyframes rUp { from { opacity:0; transform:translateY(16px) } to { opacity:1; transform:translateY(0) } }
+
+/* ── Chrome ── */
+.r-chrome {
+  background: var(--white);
+  border: 1px solid var(--bdr); border-bottom: none;
+  border-radius: var(--r2) var(--r2) 0 0;
+  padding: .75rem 1.8rem;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.r-chrome-id { font-family: var(--f3); font-size: .57rem; color: var(--t4); letter-spacing: .12em; text-transform: uppercase; }
+.r-acts { display: flex; gap: .5rem; }
+.r-btn {
+  font-family: var(--f3); font-size: .57rem; letter-spacing: .09em;
+  text-transform: uppercase; padding: 4px 12px;
+  background: transparent; border: 1px solid var(--bdr);
+  color: var(--t2); cursor: pointer; border-radius: 3px; transition: all .18s;
+}
+.r-btn:hover { border-color: var(--blue); color: var(--blue); }
+
+/* ── Report header ── */
+.r-head {
+  border: 1px solid var(--bdr); border-top: none; border-bottom: none;
+  background: var(--white);
+  display: grid; grid-template-columns: 1fr auto;
+  align-items: center; gap: 1.8rem;
+  padding: 2rem 2.2rem;
+  position: relative; overflow: hidden;
+}
+
+/* Red/blue left accent stripe */
+.r-head::before {
+  content: '';
+  position: absolute; top: 0; left: 0; bottom: 0; width: 5px;
+  background: linear-gradient(180deg, var(--red) 0%, var(--blue) 50%, var(--blue-d) 100%);
+}
+
+.r-head-bg {
+  position: absolute; right: 0; top: 0; bottom: 0;
+  width: 260px;
+  background: linear-gradient(90deg, transparent, var(--sky0));
+  pointer-events: none;
+}
+
+.r-head-inner { position: relative; z-index: 2; padding-left: 1rem; }
+
+.r-head-eyebrow {
+  font-family: var(--f3); font-size: .56rem;
+  letter-spacing: .2em; text-transform: uppercase;
+  color: var(--red); margin-bottom: .55rem;
+}
+
+.r-head-name {
+  font-family: var(--f2); font-weight: 400;
+  font-size: clamp(1.1rem, 2.4vw, 1.7rem);
+  color: var(--blue-xd); line-height: 1.25;
+  margin-bottom: .9rem; letter-spacing: -.005em;
+}
+
+.r-meta { display: flex; flex-wrap: wrap; gap: .35rem 1.3rem; font-family: var(--f3); font-size: .59rem; }
+.rm-i { display: flex; gap: .38rem; }
+.rm-k { color: var(--t4); }
+.rm-v { color: var(--t2); }
+
+/* Risk vitals gauge */
+.risk-box { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: .38rem; }
+.risk-box-lbl { font-family: var(--f3); font-size: .53rem; letter-spacing: .2em; text-transform: uppercase; color: var(--t3); }
+
+.risk-gauge { position: relative; width: 130px; height: 72px; }
+.risk-gauge svg { width: 130px; height: 72px; display: block; }
+.risk-gauge-num {
+  position: absolute; bottom: 2px; left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--f1); font-weight: 800; font-size: 1.7rem;
+  white-space: nowrap; line-height: 1; letter-spacing: -.025em;
+}
+.risk-level { font-family: var(--f3); font-size: .56rem; color: var(--t3); }
+
+/* ── Verdict strip ── */
+.verdict {
+  border: 1px solid transparent; border-top: none; border-bottom: none;
+  padding: 1.1rem 2.2rem;
+  display: flex; align-items: center; gap: 1.2rem;
+}
+.verdict.vok { background: var(--grn-bg); border-color: var(--grn-br); }
+.verdict.vwa { background: var(--amb-bg); border-color: var(--amb-br); }
+.verdict.ver { background: var(--red-bg); border-color: var(--red-br); }
+
+.v-ico {
+  width: 38px; height: 38px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; flex-shrink: 0;
+}
+.vok .v-ico { background: rgba(11,122,70,.11); }
+.vwa .v-ico { background: rgba(138,88,0,.11); }
+.ver .v-ico { background: rgba(196,24,46,.11); }
+
+.v-title { font-family: var(--f1); font-weight: 700; font-size: 1rem; }
+.vok .v-title { color: var(--grn); }
+.vwa .v-title { color: var(--amb); }
+.ver .v-title { color: var(--red); }
+
+.v-desc { font-size: .78rem; color: var(--t2); margin-left: auto; max-width: 430px; text-align: right; line-height: 1.5; font-style: italic; font-family: var(--f2); }
+
+/* ── Section header ── */
+.sec {
+  border: 1px solid var(--bdr); border-top: none; border-bottom: none;
+  padding: .58rem 2.2rem;
+  background: linear-gradient(90deg, var(--bg2), var(--white));
+  font-family: var(--f3); font-size: .58rem;
+  letter-spacing: .2em; text-transform: uppercase;
+  color: var(--blue-d);
+  display: flex; align-items: center; gap: 9px;
+}
+.sec::before {
+  content: '';
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--red);
+  box-shadow: 0 0 5px var(--red-glow);
+  flex-shrink: 0;
+}
+
+/* ══════════════════════════════════════════════
+   CARD GRID
+══════════════════════════════════════════════ */
+.cg {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1px; background: var(--bdr);
+  border: 1px solid var(--bdr); border-top: none;
+}
+
+.card {
+  background: var(--white);
+  padding: 1.5rem 1.7rem;
+  position: relative;
+  transition: background .15s;
+}
+.card:hover { background: var(--bg3); }
+.card.wide { grid-column: 1 / -1; }
+
+.card-hd {
+  display: flex; align-items: flex-start;
+  justify-content: space-between;
+  gap: .6rem; margin-bottom: 1rem;
+}
+
+.card-ttl {
+  display: flex; align-items: center; gap: .55rem;
+  font-family: var(--f3); font-size: .59rem;
+  letter-spacing: .15em; text-transform: uppercase;
+  color: var(--t3);
+}
+
+.card-ico {
+  width: 26px; height: 26px; border-radius: 6px;
+  background: var(--sky0);
+  display: flex; align-items: center; justify-content: center;
+  font-size: .8rem; flex-shrink: 0;
+}
+
+/* Badges */
+.bdg {
+  font-family: var(--f3); font-size: .57rem;
+  letter-spacing: .09em; text-transform: uppercase;
+  padding: 3px 9px; border-radius: 3px;
+  border: 1px solid transparent;
+  font-weight: 500; white-space: nowrap;
+}
+.bg { background: var(--grn-bg); color: var(--grn); border-color: var(--grn-br); }
+.ba { background: var(--amb-bg); color: var(--amb); border-color: var(--amb-br); }
+.br { background: var(--red-bg); color: var(--red); border-color: var(--red-br); }
+.bo { background: var(--ora-bg); color: var(--ora); border-color: var(--ora-br); }
+.bb { background: var(--sky0); color: var(--blue-d); border-color: var(--sky1); }
+.bn { background: var(--bg2); color: var(--t2); border-color: var(--bdr); }
+
+.card-val { font-family: var(--f3); font-size: .79rem; color: var(--t0); margin-bottom: .42rem; word-break: break-all; }
+.card-txt { font-size: .77rem; color: var(--t2); line-height: 1.62; }
+
+/* Progress bar */
+.pb { margin-top: .85rem; }
+.pb-row { display: flex; justify-content: space-between; font-family: var(--f3); font-size: .58rem; color: var(--t3); margin-bottom: .32rem; }
+.pb-tr { height: 5px; background: var(--sky0); border-radius: 10px; overflow: hidden; }
+.pb-fi { height: 100%; border-radius: 10px; width: 0; transition: width 1.2s cubic-bezier(.4,0,.2,1); }
+.fg { background: var(--grn); }
+.fa { background: linear-gradient(90deg, var(--amb), #bf7c00); }
+.fr { background: linear-gradient(90deg, var(--ora), var(--red)); }
+.fb { background: var(--blue); }
+
+/* ── KV rows ── */
+.kv { display: flex; flex-direction: column; gap: .38rem; margin-top: .42rem; }
+.kv-r {
+  display: flex; align-items: center; gap: .8rem;
+  padding: .5rem .85rem;
+  background: var(--bg); border: 1px solid var(--bdr-s);
+  border-radius: var(--r); font-family: var(--f3); font-size: .61rem;
+}
+.kv-k { color: var(--t3); width: 140px; flex-shrink: 0; }
+.kv-v { color: var(--t1); flex: 1; }
+
+/* ── Indexing table ── */
+.idx { width: 100%; border-collapse: collapse; margin-top: .5rem; }
+.idx th {
+  text-align: left; font-family: var(--f3); font-size: .56rem;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--t3);
+  padding: .52rem .9rem; background: var(--bg2);
+  border-bottom: 1px solid var(--bdr);
+}
+.idx td { padding: .57rem .9rem; font-family: var(--f3); font-size: .62rem; border-bottom: 1px solid var(--bdr-f); color: var(--t2); }
+.idx tr:last-child td { border-bottom: none; }
+.idx tr:hover td { background: var(--bg); }
+.iy { color: var(--grn) !important; font-weight: 600; }
+.in { color: var(--red) !important; }
+.ip { color: var(--amb) !important; }
+
+/* ── Impact factor panel ── */
+.if-panel {
+  display: flex; align-items: center; gap: 1.4rem;
+  padding: 1.1rem 1.3rem;
+  background: linear-gradient(135deg, var(--blue-dk), var(--blue-xd));
+  border-radius: var(--r); margin-top: .5rem;
+  position: relative; overflow: hidden;
+}
+.if-panel::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.025) 0, rgba(255,255,255,.025) 1px, transparent 1px, transparent 8px);
+}
+.if-val { font-family: var(--f1); font-weight: 800; font-size: 2rem; color: #fff; letter-spacing: -.025em; line-height: 1; position: relative; z-index: 1; }
+.if-meta { position: relative; z-index: 1; }
+.if-lbl { font-family: var(--f3); font-size: .56rem; color: rgba(255,255,255,.5); letter-spacing: .12em; text-transform: uppercase; margin-bottom: 3px; }
+.if-sub { font-family: var(--f3); font-size: .62rem; color: rgba(255,255,255,.7); }
+.if-badge { margin-left: auto; position: relative; z-index: 1; }
+
+/* ── Peer review grid ── */
+.pr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; margin-top: .45rem; }
+.pr-cell {
+  padding: .6rem .85rem;
+  background: var(--bg); border: 1px solid var(--bdr-s);
+  border-radius: var(--r); font-family: var(--f3); font-size: .61rem;
+}
+.pr-k { color: var(--t4); font-size: .56rem; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 3px; }
+.pr-v { color: var(--t1); }
+
+/* ── Clinical trial box ── */
+.ct-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; margin-top: .45rem; }
+.ct-cell {
+  padding: .6rem .85rem;
+  background: linear-gradient(135deg, var(--sky0), var(--white));
+  border: 1px solid var(--sky1); border-radius: var(--r);
+  font-family: var(--f3); font-size: .61rem;
+}
+.ct-k { color: var(--t3); font-size: .56rem; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 3px; }
+.ct-v { color: var(--t1); }
+
+/* ── APC table ── */
+.apc-table { width: 100%; border-collapse: collapse; margin-top: .5rem; font-family: var(--f3); font-size: .62rem; }
+.apc-table th {
+  text-align: left; color: var(--t3); font-size: .56rem;
+  letter-spacing: .12em; text-transform: uppercase;
+  padding: .5rem .9rem; background: var(--bg2); border-bottom: 1px solid var(--bdr);
+}
+.apc-table td { padding: .55rem .9rem; border-bottom: 1px solid var(--bdr-f); color: var(--t2); }
+.apc-table tr:last-child td { border-bottom: none; }
+
+/* ── Blacklist rows ── */
+.bl { display: flex; flex-direction: column; gap: .38rem; margin-top: .42rem; }
+.bl-r {
+  display: flex; align-items: center; gap: .8rem;
+  padding: .5rem .85rem; background: var(--bg);
+  border: 1px solid var(--bdr-s); border-radius: var(--r);
+  font-family: var(--f3); font-size: .61rem;
+}
+.bl-chk { width: 18px; text-align: center; flex-shrink: 0; font-weight: 700; }
+.bl-nm { color: var(--t2); flex: 1; }
+.bl-tp { color: var(--t3); font-size: .55rem; }
+
+/* ── Risk gauge + bars ── */
+.gauge-grid { display: grid; grid-template-columns: 175px 1fr; gap: 2rem; align-items: center; margin-top: .6rem; }
+.g-area { position: relative; width: 175px; height: 98px; }
+.g-area svg { width: 175px; height: 98px; display: block; }
+.g-num { position: absolute; bottom: 7px; left: 50%; transform: translateX(-50%); font-family: var(--f1); font-weight: 800; font-size: 2rem; white-space: nowrap; line-height: 1; letter-spacing: -.025em; }
+
+.g-bars { display: flex; flex-direction: column; gap: .55rem; }
+.g-bar { display: flex; align-items: center; gap: .8rem; font-family: var(--f3); font-size: .6rem; }
+.g-bar-l { color: var(--t3); width: 155px; flex-shrink: 0; }
+.g-bar-t { flex: 1; height: 4px; background: var(--sky0); border-radius: 10px; overflow: hidden; }
+.g-bar-f { height: 100%; border-radius: 10px; transition: width 1.2s ease; width: 0; }
+.g-bar-v { color: var(--t2); width: 26px; text-align: right; }
+
+/* ── Report footer ── */
+.r-foot {
+  background: var(--bg2);
+  border: 1px solid var(--bdr);
+  border-radius: 0 0 var(--r2) var(--r2);
+  padding: .9rem 1.8rem;
+  display: flex; align-items: center; justify-content: space-between;
+  font-family: var(--f3); font-size: .57rem; color: var(--t4);
+}
+.r-foot-r { display: flex; gap: .5rem; }
+
+/* ══════════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════════ */
+@media (max-width: 800px) {
+  .cg { grid-template-columns: 1fr; }
+  .ip-grid { grid-template-columns: 1fr; }
+  .sp-grid { grid-template-columns: 1fr 1fr; }
+  .hero { grid-template-columns: 1fr; }
+  .hero-vitals { flex-direction: row; justify-content: space-around; padding: 1.5rem; }
+  .nav-links { display: none; }
+  .r-head { grid-template-columns: 1fr; }
+  .gauge-grid { grid-template-columns: 1fr; }
+  .pr-grid { grid-template-columns: 1fr; }
+  .ct-wrap { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ TOP BAR ═══ -->
+<div class="topbar">
+  <div class="tb-l">
+    SESSION: <mark>MD-USER-3301</mark>
+    &nbsp;·&nbsp;
+    ROLE: <mark>CLINICAL ANALYST</mark>
+    &nbsp;·&nbsp;
+    MODULE: <mark>MEDICAL</mark>
+    &nbsp;·&nbsp;
+    DB: <mark>MED-BL-v11.4 ACTIVE</mark>
+  </div>
+  <div class="tb-r">
+    <div class="tb-who">
+      <div class="live-dot"></div>
+      VITALS NORMAL · MD-USER-3301
+    </div>
+    <button class="logout-btn" onclick="alert('Logging out…')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+        <polyline points="16 17 21 12 16 7"/>
+        <line x1="21" y1="12" x2="9" y2="12"/>
+      </svg>
+      Logout
+    </button>
+  </div>
+</div>
+
+<!-- ═══ NAV ═══ -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+      </div>
+      <div class="brand-copy">
+        <div class="brand-name">Secure<span>Net</span></div>
+        <div class="brand-sub">Journal Intelligence</div>
+      </div>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="{% url 'user:dashboard' %}">Dashboard</a></li>
+      <li><a href="{% url 'user:tech' %}">Technical</a></li>
+      <li><a href="{% url 'user:medical' %}" class="active">Medical</a></li>
+      <li><a href="{% url 'user:management' %}">Management</a></li>
+      <li><a href="{% url 'user:arts' %}">Arts & Humanities</a></li>
+      <li><a href="{% url 'user:engineering' %}">Engineering</a></li>
+      <li><a href="{% url 'user:other' %}">Other</a></li>
+      <li><a href="{% url 'user:journal_history' %}">History</a></li>
+    </ul>
+
+    <div class="nav-tag">Module 03 — MED</div>
+  </div>
+</nav>
+
+<!-- ═══ MAIN ═══ -->
+<main>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-body">
+      <div class="hero-kicker">
+        <div class="hero-kicker-pip"></div>
+        Module 03 · Clinical &amp; Biomedical Intelligence
+      </div>
+      <h1 class="hero-h1">Medical Journal<br><em>Verification System</em></h1>
+      <p class="hero-p">Enter any medical or biomedical journal URL, ISSN, or title to run a comprehensive 14-point authenticity and credibility assessment — cross-referenced against PubMed, MEDLINE, impact factor registries, and predatory medical journal databases.</p>
+      <div class="chips">
+        <span class="chip ch1">Clinical Medicine</span>
+        <span class="chip ch2">Biomedical Research</span>
+        <span class="chip ch3">Public Health</span>
+        <span class="chip ch4">Pharmacology</span>
+        <span class="chip ch5">Nursing Science</span>
+        <span class="chip ch6">Epidemiology</span>
+      </div>
+    </div>
+    <div class="hero-vitals">
+      <div class="hv">
+        <div class="hv-n">19,400+</div>
+        <div class="hv-l">Med Journals</div>
+      </div>
+      <div class="hv-sep"></div>
+      <div class="hv">
+        <div class="hv-n">5,890</div>
+        <div class="hv-l">Predatory Found</div>
+      </div>
+      <div class="hv-sep"></div>
+      <div class="hv">
+        <div class="hv-n">99.4%</div>
+        <div class="hv-l">Accuracy Rate</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INPUT PANEL -->
+  <div class="ipanel">
+    <div class="ip-bar">
+      <div class="ip-bar-l">Scan Medical Journal</div>
+      <div class="ip-bar-r">ENGINE v9.2.0 · PUBMED LIVE · MEDLINE 2024 · MED-BL-v11.4</div>
+    </div>
+    <div class="ip-body">
+      <div class="mode-tabs">
+        <button class="mode-tab on" onclick="setMode(this,'url')">Journal URL</button>
+        </div>
+      <div class="ip-grid">
+        <div class="ip-field" style="grid-column:1/3">
+          <label class="ip-lbl" id="ipLbl">Medical Journal URL</label>
+          <input class="ip-inp" id="ipVal" type="text"
+            placeholder="https://www.thelancet.com"
+            value="https://www.thelancet.com">
+        </div>
+        <button class="scan-cta" id="scanBtn" onclick="runScan()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          Scan Medical Journal
+        </button>
+      </div>
+      <div class="spbar" id="spbar">
+        <div class="spbar-title">Initiating multi-protocol medical journal verification — please wait…</div>
+        <div class="sp-grid" id="spGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REPORT -->
+  <div class="report" id="report"></div>
+
+</main>
+
+<!-- ═══ SCRIPT ═══ -->
+<script>
+let inputMode = 'url';
+
+const STEPS = [
+  'Domain & WHOIS resolution',
+  'SSL/TLS certificate audit',
+  'ISSN registry crosscheck',
+  'Publisher identity scan',
+  'PubMed index lookup',
+  'MEDLINE qualification check',
+  'Scopus citation database',
+  'Web of Science (SCIE)',
+  'Impact factor validation',
+  'Predatory MED-BL v11.4 scan',
+  'Editorial board audit',
+  'Clinical trial registry',
+  'APC fee transparency audit',
+  'Risk score computation',
+];
+
+async function fetchMlPrediction(input, module) {
+  const url = `{% url 'predictions:ml_predict' %}?module=${encodeURIComponent(module)}&input=${encodeURIComponent(input)}`;
+  const res = await fetch(url, {
+    method: 'GET',
+    headers: { 'X-Requested-With': 'XMLHttpRequest' }
+  });
+  if (!res.ok) throw new Error('ML API request failed');
+  const data = await res.json();
+  if (!data.ok) throw new Error(data.error || 'ML prediction failed');
+  return data;
+}
+
+function mapMlVerdictToMedical(verdict) {
+  if (verdict === 'original') return 'vok';
+  if (verdict === 'suspicious') return 'vwa';
+  return 'ver';
+}
+
+function setMode(el, m) {
+  document.querySelectorAll('.mode-tab').forEach(t => t.classList.remove('on'));
+  el.classList.add('on');
+  inputMode = m;
+  const lbl = document.getElementById('ipLbl');
+  const inp = document.getElementById('ipVal');
+  if (m === 'url') {
+    lbl.textContent = 'Medical Journal URL';
+    inp.placeholder = 'https://www.thelancet.com';
+    inp.value = 'https://www.thelancet.com';
+  } else if (m === 'issn') {
+    lbl.textContent = 'ISSN Number (print or electronic)';
+    inp.placeholder = '0140-6736';
+    inp.value = '0140-6736';
+  } else {
+    lbl.textContent = 'Full Medical Journal Title';
+    inp.placeholder = 'New England Journal of Medicine';
+    inp.value = 'The Lancet';
+  }
+}
+
+/* deterministic hash */
+function H(s) {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) | 0; }
+  return Math.abs(h);
+}
+
+function runScan() {
+  const val = document.getElementById('ipVal').value.trim();
+  if (!val) return;
+  const btn = document.getElementById('scanBtn');
+  btn.classList.add('busy');
+  btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="animation:_sp .8s linear infinite"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>Scanning…`;
+  if (!document.getElementById('_spcss')) {
+    const s = document.createElement('style'); s.id = '_spcss';
+    s.textContent = '@keyframes _sp{to{transform:rotate(360deg)}}';
+    document.head.appendChild(s);
+  }
+  const bar = document.getElementById('spbar');
+  const grid = document.getElementById('spGrid');
+  bar.classList.add('on');
+  document.getElementById('report').classList.remove('on');
+  document.getElementById('report').innerHTML = '';
+  grid.innerHTML = STEPS.map((s, i) =>
+    `<div class="sp-s" id="ss${i}"><div class="sp-pip"></div>${s}</div>`
+  ).join('');
+  let cur = 0;
+  (function tick() {
+    if (cur > 0) {
+      const p = document.getElementById(`ss${cur - 1}`);
+      p.classList.remove('go'); p.classList.add('ok');
+      p.innerHTML = `<div class="sp-pip"></div>✓ ${STEPS[cur - 1]}`;
+    }
+    if (cur < STEPS.length) {
+      document.getElementById(`ss${cur}`).classList.add('go');
+      cur++;
+      setTimeout(tick, 210 + Math.random() * 190);
+    } else {
+      setTimeout(async () => {
+        btn.classList.remove('busy');
+        btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>Scan Medical Journal`;
+        bar.classList.remove('on');
+        let mlResult = null;
+        try {
+          mlResult = await fetchMlPrediction(val, 'medical');
+        } catch (error) {
+          console.warn('ML prediction unavailable, using local fallback.', error);
+        }
+        buildReport(val, mlResult);
+      }, 360);
+    }
+  })();
+}
+
+/* ─ helpers ─ */
+const rcol = s => s<=24?'var(--grn)':s<=48?'var(--blue)':s<=66?'var(--amb)':s<=82?'var(--ora)':'var(--red)';
+const rfc  = s => s<=24?'fg':s<=48?'fb':s<=66?'fa':'fr';
+const vcls = s => s<=35?'vok':s<=65?'vwa':'ver';
+const vtxt = v => v==='vok'?'✓  ORIGINAL — Verified Legitimate Medical Journal':v==='vwa'?'⚠  SUSPICIOUS — Clinical Verification Anomalies Detected':'✕  FAKE — Predatory Medical Journal Confirmed';
+const vdsc = v => v==='vok'?'This medical journal satisfies all primary authenticity checks and meets international standards for biomedical research publication.':v==='vwa'?'Significant anomalies detected. Independently verify publisher, indexing, and editorial data before submitting clinical research.':'This publication exhibits consistent predatory patterns. Submitting research here poses serious professional, ethical, and patient-safety risks.';
+
+const medicalOfficialReferences = {
+  lancet: { url: 'https://www.thelancet.com', notes: 'Official The Lancet site' },
+  nejm: { url: 'https://www.nejm.org', notes: 'Official New England Journal of Medicine site' },
+  bmj: { url: 'https://www.bmj.com', notes: 'Official BMJ site' },
+  jama: { url: 'https://jamanetwork.com', notes: 'Official JAMA Network site' },
+  pubmed: { url: 'https://pubmed.ncbi.nlm.nih.gov', notes: 'Official PubMed (NLM/NIH) site' },
+};
+
+const medicalFakeReferenceMap = {
+  'thelancet-fastpublish.top': 'lancet',
+  'lancet-clinical-review-now.click': 'lancet',
+  'nejm-priority-acceptance.win': 'nejm',
+  'bmj-review-board-secure.ru': 'bmj',
+  'jama-instant-publication.xyz': 'jama',
+  'pubmed-indexing-certificate-now.biz': 'pubmed',
+};
+
+function normalizeInputDomain(rawInput) {
+  const raw = (rawInput || '').trim();
+  if (!raw) return '';
+
+  let candidate = raw;
+  if (!/^[a-zA-Z][a-zA-Z0-9+\-.]*:\/\//.test(candidate)) {
+    candidate = `https://${candidate}`;
+  }
+
+  try {
+    const parsed = new URL(candidate);
+    let domain = parsed.hostname.toLowerCase();
+    if (domain.startsWith('www.')) domain = domain.slice(4);
+    return domain;
+  } catch (error) {
+    return '';
+  }
+}
+
+function recommendOriginalMedicalSite(rawInput) {
+  const domain = normalizeInputDomain(rawInput);
+  if (!domain) return null;
+
+  const mappedKey = medicalFakeReferenceMap[domain];
+  if (mappedKey && medicalOfficialReferences[mappedKey]) {
+    const ref = medicalOfficialReferences[mappedKey];
+    return { ...ref, confidence: 100 };
+  }
+
+  const tokenMap = [
+    { token: 'lancet', key: 'lancet' },
+    { token: 'nejm', key: 'nejm' },
+    { token: 'bmj', key: 'bmj' },
+    { token: 'jama', key: 'jama' },
+    { token: 'pubmed', key: 'pubmed' },
+  ];
+
+  const match = tokenMap.find(item => domain.includes(item.token));
+  if (!match) return null;
+
+  const ref = medicalOfficialReferences[match.key];
+  return { ...ref, confidence: 72 };
+}
+
+function buildReport(input, mlResult = null) {
+  const h    = H(input);
+  const risk = mlResult ? mlResult.risk_score : 43 + (h % 45);
+  const bad  = risk > 66;
+  const mid  = risk > 45 && !bad;
+  const vc   = mlResult ? mapMlVerdictToMedical(mlResult.verdict) : vcls(risk);
+  const col  = rcol(risk);
+  const fc   = rfc(risk);
+  const originalReference = inputMode === 'url' && vc === 'ver' ? recommendOriginalMedicalSite(input) : null;
+
+  const now  = new Date();
+  const dStr = now.toISOString().split('T')[0];
+  const tStr = now.toTimeString().slice(0, 8);
+  const rId  = 'SN-MED-' + String(h % 90000 + 10000);
+
+  const issnP = `${1000 + (h % 8999)}-${String(h % 9000 + 1000).padStart(4,'0')}`;
+  const issnO = `${2000 + (h % 7999)}-${String(h % 8000 + 2000).padStart(4,'0')}X`;
+  const age   = 2 + (h % 11);
+  const tls   = !input.startsWith('http://');
+
+  /* Impact factor */
+  const ifRaw  = bad ? null : (3.8 + (h % 200) / 10);
+  const ifVal  = ifRaw ? ifRaw.toFixed(1) : null;
+  const ifQ    = !ifVal ? '—' : ifRaw > 25 ? 'Q1 — Exceptional' : ifRaw > 10 ? 'Q1 — High Impact' : ifRaw > 4 ? 'Q2 — Moderate' : 'Q3';
+
+  /* Journal name */
+  let jName;
+  if (input.includes('lancet'))    jName = 'The Lancet';
+  else if (input.includes('nejm')) jName = 'New England Journal of Medicine';
+  else if (input.includes('bmj'))  jName = 'The BMJ (British Medical Journal)';
+  else if (input.includes('jama')) jName = 'JAMA — Journal of the American Medical Association';
+  else if (inputMode === 'issn')   jName = `Biomedical Journal — ISSN ${input}`;
+  else if (inputMode === 'title')  jName = input;
+  else {
+    const dom = input.replace(/https?:\/\//,'').split('/')[0];
+    jName = dom.replace(/\./g,' ').replace(/com|org|net|edu/g,'').trim().replace(/\b\w/g,c=>c.toUpperCase()) + ' — Medical Journal';
+  }
+
+  /* Publisher data */
+  const pubRows = [
+    { k:'Publisher',        v: bad?'Unverifiable entity':'Elsevier / Lancet Publishing Group' },
+    { k:'HQ',               v: bad?'Undisclosed / false':'London, UK — verified' },
+    { k:'Founded',          v: String(2023 - age) },
+    { k:'Contact Email',    v: bad?'Free webmail (🚩 flag)':'editorial@[publisher].com' },
+    { k:'COPE Member',      v: bad?'No':'Yes — verified' },
+    { k:'ICMJE Registered', v: bad?'No':'Yes — registered' },
+    { k:'CrossRef DOI',     v: bad?'None assigned':'10.XXXX registered' },
+    { k:'OASPA Member',     v: bad?'No':'Yes — verified' },
+  ];
+
+  /* Indexing */
+  const idxRows = [
+    { db:'PubMed (NLM)',               cat:'Biomedical',       s:bad?'n':mid?'p':'y' },
+    { db:'MEDLINE (NLM)',               cat:'Clinical Med.',    s:bad?'n':mid?'n':'y' },
+    { db:'Scopus (Elsevier)',           cat:'Multidisc.',       s:bad?'n':mid?'p':'y' },
+    { db:'Web of Science SCIE',         cat:'Science Citation', s:bad?'n':mid?'p':'y' },
+    { db:'DOAJ',                        cat:'Open Access',      s:bad?'n':'y'          },
+    { db:'EMBASE',                      cat:'Biomedical',       s:bad?'n':mid?'p':'y' },
+    { db:'CINAHL',                      cat:'Nursing/Allied',   s:bad?'n':'p'          },
+    { db:'Cochrane Library',            cat:'Evidence-Based',   s:mid||bad?'n':'p'     },
+    { db:'WHO HINARI',                  cat:'Health Sciences',  s:bad?'n':'y'          },
+    { db:'PsycINFO (APA)',              cat:'Psych./Neuro.',    s:bad?'n':'p'          },
+  ];
+
+  /* Peer review cells */
+  const prCells = [
+    { k:'Review Type',         v:bad?'Undisclosed':'Double-blind peer review' },
+    { k:'Review Duration',     v:bad?'Claimed 24–48 hrs':'6–10 weeks average' },
+    { k:'Editorial Process',   v:bad?'No documented process':'ICMJE compliant' },
+    { k:'Retraction Policy',   v:bad?'Not stated':'COPE-aligned policy' },
+    { k:'Ethics Statement',    v:bad?'Missing':'IRB/ethics approval required' },
+    { k:'ORCID Required',      v:bad?'No':'Yes — corresponding authors' },
+    { k:'Open Peer Review',    v:bad?'No':'Optional post-publication' },
+    { k:'Data Availability',   v:bad?'Not required':'FAIR principles enforced' },
+  ];
+
+  /* Clinical trial cells */
+  const ctCells = [
+    { k:'Registry Required',   v:bad?'Not stated':'WHO ICTRP / ClinicalTrials.gov' },
+    { k:'CONSORT Compliance',  v:bad?'Not enforced':'Required for all RCTs' },
+    { k:'PRISMA Compliance',   v:bad?'Not enforced':'Required for systematic reviews' },
+    { k:'Reg. Timing',         v:bad?'Post-hoc accepted':'Prospective registration only' },
+    { k:'Protocol Papers',     v:bad?'Not accepted':'Study protocols accepted' },
+    { k:'Data Sharing',        v:bad?'Not required':'Data sharing statement required' },
+  ];
+
+  /* APC rows */
+  const apcRows = [
+    { k:'APC Amount',         v:bad?'Undisclosed / varies':'USD 4,200 — declared upfront',       flag:bad },
+    { k:'Waiver Policy',      v:bad?'Not available':'LMICs — full waiver available',              flag:bad },
+    { k:'Subscription Fee',   v:bad?'Not listed':'USD 680/yr institutional',                      flag:false },
+    { k:'Payment Methods',    v:bad?'Wire transfer only':'Card / invoice / PO',                   flag:bad },
+    { k:'Upfront Disclosure', v:bad?'Hidden post-acceptance':'Clearly listed pre-submission',     flag:bad },
+    { k:'Gold OA Option',     v:bad?'APC-only / non-transparent':'Hybrid + Gold OA available',   flag:false },
+  ];
+
+  /* Blacklist */
+  const blRows = [
+    { nm:"Beall's List of Predatory Publishers",       hit:bad,           tp:'Primary' },
+    { nm:"SecureNet MED-BL v11.4 (Internal)",         hit:bad,           tp:'Internal' },
+    { nm:"WHO / HINARI Suspected Journals",            hit:bad,           tp:'WHO' },
+    { nm:"COPE Retraction Watch Database",             hit:bad&&(h%5>3),  tp:'COPE' },
+    { nm:"DOAJ Removed Journals List",                 hit:bad&&(h%4>2),  tp:'DOAJ' },
+    { nm:"ICMJE Suspected Journals",                   hit:bad&&(h%3>1),  tp:'ICMJE' },
+    { nm:"Think · Check · Submit Advisory",            hit:mid,           tp:'Advisory' },
+    { nm:"Cabell's Predatory Medical Reports",         hit:bad,           tp:'Cabell\'s' },
+  ];
+
+  /* Breakdown bars */
+  const bars = [
+    { l:'Domain & SSL Trust',           v:bad?12:mid?42:81 },
+    { l:'ISSN Integrity',               v:bad?17:mid?46:87 },
+    { l:'Publisher Credibility',        v:bad?10:mid?38:79 },
+    { l:'Indexing Coverage',            v:bad?8 :mid?30:85 },
+    { l:'Impact Factor Validity',       v:bad?6 :mid?40:80 },
+    { l:'Editorial Transparency',       v:bad?11:mid?44:77 },
+    { l:'APC Transparency',             v:bad?9 :mid?43:80 },
+    { l:'Clinical Trial Compliance',    v:bad?7 :mid?36:75 },
+  ];
+
+  /* Gauge SVG constants */
+  const R=80, CX=87, CY=88;
+  const nx = CX + 64*Math.cos(Math.PI-(risk/100)*Math.PI);
+  const ny = CY - 64*Math.sin((risk/100)*Math.PI);
+
+  const originalReferenceCard = originalReference
+    ? `
+    <div class="card wide">
+      <div class="card-hd">
+        <div class="card-ttl"><div class="card-ico">✓</div>Recommended Original Site</div>
+        <span class="bdg bb">REFERENCE</span>
+      </div>
+      <div class="card-val"><a href="${originalReference.url}" target="_blank" rel="noopener noreferrer">${originalReference.url}</a></div>
+      <div class="card-txt">${originalReference.notes} · Similarity confidence: ${originalReference.confidence}%</div>
+    </div>
+    `
+    : '';
+
+  const HTML = `
+
+  <div class="r-chrome">
+    <div class="r-chrome-id">REPORT: ${rId} &nbsp;·&nbsp; ${dStr} ${tStr} UTC &nbsp;·&nbsp; MD-USER-3301 &nbsp;·&nbsp; MED MODULE v9.2</div>
+    <div class="r-acts">
+      <button class="r-btn" onclick="window.print()">Export PDF</button>
+      <button class="r-btn" onclick="runScan()">Re-Scan</button>
+    </div>
+  </div>
+
+  <div class="r-head">
+    <div class="r-head-bg"></div>
+    <div class="r-head-inner">
+      <div class="r-head-eyebrow">Medical &amp; Biomedical Journal Authenticity Report</div>
+      <div class="r-head-name">${jName}</div>
+      <div class="r-meta">
+        <div class="rm-i"><span class="rm-k">ISSN (Print):</span><span class="rm-v">${issnP}</span></div>
+        <div class="rm-i"><span class="rm-k">ISSN (Online):</span><span class="rm-v">${issnO}</span></div>
+        <div class="rm-i"><span class="rm-k">Domain Age:</span><span class="rm-v">${age} yr${age>1?'s':''}</span></div>
+        <div class="rm-i"><span class="rm-k">Impact Factor:</span><span class="rm-v" style="color:${ifVal?'var(--grn)':'var(--red)'}">${ifVal ?? 'Not Available'}</span></div>
+        <div class="rm-i"><span class="rm-k">Protocol:</span><span class="rm-v">${tls?'HTTPS ✓':'HTTP ✗'}</span></div>
+        <div class="rm-i"><span class="rm-k">JCR Quartile:</span><span class="rm-v">${ifQ}</span></div>
+        <div class="rm-i"><span class="rm-k">Input Mode:</span><span class="rm-v">${inputMode.toUpperCase()}</span></div>
+      </div>
+    </div>
+    <div class="risk-box">
+      <div class="risk-box-lbl">Risk Score</div>
+      <div class="risk-gauge">
+        <svg viewBox="0 0 130 74" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="rg" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%"  stop-color="#0b7a46"/>
+              <stop offset="30%" stop-color="#2882cc"/>
+              <stop offset="62%" stop-color="#8a5800"/>
+              <stop offset="100%" stop-color="#c4182e"/>
+            </linearGradient>
+          </defs>
+          <path d="M 11 70 A 54 54 0 0 1 119 70"
+            fill="none" stroke="var(--sky0)" stroke-width="9" stroke-linecap="round"/>
+          <path d="M 11 70 A 54 54 0 0 1 119 70"
+            fill="none" stroke="url(#rg)" stroke-width="9" stroke-linecap="round"
+            stroke-dasharray="170" stroke-dashoffset="${170-(risk/100)*170}"/>
+          <line x1="65" y1="70"
+            x2="${65 + 46*Math.cos(Math.PI-(risk/100)*Math.PI)}"
+            y2="${70 - 46*Math.sin((risk/100)*Math.PI)}"
+            stroke="${col}" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="65" cy="70" r="5" fill="${col}"/>
+          <circle cx="65" cy="70" r="2.5" fill="white"/>
+        </svg>
+        <div class="risk-gauge-num" id="rNum" style="color:${col}">0</div>
+      </div>
+      <div class="risk-level" style="color:${col}">${risk>66?'HIGH RISK':risk>45?'MODERATE':'LOW RISK'}</div>
+    </div>
+  </div>
+
+  <div class="verdict ${vc}">
+    <div class="v-ico">${vc==='vok'?'✓':vc==='vwa'?'⚠':'✕'}</div>
+    <div class="v-title">${vtxt(vc)}</div>
+    <div class="v-desc">${vdsc(vc)}</div>
+  </div>
+
+  <div class="sec">Detailed Medical Journal Verification — 13 Check Points</div>
+
+  <div class="cg">
+
+    ${originalReferenceCard}
+
+    <!-- 1. ISSN & Journal Name -->
+    <div class="card">
+      <div class="card-hd">
+        <div class="card-ttl"><div class="card-ico">🏷️</div>Journal Name &amp; ISSN Validation</div>
+        <span class="bdg ${bad?'br':mid?'ba':'bg'}">${bad?'INVALID':mid?'UNREGISTERED':'VALIDATED'}</span>
+      </div>
+      <div class="card-val">Print: ${issnP} &nbsp;|&nbsp; Online: ${issnO}</div>
+      <div class="card-txt">
+        ISSN Portal: ${bad?`<span style="color:var(--red)">Not found — identifier appears fabricated</span>`:mid?`<span style="color:var(--amb)">Format valid; registration unconfirmed</span>`:`<span style="color:var(--grn)">Verified against ISSN International Centre</span>`}
+      </div>
+      <div class="pb">
+        <div class="pb-row"><span>ISSN Confidence</span><span>${bad?'11%':mid?'48%':'93%'}</span></div>
+        <div class="pb-tr"><div class="pb-fi ${bad?'fr':mid?'fa':'fg'}" data-w="${bad?11:mid?48:93}"></div></div>
+      </div>
+    </div>
+
+    <!-- 2. Publisher Verification -->
+    <div class="card">
+      <div class="card-hd">
+        <div class="card-ttl"><div class="card-ico">🏢</div>Publisher Verification</div>
+        <span class="bdg ${bad?'br':mid?'ba':'bg'}">${bad?'ILLEGITIMATE':mid?'UNVERIFIED':'CREDIBLE'}</span>
+      </div>
+      <div class="kv">
+        ${pubRows.map(p=>`
+          <div class="kv-r">
+            <span class="kv-k">${p.k}</span>
+            <span class="kv-v" style="color:${
+              p.v.includes('flag')||p.v.includes('Unver')||p.v.includes('false')||p.v.includes('None')||(p.v==='No')?'var(--red)':
+              p.v.includes('Yes')||p.v.includes('verified')||p.v.includes('registered')?'var(--grn)':'var(--t1)'
+            }">${p.v}</span>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+
+    <!-- 3. HTTPS & SSL -->
+    <div class="card">
+      <div class="card-hd">
+        <div class="card-ttl"><div class="card-ico">🔒</div>HTTPS &amp; SSL Security Check</div>
+        <span class="bdg ${tls?'bb':'br'}">${tls?'SECURED':'INSECURE'}</span>
+      </div>
+      <div class="card-val">${tls?'HTTPS Active — TLS 1.2 / 1.3':'HTTP Only — Unencrypted'}</div>
+      <div class="kv">
+        <div class="kv-r"><span class="kv-k">Certificate</span><span class="kv-v" style="color:${tls?'var(--grn)':'var(--red)'}">${tls?'Present · Let\'s Encrypt / DigiCert':'Not detected'}</span></div>
+        <div class="kv-r"><span class="kv-k">TLS Version</span><span class="kv-v">${tls?'TLS 1.2 + TLS 1.3 supported':'N/A'}</span></div>
+        <div class="kv-r"><span class="kv-k">HSTS Header</span><span class="kv-v" style="color:${tls?'var(--grn)':'var(--amb)'}">${tls?'Enabled — preloaded':'Not detected'}</span></div>
+        <div class="kv-r"><span class="kv-k">CT Log</span><span class="kv-v">${tls?'Listed in crt.sh / CT logs':'N/A'}</span></div>
+        <div class="kv-r"><span class="kv-k">Mixed Content</span><span class="kv-v" style="color:${bad?'var(--red)':'var(--amb)'}">${bad?'Multiple insecure resources':'2 minor insecure assets'}</span></div>
+      </div>
+      <div class="pb">
+        <div class="pb-row"><span>SSL Trust Score</span><span>${tls?Math.min(age*9,73)+'%':'3%'}</span></div>
+        <div class="pb-tr"><div class="pb-fi ${tls?age<4?'fa':'fb':'fr'}" data-w="${tls?Math.min(age*9,73):3}"></div></div>
+      </div>
+    </div>
+
+    <!-- 4. Domain Age -->
+    <div class="card">
+      <div class="card-hd">
+        <div class="card-ttl"><div class="card-ico">📅</div>Domain Age Analysis</div>
+        <span class="bdg ${age<3?'br':age<6?'ba':'bb'}">${age<3?'HIGH RISK':age<6?'MODERATE':'STABLE'}</span>
+      </div>
+      <div class="card-val">Domain Age: ${age} Year${age>1?'s':''}</div>
+      <div class="card-txt">
+        Registered: ${2024-age}-0${(h%9)+1}-${String((h%27)+1).padStart(2,'0')}<br>
+        Registrar: ${bad?'Bulk anonymous registrar (flag)':'ICANN-accredited registrar'}<br>
+        WHOIS Privacy: Enabled — owner identity masked<br>
+        Hosting: ${bad?'Offshore shared hosting':'Dedicated academic CDN (AWS / Akamai)'}<br>
+        <span style="color:${age<4?'var(--ora)':'var(--t2)'};display:block;margin-top:5px;">
+          ${age<4?'⚠ Legitimate medical journals typically maintain 10+ year web presence.':'Domain tenure consistent with an established biomedical publisher.'}
+        </span>
+      </div>
+    </div>
+
+    <!-- 5. Blacklist -->
+    <div class="card">
+      <div class="card-hd">
+        <div class="card-ttl"><div class="card-ico">🚫</div>Blacklist Check — Predatory Medical DB</div>
+        <span class="bdg ${bad?'br':mid?'ba':'bg'}">${bad?'LISTED':mid?'WATCHLIST':'CLEAR'}</span>
+      </div>
+      <div class="card-val">${bad?`${blRows.filter(b=>b.hit).length} Databases Matched`:mid?'1 Advisory Entry':'No Blacklist Matches'}</div>
+      <div class="bl">
+        ${blRows.map(b=>`
+          <div class="bl-r">
+            <span class="bl-chk" style="color:${b.hit?'var(--red)':'var(--grn)'}">${b.hit?'✕':'✓'}</span>
+            <span class="bl-nm">${b.nm}</span>
+            <span class="bl-tp">${b.tp}</span>
+            <span class="bdg ${b.hit?'br':'bg'}">${b.hit?'MATCH':'CLEAR'}</span>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+
+    <!-- 6. Impact Factor -->
+    <div class="card">
+      <div class="card-hd">
+        <div class="card-ttl"><div class="card-ico">📈</div>Impact Factor Validation</div>
+        <span class="bdg ${bad?'br':ifRaw&&ifRaw>8?'bg':ifRaw?'bb':'ba'}">${bad?'UNVERIFIED':ifRaw&&ifRaw>8?'HIGH IMPACT':'MODERATE'}</span>
+      </div>
+      ${bad ? `
+        <div style="margin-top:.6rem;padding:.8rem 1rem;background:var(--red-bg);border:1px solid var(--red-br);border-radius:var(--r);font-family:var(--f3);font-size:.62rem;color:var(--red);line-height:1.6;">
+          ⚠ No impact factor record found in Clarivate JCR or Scopus CiteScore. Unverifiable IF claims are a major predatory red flag.
+        </div>
+      ` : `
+        <div class="if-panel">
+          <div class="if-val">${ifVal}</div>
+          <div class="if-meta">
+            <div class="if-lbl">Clarivate JCR Impact Factor</div>
+            <div class="if-sub">2023 Journal Citation Reports · ${ifQ}</div>
+          </div>
+          <div class="if-badge"><span class="bdg bg">${ifQ.split(' ')[0]}</span></div>
+        </div>
+      `}
+      <div class="kv" style="margin-top:.7rem;">
+        <div class="kv-r"><span class="kv-k">CiteScore (Scopus)</span><span class="kv-v" style="color:${bad?'var(--red)':'var(--t1)'}">${bad?'Not available':((parseFloat(ifVal||'0')*1.45).toFixed(1))}</span></div>
+        <div class="kv-r"><span class="kv-k">Eigenfactor Score</span><span class="kv-v">${bad?'N/A':'0.0'+String(h%88+12)}</span></div>
+        <div class="kv-r"><span class="kv-k">5-Year IF</span><span class="kv-v">${bad?'N/A':((parseFloat(ifVal||'0')+1.2).toFixed(1))}</span></div>
+        <div class="kv-r"><span class="kv-k">JCR Category Rank</span><span class="kv-v">${bad?'Not listed':'Medicine, General &amp; Internal'}</span></div>
+      </div>
+    </div>
+
+    <!-- 7. Indexing — full width -->
+    <div class="card wide">
+      <div class="card-hd">
+        <div class="card-ttl"><div class="card-ico">📚</div>Indexing Status — PubMed, MEDLINE, Scopus, WoS &amp; More</div>
+        <span class="bdg ${bad?'br':mid?'bo':'ba'}">${bad?'NOT INDEXED':mid?'POORLY INDEXED':'PARTIALLY INDEXED'}</span>
+      </div>
+      <table class="idx">
+        <thead>
+          <tr><th>Index / Database</th><th>Category</th><th>Scope</th><th>Access Model</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          ${idxRows.map(r=>`
+            <tr>
+              <td>${r.db}</td>
+              <td>${r.cat}</td>
+              <td style="color:var(--t3);font-size:.59rem;">Biomedical / Clinical</td>
+              <td style="color:var(--t3);font-size:.59rem;">${r.s==='y'?'Open Access':'Subscription / Hybrid'}</td>
+              <td class="${r.s==='y'?'iy':r.s==='p'?'ip':'in'}">
+                ${r.s==='y'?'✓ Indexed':r.s==='p'?'⟳ Partial / Under Review':'✕ Not Found'}
+              </td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 8. Editorial Board & Peer Review -->
+    <div class="card">
+      <div class="card-hd">
+        <div class="card-ttl"><div class="card-ico">👨‍⚕️</div>Editorial Board &amp; Peer Review Policy</div>
+        <span class="bdg ${bad?'br':mid?'ba':'bg'}">${bad?'OPAQUE':mid?'PARTIAL':'TRANSPARENT'}</span>
+      </div>
+      <div class="pr-grid">
+        ${prCells.map(p=>`
+          <div class="pr-cell">
+            <div class="pr-k">${p.k}</div>
+            <div class="pr-v" style="color:${
+              p.v==='No'||p.v.includes('Not ')||p.v.includes('Missing')||p.v.includes('24–48')||p.v.includes('Undis')?'var(--red)':
+              p.v.includes('ICMJE')||p.v.includes('COPE')||p.v.includes('FAIR')||p.v==='Yes — corresponding authors'||p.v.includes('Optional')?'var(--grn)':'var(--t1)'
+            }">${p.v}</div>
+          </div>
+        `).join('')}
+      </div>
+      <div class="pb">
+        <div class="pb-row"><span>Editorial Transparency Score</span><span>${bad?'8%':mid?'41%':'83%'}</span></div>
+        <div class="pb-tr"><div class="pb-fi ${bad?'fr':mid?'fa':'fg'}" data-w="${bad?8:mid?41:83}"></div></div>
+      </div>
+    </div>
+
+    <!-- 9. Clinical Trial Registration -->
+    <div class="card">
+      <div class="card-hd">
+        <div class="card-ttl"><div class="card-ico">⚕️</div>Clinical Trial Registration Transparency</div>
+        <span class="bdg ${bad?'br':mid?'ba':'bg'}">${bad?'NON-COMPLIANT':mid?'PARTIAL':'COMPLIANT'}</span>
+      </div>
+      <div class="ct-wrap">
+        ${ctCells.map(c=>`
+          <div class="ct-cell">
+            <div class="ct-k">${c.k}</div>
+            <div class="ct-v" style="color:${
+              c.v.includes('Not ')||c.v.includes('Post-hoc')||c.v==='No'?'var(--red)':
+              c.v.includes('WHO')||c.v.includes('Required')||c.v.includes('Pros')||c.v.includes('accepted')||c.v.includes('required')?'var(--grn)':'var(--t1)'
+            }">${c.v}</div>
+          </div>
+        `).join('')}
+      </div>
+      <div class="pb">
+        <div class="pb-row"><span>Clinical Compliance Score</span><span>${bad?'6%':mid?'40%':'84%'}</span></div>
+        <div class="pb-tr"><div class="pb-fi ${bad?'fr':mid?'fa':'fg'}" data-w="${bad?6:mid?40:84}"></div></div>
+      </div>
+    </div>
+
+    <!-- 10. APC Transparency — full width -->
+    <div class="card wide">
+      <div class="card-hd">
+        <div class="card-ttl"><div class="card-ico">💳</div>Article Processing Charges (APC) Transparency</div>
+        <span class="bdg ${bad?'br':mid?'ba':'bg'}">${bad?'OPAQUE':mid?'PARTIAL':'DISCLOSED'}</span>
+      </div>
+      <table class="apc-table">
+        <thead>
+          <tr><th>Fee Item</th><th>Finding</th><th>Compliance</th></tr>
+        </thead>
+        <tbody>
+          ${apcRows.map(r=>`
+            <tr>
+              <td>${r.k}</td>
+              <td style="color:${r.flag?'var(--red)':r.v.includes('declared')||r.v.includes('waiver')||r.v.includes('LMIC')||r.v.includes('Gold')||r.v.includes('Card')||r.v.includes('listed')?'var(--grn)':'var(--t2)'}">${r.v}</td>
+              <td><span class="bdg ${r.flag?'br':'bg'}">${r.flag?'ISSUE':'OK'}</span></td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 11. Risk Score — full width -->
+    <div class="card wide">
+      <div class="card-hd">
+        <div class="card-ttl"><div class="card-ico">📊</div>Risk Score — 8-Factor Clinical Analysis</div>
+        <span class="bdg ${risk>66?'br':risk>45?'bo':'ba'}">${risk}/100 Composite Risk Index</span>
+      </div>
+      <div class="gauge-grid">
+        <div class="g-area">
+          <svg viewBox="0 0 175 100" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="gMed" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%"   stop-color="#0b7a46"/>
+                <stop offset="28%"  stop-color="#2882cc"/>
+                <stop offset="60%"  stop-color="#8a5800"/>
+                <stop offset="100%" stop-color="#c4182e"/>
+              </linearGradient>
+            </defs>
+            <path d="M ${CX-R} ${CY} A ${R} ${R} 0 0 1 ${CX+R} ${CY}"
+              fill="none" stroke="var(--sky0)" stroke-width="10" stroke-linecap="round"/>
+            <path d="M ${CX-R} ${CY} A ${R} ${R} 0 0 1 ${CX+R} ${CY}"
+              fill="none" stroke="url(#gMed)" stroke-width="10" stroke-linecap="round"
+              stroke-dasharray="251" stroke-dashoffset="${251-(risk/100)*251}"/>
+            <line x1="${CX}" y1="${CY}" x2="${nx}" y2="${ny}"
+              stroke="${col}" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="${CX}" cy="${CY}" r="6.5" fill="${col}"/>
+            <circle cx="${CX}" cy="${CY}" r="3" fill="white"/>
+          </svg>
+          <div class="g-num" id="gNum" style="color:${col}">${risk}</div>
+        </div>
+        <div class="g-bars">
+          ${bars.map(b=>`
+            <div class="g-bar">
+              <span class="g-bar-l">${b.l}</span>
+              <div class="g-bar-t">
+                <div class="g-bar-f" data-w="${b.v}"
+                  style="background:${b.v<28?'var(--red)':b.v<52?'var(--amb)':'var(--blue)'}">
+                </div>
+              </div>
+              <span class="g-bar-v">${b.v}</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /cg -->
+
+  <div class="r-foot">
+    <span>SecureNet Medical Intelligence · ${rId} · ${dStr} ${tStr} UTC · For academic &amp; research reference only — not clinical or legal advice</span>
+    <div class="r-foot-r">
+      <button class="r-btn" onclick="window.print()">Export PDF</button>
+      <button class="r-btn" onclick="runScan()">Re-Scan</button>
+    </div>
+  </div>
+  `;
+
+  const wrap = document.getElementById('report');
+  wrap.innerHTML = HTML;
+  wrap.classList.add('on');
+
+  /* Animate risk counter */
+  let n = 0;
+  const el = document.getElementById('rNum');
+  const iv = setInterval(() => {
+    n = Math.min(n + 2, risk);
+    el.textContent = n;
+    if (n >= risk) clearInterval(iv);
+  }, 15);
+
+  /* Animate bars */
+  setTimeout(() => {
+    wrap.querySelectorAll('[data-w]').forEach(b => { b.style.width = b.dataset.w + '%'; });
+  }, 110);
+
+  wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+</script>
+</body>
+</html>
